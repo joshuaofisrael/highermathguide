@@ -281,6 +281,23 @@
 <p>$n!$ overflows ordinary doubles past $170$. That is a representation limit, not a claim that $171!$ is undefined. The page will warn rather than invent extra digits.</p>
 <p>Mixing $P$ and $C$ is the usual homework error. If a prompt says “committees”, order usually does not matter. If it says “passwords” or “lineups”, order usually does. The menu will not infer the story.</p>
 <p>These formulas assume distinct objects and no repetition unless you have already encoded repetition by a different model. Sampling with replacement is not $P(n,k)$.</p>
+<!-- method-notes-start -->
+<h2 id="derivation">Derivation</h2>
+<p>An ordered selection of $k$ distinct items from $n$ can be built in $n$ ways for the first place, $n-1$ for the second, and so on, down to $n-k+1$ choices. That product is</p>
+<p>$$P(n,k)=\frac{n!}{(n-k)!}.$$</p>
+<p>An unordered selection treats the $k!$ orders of the same set as one object, so</p>
+<p>$$C(n,k)=\frac{P(n,k)}{k!}=\frac{n!}{k!(n-k)!}.$$</p>
+<p>The factorial $n!$ is the product of the integers from $1$ through $n$, and $0!$ is $1$ so that $C(n,0)=1$. Hand check $C(10,3)=120$ and $P(10,3)=720$.</p>
+<h2 id="assumptions">Assumptions</h2>
+<p>These two counts do not allow repetition, and order matters for $P$ and does not matter for $C$. The inputs $n$ and $k$ are nonnegative integers with $k$ at most $n$, except factorial mode, which uses only $n$.</p>
+<h2 id="failure-cases">Failure cases</h2>
+<p>Selections that allow repetition are a different count. Ordered lists of length $k$ from $n$ types, with repeats allowed, number $n^{k}$, and this page does not compute that. The factorial $n!$ overflows a double past $170$. Combinations with $n$ above $1000$ pass through logarithms and then round to the nearest integer, so a huge value can be off in the last digits. An $n$ above $100000$ is rejected.</p>
+<h2 id="method-sources">Sources</h2>
+<ul class="source-list">
+<li><a href="https://openstax.org/books/college-algebra-2e/pages/9-5-counting-principles" rel="noopener">OpenStax College Algebra, second edition, counting principles</a></li>
+</ul>
+<p>Checked on 6 December 2026.</p>
+<!-- method-notes-end -->
 <h2>Related reading</h2>
 <p>Counts become probabilities on the <a href="binomial-probability.html">binomial probability calculator</a> and on <a href="../topics/probability-statistics.html">probability and statistics</a>. Language: <a href="../glossary/#probability">probability</a>. Belief updates after a count is observed sit on the <a href="bayes-theorem.html">Bayes theorem calculator</a> and in <a href="../explainers/bayes-theorem-without-fog.html">Bayes theorem without the fog</a>.</p>
 <p>A continuous table is the <a href="normal-cdf.html">normal CDF and z score calculator</a>.</p>

@@ -277,6 +277,21 @@
 <p>Independence and a constant $p$ are assumptions, not decorations. If later trials depend on earlier ones, or if $p$ drifts, the binomial formula is the wrong model even when the arithmetic is perfect.</p>
 <p>$n$ is capped at $1000$ on this page. That is plenty for homework and still finite. Do not treat a capped tool as a statement about infinite populations.</p>
 <p>$C(n,k)$ can be a huge integer. The printed value is a floating point number, so very large counts may be rounded. The probability next to it is usually the quantity you wanted anyway.</p>
+<!-- method-notes-start -->
+<h2 id="derivation">Derivation</h2>
+<p>Fix $n$ trials and a success probability $p$. One specific string with $k$ successes and $n-k$ failures has probability $p^{k}(1-p)^{n-k}$, because independence lets you multiply. There are $C(n,k)$ such strings, and no two of them describe the same outcome, so the probabilities add:</p>
+<p>$$P(X=k)=C(n,k)\,p^{k}(1-p)^{n-k}.$$</p>
+<p>Hand check $n=10$, $k=3$, $p=1/2$. Then $C(10,3)=120$, each string has probability $1/1024$, and the total is $120/1024$, which reduces to $15/128$. The page uses logarithms for the same product when $n$ is large, so the multiplications do not overflow before the final exponential.</p>
+<h2 id="assumptions">Assumptions</h2>
+<p>The trials are independent, there are exactly two outcomes, $p$ is the same on every trial, and $p$ lies in the closed interval from $0$ to $1$. The count $k$ is an integer from $0$ to $n$. The page returns the probability of exactly $k$ successes, not a tail.</p>
+<h2 id="failure-cases">Failure cases</h2>
+<p>If a later trial depends on an earlier one, or if $p$ drifts, the formula is the wrong model even when the arithmetic is perfect. The page rejects a probability outside $0$ to $1$, a $k$ outside $0$ to $n$, and an $n$ above $1000$. A probability that is positive but smaller than a floating point number can print as $0$.</p>
+<h2 id="method-sources">Sources</h2>
+<ul class="source-list">
+<li><a href="https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution" rel="noopener">OpenStax Introductory Statistics, second edition, the binomial distribution</a></li>
+</ul>
+<p>Checked on 6 December 2026.</p>
+<!-- method-notes-end -->
 <h2>Related reading</h2>
 <p>The model sits on <a href="../topics/probability-statistics.html">probability and statistics</a>. For updating a hypothesis after evidence, use the <a href="bayes-theorem.html">Bayes theorem calculator</a> and read <a href="../explainers/bayes-theorem-without-fog.html">Bayes theorem without the fog</a> and the <a href="../glossary/#bayes-theorem">Bayes theorem</a>, <a href="../glossary/#probability">probability</a>, <a href="../glossary/#conditional-probability">conditional probability</a>, and <a href="../glossary/#random-variable">random variable</a> glossary entries.</p>
 <p>Counting without a probability model is on the <a href="combinatorics.html">combinatorics calculator</a>. A continuous cousin is the <a href="normal-cdf.html">normal CDF and z score calculator</a>.</p>

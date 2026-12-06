@@ -329,6 +329,23 @@ $$z=\frac{85-100}{15}=-1,\qquad z=\frac{115-100}{15}=1.$$
 <p>Percentiles and $z$ scores are different boxes. Typing $97.5$ in standard normal mode treats it as a $z$ score, far in the tail. Typing it in inverse mode treats it as a percentage. Typing $0.975$ and typing $97.5$ in inverse mode are meant to agree.</p>
 <p>Accuracy is weaker far in the tails than near the mean. The documented error of the erf approximation is small, and it is still an approximation. Use a statistics package when a decision is high stakes.</p>
 <p>A normal curve is a model. Data that are skewed, discrete, or bounded can make these probabilities a poor summary even when the arithmetic is fine.</p>
+<!-- method-notes-start -->
+<h2 id="derivation">Derivation</h2>
+<p>A normal model with mean $\mu$ and standard deviation $\sigma$ is turned into a standard normal by $z=(x-\mu)/\sigma$. The function $\Phi(z)$ is the left tail probability, the chance of a value at or below $z$. A probability between two bounds is $\Phi(z_{b})-\Phi(z_{a})$. A right tail is $1-\Phi(z)$. This page approximates $\Phi$ through the error function, using Abramowitz and Stegun, Handbook of Mathematical Functions, formula 7.1.26, which the opening of this page already names:</p>
+<p>$$\Phi(z)=\tfrac12\bigl(1+\mathrm{erf}(z/\sqrt{2})\bigr).$$</p>
+<p>The inverse turns a left tail probability into a cutoff by the rational approximation already described above, in the style of Beasley and Springer and of Acklam. The placement example already on this page standardizes $85$ and $115$, with mean $100$ and standard deviation $15$, to $z=-1$ and $z=1$.</p>
+<h2 id="assumptions">Assumptions</h2>
+<p>You have already chosen a normal model. The standard deviation is greater than $0$. On a continuous curve, one exact score has probability $0$, so including an endpoint does not change the probability. In inverse mode a number above $1$ is read as a percentage, so $97.5$ and $0.975$ ask for the same cutoff.</p>
+<h2 id="failure-cases">Failure cases</h2>
+<p>A standard deviation of $0$ or less is rejected. Typing $97.5$ into the $z$ box treats it as a $z$ score, far in the tail, rather than as a percentage. The approximation is weaker far from the mean than near the center, and it is still an approximation. Data that are skewed, discrete, or bounded can make these probabilities a poor summary even when the arithmetic is fine. This is not a certified statistics library.</p>
+<h2 id="method-sources">Sources</h2>
+<ul class="source-list">
+<li><a href="https://openstax.org/books/introductory-statistics-2e/pages/6-1-the-standard-normal-distribution" rel="noopener">OpenStax Introductory Statistics, second edition, the standard normal distribution</a></li>
+<li><a href="https://openstax.org/books/introductory-statistics-2e/pages/6-2-using-the-normal-distribution" rel="noopener">OpenStax Introductory Statistics, second edition, using the normal distribution</a></li>
+<li>Abramowitz and Stegun, <em>Handbook of Mathematical Functions</em>, formula 7.1.26. The opening of this page already uses that formula for the error function. This note does not add a separate web address for the handbook.</li>
+</ul>
+<p>Checked on 6 December 2026.</p>
+<!-- method-notes-end -->
 <h2>Related reading</h2>
 <p>Place the model on <a href="../topics/probability-statistics.html">probability and statistics</a>. Nearby language: <a href="../glossary/#random-variable">random variable</a>, <a href="../glossary/#expected-value">expected value</a>, and <a href="../glossary/#probability">probability</a>. Belief updates after evidence are on the <a href="bayes-theorem.html">Bayes theorem calculator</a> and in <a href="../explainers/bayes-theorem-without-fog.html">Bayes theorem without the fog</a>.</p>
 <p>A discrete two outcome model is the <a href="binomial-probability.html">binomial probability calculator</a>. Counting is on the <a href="combinatorics.html">combinatorics calculator</a>.</p>

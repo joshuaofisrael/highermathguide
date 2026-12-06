@@ -369,6 +369,22 @@ x₁ = 1
 x₂ = 2
 x₃ = 3</pre>
 
+<!-- method-notes-start -->
+<h2 id="derivation">Derivation</h2>
+<p>Three operations leave the solution set of a linear system unchanged. You may swap two rows, multiply a row by a nonzero number, or add a multiple of one row to another row. Repeat until each pivot is $1$, each pivot is the only nonzero entry in its column, and each pivot sits strictly to the right of the pivot above it. That matrix is the reduced row echelon form. The rank is the number of pivots. A pivot in the constants column means some equation says that $0$ equals a nonzero number, so there is no solution. A variable column with no pivot is free.</p>
+<p>The system already filled in on this page is the hand check. After reduction the only solution is $x_{1}=1$, $x_{2}=2$, $x_{3}=3$. Substituting those three numbers recovers the original three equations.</p>
+<h2 id="assumptions">Assumptions</h2>
+<p>Entries are exact rationals. A decimal is a fraction of a power of ten. The last column is read as constants only when that box is checked. Clearing above the pivots, not only below them, is what makes the form reduced. Stopping with zeros only below the pivots is row echelon form, which this page does not stop at.</p>
+<h2 id="failure-cases">Failure cases</h2>
+<p>Reading a free variable as zero invents a unique solution the system does not have. A row of the shape $0=1$ is inconsistency, not a row to ignore. Swapping rows does not change the solution, though it changes the path. This page does not compute a determinant or an eigenvalue.</p>
+<h2 id="method-sources">Sources</h2>
+<ul class="source-list">
+<li><a href="https://hefferon.net/linearalgebra/" rel="noopener">Jim Hefferon, Linear Algebra</a></li>
+<li><a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" rel="noopener">MIT OpenCourseWare 18.06, Linear Algebra, Spring 2010</a></li>
+<li><a href="https://math.mit.edu/~gs/linearalgebra/" rel="noopener">Gilbert Strang, linear algebra notes</a></li>
+</ul>
+<p>Checked on 6 December 2026.</p>
+<!-- method-notes-end -->
 <h2>Related reading</h2>
 <p>Row reduction is the tool behind the solution story on the <a href="../topics/linear-algebra.html">linear algebra</a> pillar. A study order is the <a href="../pathways/linear-algebra-first-course.html">linear algebra first course</a> pathway. Glossary entries for <a href="../glossary/#matrix">matrix</a>, <a href="../glossary/#linear-map">linear map</a>, and <a href="../glossary/#determinant">determinant</a> name the ideas this arithmetic serves.</p>
 <p>The shorter arithmetic is the <a href="matrix-2x2.html">2 by 2 matrix calculator</a>, and a 3 by 3 determinant with each minor written out is the <a href="matrix-3x3.html">3 by 3 matrix calculator</a>. Stretch factors of a 2 by 2 map are on the <a href="eigenvalue-2x2.html">eigenvalue calculator</a> and in <a href="../explainers/eigenvalues-plain-language.html">eigenvalues in plain language</a>. For a 3 by 3 characteristic polynomial and a real eigenvector, use the <a href="eigenvalue-3x3.html">3x3 eigenvalue calculator</a>. When you want the multipliers saved as L and U instead of a fully cleared matrix, use the <a href="lu-decomposition.html">LU decomposition calculator</a>.</p>

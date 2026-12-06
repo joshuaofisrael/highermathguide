@@ -284,6 +284,21 @@
 <p>A discontinuity or a blow up inside $[a,b]$ can make a sample non finite, and the tool will stop. That is a domain problem, not a rounding quirk. Split the interval or change the model.</p>
 <p>Huge $n$ is slower and not automatically wiser. Past a point you pay in rounding and in time. For a smooth $f$, a few thousand midpoints usually already tell the story this page is meant to tell.</p>
 <p>Expression rules are constrained on purpose. The parser is not general code. Rapid oscillation can need a picture, not only a larger $n$.</p>
+<!-- method-notes-start -->
+<h2 id="derivation">Derivation</h2>
+<p>Cut the interval from $a$ to $b$ into $n$ pieces of equal width $\Delta x=(b-a)/n$. On the piece that starts at $a+i\Delta x$, the left rule samples the left end, the right rule samples the right end, and the midpoint rule samples the center. Multiply each sample by $\Delta x$ and add. If $f$ is continuous on a closed bounded interval, these sums approach the definite integral as $n$ grows. That limit is the definition of the integral, before any antiderivative is used.</p>
+<p>The integral of $x^{2}$ from $0$ to $1$ is exactly $1/3$. The default on this page is that function, that interval, $n=100$, and the midpoint rule. The number on the screen is an approximation of $1/3$, not the fraction itself.</p>
+<h2 id="assumptions">Assumptions</h2>
+<p>$f$ must return a finite number at every sample the chosen rule uses. The count $n$ is an integer from $1$ to $200000$. If $b$ is less than $a$, the width is negative and the sum is aimed at the oriented integral. The page does not swap the endpoints.</p>
+<h2 id="failure-cases">Failure cases</h2>
+<p>A sample that is not finite stops the run. That includes a singularity inside the interval and a formula evaluated outside its domain. A spike between sample points is invisible. Equal endpoints are rejected. A huge $n$ on a wild function can overflow. The output is never an antiderivative, and a modest $n$ can still be far from the integral when $f$ bends sharply.</p>
+<h2 id="method-sources">Sources</h2>
+<ul class="source-list">
+<li><a href="https://openstax.org/books/calculus-volume-1/pages/5-1-approximating-areas" rel="noopener">OpenStax Calculus Volume 1, approximating areas</a></li>
+<li><a href="https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral" rel="noopener">OpenStax Calculus Volume 1, the definite integral</a></li>
+</ul>
+<p>Checked on 6 December 2026.</p>
+<!-- method-notes-end -->
 <h2>Related reading</h2>
 <p>Language: <a href="../glossary/#definite-integral">definite integral</a>, <a href="../glossary/#integral">integral</a>, and <a href="../glossary/#derivative">derivative</a>. The slope side of the Fundamental Theorem is <a href="../explainers/what-a-derivative-measures.html">what a derivative actually measures</a>. Limits that justify the finer partition sit in <a href="../explainers/epsilon-delta-intuition.html">epsilon delta intuition</a>.</p>
 <p>The map is <a href="../topics/calculus-foundations.html">calculus foundations</a>. A path is the <a href="../pathways/ap-calc-ab-bridge.html">AP Calculus AB bridge</a>. Nearby tools: <a href="numerical-derivative.html">numerical derivative calculator</a> and <a href="limit-estimator.html">numerical limit estimator</a>.</p>

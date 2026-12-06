@@ -281,6 +281,23 @@
 <p>A repeated root is numerically fragile. A discriminant that should be zero may print as a tiny positive or negative number, splitting one eigenvalue into two close values or into a tiny imaginary part. If you expected a perfect square, check the entries.</p>
 <p>Eigenvalues are not entries of $A$ except in special cases (triangular matrices, for example). Do not read $a$ and $d$ as the spectrum unless you know the matrix is triangular.</p>
 <p>Without eigenvectors you cannot yet diagonalize, and you cannot yet say which direction stretches. The number $\lambda$ is the factor. The vector is the direction. This page only has the factor.</p>
+<!-- method-notes-start -->
+<h2 id="derivation">Derivation</h2>
+<p>An eigenvalue of a square matrix $A$ is a number $\lambda$ for which $A-\lambda I$ has determinant $0$. For entries $a$, $b$, $c$, $d$ that determinant expands to</p>
+<p>$$\lambda^{2}-(a+d)\lambda+(ad-bc)=0.$$</p>
+<p>The coefficient $a+d$ is the trace, and $ad-bc$ is the determinant. The roots are $[	ext{trace}\pm\sqrt{\text{trace}^{2}-4\det}]/2$, the same quadratic formula as on the quadratic page. Hand check the default rows $(2,1)$ and $(1,2)$. The trace is $4$ and the determinant is $3$. The discriminant is $16-12=4$, so the eigenvalues are $3$ and $1$. Their sum is the trace and their product is the determinant.</p>
+<h2 id="assumptions">Assumptions</h2>
+<p>The four entries are real numbers, and the arithmetic is floating point. A negative discriminant is reported as a complex conjugate pair. The page stops at the eigenvalues. It does not compute eigenvectors.</p>
+<h2 id="failure-cases">Failure cases</h2>
+<p>A repeated eigenvalue is not, by itself, a basis of eigenvectors. Geometric multiplicity can be smaller than the number of times the root appears, and this page cannot see that. A discriminant that should be zero can flip sign under rounding. Complex eigenvalues are correct algebra. They mean there is no real line that the map keeps. Do not treat the two numbers as a diagonalization until you have checked the eigenvectors by hand.</p>
+<h2 id="method-sources">Sources</h2>
+<ul class="source-list">
+<li><a href="https://hefferon.net/linearalgebra/" rel="noopener">Jim Hefferon, Linear Algebra</a></li>
+<li><a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" rel="noopener">MIT OpenCourseWare 18.06, Linear Algebra, Spring 2010</a></li>
+<li><a href="https://math.mit.edu/~gs/linearalgebra/" rel="noopener">Gilbert Strang, linear algebra notes</a></li>
+</ul>
+<p>Checked on 6 December 2026.</p>
+<!-- method-notes-end -->
 <h2>Related reading</h2>
 <p>The geometry is in <a href="../explainers/eigenvalues-plain-language.html">eigenvalues in plain language</a>. The factorization $A = PDP^{-1}$ is on <a href="../explainers/diagonalization.html">diagonalization explained</a>. Glossary: <a href="../glossary/#eigenvalue">eigenvalue</a>, <a href="../glossary/#eigenvector">eigenvector</a>, and <a href="../glossary/#eigenspace">eigenspace</a>. The surrounding map is <a href="../topics/linear-algebra.html">linear algebra</a>. A study order is the <a href="../pathways/linear-algebra-first-course.html">linear algebra first course</a> pathway.</p>
 <p>Build the determinant and products first on the <a href="matrix-2x2.html">2 by 2 matrix calculator</a>. Local linearization in several variables is <a href="../explainers/jacobian-matrices-plain-language.html">Jacobian matrices in plain language</a>. The same quadratic algebra appears on the <a href="quadratic-formula.html">quadratic formula calculator</a>.</p>
