@@ -366,6 +366,20 @@
 <p>Every partial derivative here is a central difference. The page samples a component one step $h$ to each side of the point, subtracts, and divides by $2h$. For a polynomial of degree at most $2$, that quotient matches the derivative you would write by hand, apart from ordinary rounding. For a rougher formula it is an estimate. Change $h$ by a factor of ten. If the stable digits hold, you are close to the slope. If they jump, the point may be a kink, a corner, or too close to a place where the formula breaks. The boxes start at $0.001$.</p>
 <p>The output is not a proof that a partial derivative exists, and it is not a proof of either theorem. It is a numerical check against algebra you did yourself. If the field is undefined at the point, or a sample beside the step is not finite, the page stops. Move the point, or repair the formula, before you treat that spot as a divergence or a curl.</p>
 
+<!-- method-notes-start -->
+<h2 id="derivation">Derivation</h2>
+<p>For a planar field with components $P$ and $Q$, the divergence is $P_{x}+Q_{y}$ and the scalar curl is $Q_{x}-P_{y}$. For a spatial field with components $P$, $Q$, and $R$, the divergence is $P_{x}+Q_{y}+R_{z}$ and the curl is $(R_{y}-Q_{z},\, P_{z}-R_{x},\, Q_{x}-P_{y})$. Divergence measures net outflow per unit volume at the point. Curl measures local rotation. This page estimates each partial by a central difference, the same pattern as the gradient calculator.</p>
+<h2 id="assumptions">Assumptions</h2>
+<p>Each component is finite on both sides of the point, and the step is a legal positive $h$. You have chosen a planar field or a spatial field to match the components you typed. A theorem that says a gradient field has curl zero needs the mixed partials to agree. A numerical estimate can show a tiny curl from rounding even when the exact curl is zero.</p>
+<h2 id="failure-cases">Failure cases</h2>
+<p>A component that is undefined at the point, or a step that leaves the domain, stops the run. A numerical zero is not a proof that the field is a gradient, and a numerical nonzero is not a proof of a source. Flux and circulation theorems need a region or a surface, not one point. These partials are estimates, not symbolic derivatives.</p>
+<h2 id="method-sources">Sources</h2>
+<ul class="source-list">
+<li><a href="https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl" rel="noopener">OpenStax Calculus Volume 3, divergence and curl</a></li>
+<li><a href="https://tutorial.math.lamar.edu/Classes/CalcIII/CurlDivergence.aspx" rel="noopener">Paul Dawkins, Online Math Notes, curl and divergence</a></li>
+</ul>
+<p>Checked on 6 December 2026.</p>
+<!-- method-notes-end -->
 <h2>Related reading</h2>
 <p>The course map is <a href="../topics/multivariable-vector-calculus.html">multivariable and vector calculus</a>. Circulation and the flux of the curl are on <a href="../explainers/stokes-theorem-intuition.html">Stokes theorem intuition</a>. Short lines: <a href="../glossary/#divergence">divergence</a>, <a href="../glossary/#curl">curl</a>, <a href="../glossary/#vector-field">vector field</a>, and <a href="../glossary/#gradient">gradient</a>.</p>
 <p>After the components are on your paper, the <a href="vector-ops.html">vector operations calculator</a> checks a dot product, a cross product, or a magnitude. A scalar function, when you want its gradient rather than the curl of a field, belongs on the <a href="gradient-directional-derivative.html">gradient and directional derivative calculator</a>.</p>

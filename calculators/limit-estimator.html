@@ -283,6 +283,22 @@
 <p>A removable hole can still produce a huge intermediate value if you land exactly on the hole. The sampler avoids $x=a$ on purpose. If you rewrite the formula badly, you can still hit a singularity on the ladder.</p>
 <p>Rapid oscillation such as $\sin(1/x)$ near $0$ can look settled at an unlucky sample and wild at the next. Finite samples do not replace a picture of the oscillation.</p>
 <p>As $|x|$ grows, a polynomial dominates, but a ratio of huge terms can overflow before it settles. Overflow is not the same as “the limit is infinity” in a careful course, though it is a hint to look at degrees.</p>
+<!-- method-notes-start -->
+<h2 id="derivation">Derivation</h2>
+<p>The definition says that $f(x)$ approaches $L$ as $x$ approaches $a$ when every positive tolerance around $L$ has a punctured window around $a$ in which $f$ stays inside that tolerance. This page does not search for the window. For a finite target it evaluates $f$ at $a$ plus and minus $10^{-1}$, $10^{-2}$, $10^{-3}$, $10^{-4}$, $10^{-5}$, and $10^{-6}$. It reports the average of the nearest finite value from the left and the nearest finite value from the right, and it prints the gap between them.</p>
+<p>An approach toward positive or negative infinity samples at $10$, $100$, $1000$, $10000$, $100000$, and $1000000$, with the chosen sign. Hand check the default $(x^{2}-1)/(x-1)$. For $x$ not equal to $1$ that quotient equals $x+1$, so the limit at $1$ is $2$. A small gap is still not a proof.</p>
+<h2 id="assumptions">Assumptions</h2>
+<p>The expression uses only the functions the parser accepts, and the samples that enter the average are finite. The point $a$ itself is never required, which is why a hole at $a$ can still have a limit.</p>
+<h2 id="failure-cases">Failure cases</h2>
+<p>A spike between the six distances is invisible. Oscillation, such as $\sin(1/x)$ as $x$ approaches $0$, can look calm or wild depending on where the samples land. A jump tends to show up as a large gap. That gap is a warning, not a theorem that the limit fails. A limit that is infinite, and a limit that fails to exist as a finite number, can both produce huge samples. If the page cannot collect enough finite samples, it stops instead of inventing a number.</p>
+<h2 id="method-sources">Sources</h2>
+<ul class="source-list">
+<li><a href="https://openstax.org/books/calculus-volume-1/pages/2-2-the-limit-of-a-function" rel="noopener">OpenStax Calculus Volume 1, the limit of a function</a></li>
+<li><a href="https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit" rel="noopener">OpenStax Calculus Volume 1, the precise definition of a limit</a></li>
+<li><a href="https://tutorial.math.lamar.edu/Classes/CalcI/DefnOfLimit.aspx" rel="noopener">Paul Dawkins, Online Math Notes, the definition of the limit</a></li>
+</ul>
+<p>Checked on 6 December 2026.</p>
+<!-- method-notes-end -->
 <h2>Related reading</h2>
 <p>The definition is unpacked in <a href="../explainers/epsilon-delta-intuition.html">epsilon delta intuition</a> and at <a href="../glossary/#limit">limit</a>, <a href="../glossary/#epsilon-delta">epsilon delta definition</a>, and <a href="../glossary/#continuity">continuity</a>. Once you have a candidate for $L$, the <a href="epsilon-delta-finder.html">epsilon delta finder</a> asks a sharper question. You also type epsilon, and the page searches for a large delta that keeps the sampled outputs inside that tolerance. That search is still a numerical check, not a proof. After a limit settles, slopes are in <a href="../explainers/what-a-derivative-measures.html">what a derivative actually measures</a> and on the <a href="numerical-derivative.html">numerical derivative calculator</a>.</p>
 <p>The map is <a href="../topics/calculus-foundations.html">calculus foundations</a>. A path is the <a href="../pathways/ap-calc-ab-bridge.html">AP Calculus AB bridge</a>. Accumulation after limits: <a href="integral-riemann.html">Riemann sum calculator</a>.</p>

@@ -59,7 +59,7 @@ Calculators run in the browser and give numerical estimates for learning. A nume
 
 ## Calculators
 
-- [All calculators](https://highermathguide.com/calculators/): index of the 27 browser tools
+- [All calculators](https://highermathguide.com/calculators/): index of the 27 browser tools. Each calculator page states a derivation, the assumptions, and the failure cases.
 - [Gradient and directional derivative calculator](https://highermathguide.com/calculators/gradient-directional-derivative.html): partial derivatives, the gradient, and a directional derivative at a point for functions of two or three variables
 - [Jacobian matrix calculator](https://highermathguide.com/calculators/jacobian.html): symbolic Jacobian matrix and determinant for one to three formulas in x, y, and z, with the value at a point
 - [Divergence and curl calculator](https://highermathguide.com/calculators/divergence-curl.html): divergence and curl of a planar or spatial vector field at a point, with an arrow plot

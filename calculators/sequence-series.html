@@ -288,6 +288,23 @@
 <p>Large $|r|^n$ overflows double precision. The page will say so. That overflow is not a convergence test. It is a computer running out of range.</p>
 <p>A common mistake is to treat a large finite $S_n$ as proof that the infinite series diverges, or a small $S_n$ as proof that it converges. Finite pictures can mislead. Use a test.</p>
 <p>$n$ is a term index and a count of terms here, starting at $a_1$. If your course indexes from $a_0$, shift the formulas before you compare.</p>
+<!-- method-notes-start -->
+<h2 id="derivation">Derivation</h2>
+<p>An arithmetic list starts at $a_{1}$ and adds the same difference $d$ each time, so the $n$th term is $a_{1}+(n-1)d$. The sum of the first $n$ terms is $n$ times the average of the first term and the last term:</p>
+<p>$$S_{n}=\frac{n}{2}\bigl(2a_{1}+(n-1)d\bigr).$$</p>
+<p>A geometric list multiplies by the same ratio $r$, so the $n$th term is $a_{1}r^{n-1}$. If $r$ is not $1$, the finite sum is $a_{1}(1-r^{n})/(1-r)$. If $r$ is $1$, every term equals $a_{1}$ and the sum is $na_{1}$.</p>
+<p>Hand check $a_{1}=2$, $d=3$, $n=10$. The tenth term is $2+9\cdot 3=29$, and the sum is $5\cdot(4+27)=155$.</p>
+<h2 id="assumptions">Assumptions</h2>
+<p>$n$ is an integer from $1$ to ten million. Both formulas are finite. They do not decide whether an infinite series converges. The geometric formula uses the separate $r=1$ case rather than dividing by zero.</p>
+<h2 id="failure-cases">Failure cases</h2>
+<p>A large ratio and a large $n$ can overflow a double, and the page then stops. A finite sum, even a huge one, is not an infinite sum. The harmonic series diverges even though its partial sums grow slowly. That argument lives on the sequences explainer. This page will still print a finite harmonic style total if you ask only for a finite arithmetic sum.</p>
+<h2 id="method-sources">Sources</h2>
+<ul class="source-list">
+<li><a href="https://openstax.org/books/calculus-volume-2/pages/5-1-sequences" rel="noopener">OpenStax Calculus Volume 2, sequences</a></li>
+<li><a href="https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series" rel="noopener">OpenStax Calculus Volume 2, infinite series</a></li>
+</ul>
+<p>Checked on 6 December 2026.</p>
+<!-- method-notes-end -->
 <h2>Related reading</h2>
 <p>The ideas live in <a href="../explainers/sequences-series-infinite-sums.html">sequences, series, and infinite sums</a> and <a href="../explainers/convergence-tests-series.html">convergence tests for series</a>. A Taylor polynomial is a different finite approximation: it matches a function and its derivatives at one point. The <a href="taylor-polynomial.html">Taylor polynomial calculator</a> builds that polynomial for e^x, sine, cosine, logarithms, and a few other standard functions. A telescoping series often starts by splitting a rational term. The <a href="partial-fractions.html">partial fraction decomposition calculator</a> writes that algebra. A sequence of partial sums settles only as a limit. The <a href="limit-estimator.html">numerical limit estimator</a> samples a function of a real variable. That is the same idea of approaching a value, and it is not a series test. Glossary: <a href="../glossary/#sequence">sequence</a>, <a href="../glossary/#series">series</a>, <a href="../glossary/#partial-sum">partial sum</a>, <a href="../glossary/#convergence">convergence</a>, <a href="../glossary/#ratio-test">ratio test</a>, <a href="../glossary/#root-test">root test</a>, and <a href="../glossary/#comparison-test">comparison test</a>.</p>
 <p>The surrounding map is <a href="../topics/calculus-foundations.html">calculus foundations</a>. The limit of those partial sums, written as an argument, is <a href="../topics/real-analysis-proofs.html">real analysis and proof habits</a>. A course path is the <a href="../pathways/ap-calc-ab-bridge.html">AP Calculus AB bridge</a>.</p>

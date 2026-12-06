@@ -398,6 +398,21 @@ y(0) = 1 · (1 + 0) = 1.
 The derivative at 0 is α C₁ + β C₂ = −1 + 2 · (1/2) = 0.
 The characteristic polynomial at −1 + 2i is zero because α = −b / (2a) and β² = −Δ / (4a²).</pre>
 
+<!-- method-notes-start -->
+<h2 id="derivation">Derivation</h2>
+<p>For constant coefficients, look for solutions of the form $y=e^{rx}$. Then $y'=re^{rx}$ and $y''=r^{2}e^{rx}$. Substitute into $ay''+by'+cy=0$. The exponential never vanishes, so it cancels, and what remains is the characteristic equation $ar^{2}+br+c=0$. The discriminant $b^{2}-4ac$ selects the form. Two distinct real roots $r_{1}$ and $r_{2}$ give $C_{1}e^{r_{1}x}+C_{2}e^{r_{2}x}$. A repeated root $r$ gives $(C_{1}+C_{2}x)e^{rx}$, because a second copy of the same exponential is not a second independent solution. Complex roots $\alpha\pm\beta i$, with $\beta$ written positive, give $e^{\alpha x}(C_{1}\cos(\beta x)+C_{2}\sin(\beta x))$.</p>
+<p>Hand check $y''-3y'+2y=0$. The characteristic equation is $r^{2}-3r+2=0$, with roots $1$ and $2$.</p>
+<h2 id="assumptions">Assumptions</h2>
+<p>The coefficients are constants, the equation is homogeneous, and $a$ is not zero. Two initial conditions, a value and a derivative at one time, fix $C_{1}$ and $C_{2}$ when you supply them. The names overdamped, critically damped, and underdamped assume the real parts of the roots are negative. The formulas themselves do not need that sign.</p>
+<h2 id="failure-cases">Failure cases</h2>
+<p>A coefficient that depends on $x$, a nonzero forcing term, and an order other than two are outside this page. Writing a repeated root as two copies of the same exponential drops the factor of $x$ and misses half the solutions. If a root has positive real part, the same formulas describe growth rather than decay. With no initial conditions the plot uses the sample choice $C_{1}=1$ and $C_{2}=1$. That curve is one member of the family, not the general solution.</p>
+<h2 id="method-sources">Sources</h2>
+<ul class="source-list">
+<li><a href="https://tutorial.math.lamar.edu/Classes/DE/IntroSecondOrder.aspx" rel="noopener">Paul Dawkins, Online Math Notes, introduction to second order equations</a></li>
+<li><a href="https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/" rel="noopener">MIT OpenCourseWare 18.03, Differential Equations, Spring 2010</a></li>
+</ul>
+<p>Checked on 6 December 2026.</p>
+<!-- method-notes-end -->
 <h2>Related reading</h2>
 <p>Place the equation on the <a href="../topics/differential-equations.html">differential equations</a> map. Separation, which is a different method, is the <a href="../explainers/separable-differential-equations.html">separable walkthrough</a>. The short definitions are <a href="../glossary/#differential-equation">differential equation</a> and <a href="../glossary/#initial-value-problem">initial value problem</a>. The independence test for the solutions you just found is the <a href="wronskian.html">Wronskian calculator</a>. The table-and-inverse route for the same initial value problem is the <a href="laplace-transform.html">Laplace transform calculator</a>.</p>
 <p>The discriminant step, without a differential equation around it, is the <a href="quadratic-formula.html">quadratic formula calculator</a>. A characteristic polynomial for a 2 by 2 matrix is a cousin, not the same object: the <a href="eigenvalue-2x2.html">eigenvalue calculator</a> solves that matrix problem. After you have an explicit y(x), the <a href="numerical-derivative.html">numerical derivative calculator</a> can audit the slope.</p>

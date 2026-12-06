@@ -380,6 +380,21 @@ The coefficients are not rational. They are rational multiples of e, and that is
 <p>Smooth on the real line is not the same as an infinite radius. arctan x has derivatives of every order everywhere, and its Maclaurin series still diverges for |x| &gt; 1. The partial polynomial at x = 2 is a number. It is not evidence that the series converges there.</p>
 <p>Two sign patterns cause most of the algebra errors. For sin x the derivatives at 0 cycle 0, 1, 0, −1. For ln(1+x) the coefficients are +1, −1/2, +1/3, −1/4, and the first omitted sign is the one people flip.</p>
 
+<!-- method-notes-start -->
+<h2 id="derivation">Derivation</h2>
+<p>The polynomial of degree at most $n$ that matches $f$ and its first $n$ derivatives at a center $a$ has one coefficient for each power. The $k$th derivative of $(x-a)^{k}$ is $k!$, so matching the $k$th derivative at $a$ forces the coefficient $f^{(k)}(a)/k!$. When $a=0$ the polynomial is called a Maclaurin polynomial. The series is the limit of these polynomials as $n$ grows, when that limit exists. Lagrange's form of the remainder says the error is $f^{(n+1)}(c)/(n+1)!$ times $(x-a)^{n+1}$ for some $c$ strictly between $a$ and $x$, when those derivatives exist. If the absolute value of that derivative is at most $M$ on the interval, the absolute error is at most $M|x-a|^{n+1}/(n+1)!$.</p>
+<p>The menu is the list of families this page can differentiate: $e^{x}$, $e$ to a constant times $x$, sine and cosine of $x$ or of a constant times $x$, $\ln(1+x)$, $\ln x$, $1/(1-x)$, $\arctan x$, $\sqrt{1+x}$, and $(1+x)$ to a power.</p>
+<h2 id="assumptions">Assumptions</h2>
+<p>The center is a point where the derivatives through order $n$ exist for the family you chose. The remainder ceiling needs a bound $M$ on the next derivative between $a$ and $x$. The page also states a radius for the series of that family. Inside that radius the polynomials are the right stand in. The polynomial itself can be evaluated farther out.</p>
+<h2 id="failure-cases">Failure cases</h2>
+<p>The remainder bound is a ceiling, not the exact error. If a derivative blows up on the interval, no such $M$ exists, and inventing one would be false comfort. Past the radius, a printed polynomial value is not evidence that the series converges. A coefficient of $0$ is a real term that vanished, which is why the even powers of sine are missing, not forgotten. The polynomial is not the infinite series.</p>
+<h2 id="method-sources">Sources</h2>
+<ul class="source-list">
+<li><a href="https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series" rel="noopener">OpenStax Calculus Volume 2, Taylor and Maclaurin series</a></li>
+<li><a href="https://tutorial.math.lamar.edu/Classes/CalcII/TaylorSeries.aspx" rel="noopener">Paul Dawkins, Online Math Notes, Taylor series</a></li>
+</ul>
+<p>Checked on 6 December 2026.</p>
+<!-- method-notes-end -->
 <h2>Related reading</h2>
 <p>A Taylor series is an infinite sum, so the meaning of convergence lives in <a href="../explainers/sequences-series-infinite-sums.html">sequences, series, and infinite sums</a>. The tests that decide many of those series, including the ratio test that explains a factorial in the denominator, are in <a href="../explainers/convergence-tests-series.html">convergence tests for series</a>. Finite arithmetic and geometric sums, which are a different question, are the <a href="sequence-series.html">sequence calculator</a>.</p>
 <p>The surrounding map is <a href="../topics/calculus-foundations.html">calculus foundations</a>. The argument that a remainder goes to zero, when a course asks you to write it, is on <a href="../topics/real-analysis-proofs.html">real analysis and proof habits</a>. After you have an explicit polynomial, the <a href="numerical-derivative.html">numerical derivative calculator</a> can audit the slope of P_n at the center. It should come back near f'(a). Glossary entries that sit next to this page: <a href="../glossary/#series">series</a>, <a href="../glossary/#partial-sum">partial sum</a>, and <a href="../glossary/#convergence">convergence</a>.</p>

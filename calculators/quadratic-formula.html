@@ -277,6 +277,21 @@
 <p>If $a=0$, the equation is linear, not quadratic, and the tool refuses the run. Do not force a dummy $a$ to sneak a linear equation through the formula.</p>
 <p>Floating point can nudge a tiny discriminant across zero. A $\Delta$ that should be exactly zero may print as a small positive or negative number, and the page will then report two close real roots or a tiny imaginary part. If the coefficients came from rounding, treat a hairline $\Delta$ with suspicion.</p>
 <p>Large coefficients can lose digits when $b^2$ and $4ac$ nearly cancel. The classic quadratic formula is algebraically exact and still numerically fragile in that case. If roots look wild, rescale the equation or check by substituting the reported $x$ back into $ax^2+bx+c$.</p>
+<!-- method-notes-start -->
+<h2 id="derivation">Derivation</h2>
+<p>Start from $ax^{2}+bx+c=0$ with $a$ not zero. Divide by $a$, then add the square of $b/(2a)$ to both sides. The left side becomes a square. Take square roots and clear the remaining denominator. The result is</p>
+<p>$$x=\frac{-b\pm\sqrt{b^{2}-4ac}}{2a}.$$</p>
+<p>The quantity under the square root is the discriminant. Its sign tells you whether there are two distinct real roots, one repeated real root, or a complex conjugate pair. Hand check the default coefficients $a=1$, $b=-3$, $c=2$. The discriminant is $9-8=1$. The roots are $(3+1)/2=2$ and $(3-1)/2=1$. Expanding $(x-1)(x-2)$ returns $x^{2}-3x+2$.</p>
+<h2 id="assumptions">Assumptions</h2>
+<p>The three boxes are the coefficients of one quadratic polynomial, and $a$ is not zero. The page evaluates the formula in floating point. It does not keep exact fractions, and it does not complete the square as a written lesson.</p>
+<h2 id="failure-cases">Failure cases</h2>
+<p>If $a$ is zero the equation is linear and the formula divides by $2a$, so the page refuses the run. A discriminant that ought to be zero can print as a tiny positive or negative number, and the page will then report two close real roots or a tiny imaginary part. When $b^{2}$ and $4ac$ nearly cancel, digits are lost even though the algebra is exact. Substitute a suspicious root back into $ax^{2}+bx+c$. Complex roots are not a failure of the formula. They mean the real graph misses the horizontal axis.</p>
+<h2 id="method-sources">Sources</h2>
+<ul class="source-list">
+<li><a href="https://openstax.org/books/intermediate-algebra-2e/pages/9-3-solve-quadratic-equations-using-the-quadratic-formula" rel="noopener">OpenStax Intermediate Algebra, second edition, the quadratic formula</a></li>
+</ul>
+<p>Checked on 6 December 2026.</p>
+<!-- method-notes-end -->
 <h2>Related reading</h2>
 <p>Quadratics sit under <a href="../topics/calculus-foundations.html">calculus foundations</a> because limits, derivatives, and integrals still need fluent algebra. Continuity of a polynomial is recorded at <a href="../glossary/#continuity">continuity</a>. Characteristic equations in linear algebra reuse the same discriminant idea: see the <a href="eigenvalue-2x2.html">2 by 2 eigenvalue calculator</a> and <a href="../explainers/eigenvalues-plain-language.html">eigenvalues in plain language</a>.</p>
 <p>A constant coefficient second order equation reuses that same discriminant. The <a href="second-order-ode.html">second order differential equation calculator</a> turns the roots into the three solution cases. Once those solutions are written, the <a href="wronskian.html">Wronskian calculator</a> tests linear independence, and the <a href="laplace-transform.html">Laplace transform calculator</a> inverts the transform of the same initial value problem. A course shaped path is the <a href="../pathways/ap-calc-ab-bridge.html">AP Calculus AB bridge</a>. Nearby algebra inside calculus tools: <a href="numerical-derivative.html">numerical derivative calculator</a>.</p>
