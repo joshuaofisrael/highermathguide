@@ -348,8 +348,12 @@ for (const file of htmlFiles) {
     const code = close > sm.index ? html.slice(sm.index + sm[0].length, close) : "";
     if (code.includes("/* hmg-consent */")) {
       consentBootstraps += 1;
-      if (!code.includes(GA_ID) || !code.includes(GA_SRC) || !code.includes('signals("denied")') || !code.includes('"granted"') || !code.includes('consent", "update"')) {
+      const region = '["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IS","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","GB","CH"]';
+      if (!code.includes(GA_ID) || !code.includes('analytics_storage: "denied"') || !code.includes('analytics_storage: "granted"') || !code.includes("wait_for_update: 500") || !code.includes('gtag("consent", "update"') || !code.includes("region: " + region)) {
         fail(`${file} consent bootstrap is missing Consent Mode or the measurement id`);
+      }
+      if (code.includes("createElement") || code.includes("ga-disable") || code.includes("text/plain") || code.includes("loadGa") || code.includes('ad_storage: "granted"') || code.includes("ad_user_data: value")) {
+        fail(`${file} consent bootstrap still gates gtag.js or grants ad storage`);
       }
       if (code.length > 2200) fail(`${file} consent bootstrap is ${code.length} characters`);
       continue;
@@ -363,16 +367,27 @@ for (const file of htmlFiles) {
   if (uiAt < 0 || uiAt < headEnd) fail(`${file} consent banner script must sit after the head`);
   const adsenseAt = html.indexOf(ADSENSE_SRC);
   const consentAt = html.indexOf("/* hmg-consent */");
+  const headOpen = html.indexOf("<head>");
   // AdSense detached 21 Nov 2026 until the account is approved (see seo-central/site-seo-rules.md). Do not re-add.
   if (adsenseAt >= 0 || html.indexOf("google-adsense-account") >= 0) fail(`${file} AdSense tag must stay off until approval`);
-  if (/<script\b[^>]*\bsrc=["']https:\/\/www\.googletagmanager\.com\/gtag\/js/i.test(html)) {
-    fail(`${file} loads gtag.js before consent`);
+  const gtagTag = `<script async src="${GA_SRC}"></script>`;
+  const gtagAt = html.indexOf(gtagTag);
+  const consentClose = html.indexOf("</script>", consentAt);
+  if (headOpen < 0 || consentAt !== headOpen + "<head>\n<script>\n".length) {
+    fail(`${file} consent defaults must be the first thing in head`);
   }
+  if (gtagAt !== consentClose + "</script>\n".length || html.indexOf(gtagTag, gtagAt + gtagTag.length) !== -1) {
+    fail(`${file} must load gtag.js once, async, immediately after consent defaults`);
+  }
+  if (gtagAt > headEnd) fail(`${file} gtag.js must sit in the head`);
   const cookieLinks = html.match(/<a href="#cookie-settings" id="cookie-settings" class="js-cookie-settings">Cookie settings<\/a>/g) || [];
   if (cookieLinks.length !== 1) fail(`${file} Cookie settings link count ${cookieLinks.length}`);
   if (file === "privacy/index.html") {
     const visible = stripTags(html);
     if (!visible.includes("Google Analytics 4")) fail("privacy page does not name Google Analytics 4");
+    if (!visible.includes("on every visit")) fail("privacy page does not say Google Analytics loads on every visit");
+    if (!visible.includes("cookieless pings")) fail("privacy page does not describe cookieless pings");
+    if (/not added|added only after|is not loaded unless/i.test(visible)) fail("privacy page still says Google Analytics waits for Accept before it loads");
     if (!html.includes("https://tools.google.com/dlpage/gaoptout")) fail("privacy page missing analytics opt out link");
     if (!html.includes("https://policies.google.com/technologies/partner-sites")) fail("privacy page missing partner sites link");
     if (/\b(compliant|compliance|GDPR|CCPA)\b/i.test(visible)) fail("privacy page claims legal compliance");
