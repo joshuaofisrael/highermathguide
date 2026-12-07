@@ -4,3 +4,5 @@ exclude:
   - tests
   - hold-queue.jsonl
   - _site
+include:
+  - _redirects
