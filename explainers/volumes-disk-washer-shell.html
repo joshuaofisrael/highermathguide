@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disks, Washers, and Shells, Higher Math Guide</title>
+<meta name="description" content="How to choose disks, washers, or shells, with a cone check, a washer that must be squared, and shells that match.">
+<link rel="canonical" href="https://highermathguide.com/explainers/volumes-disk-washer-shell.html">
+<meta name="theme-color" content="#2f4a7a">
+<meta property="og:title" content="Disks, Washers, and Shells, Higher Math Guide">
+<meta property="og:description" content="How to choose disks, washers, or shells, with a cone check, a washer that must be squared, and shells that match.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://highermathguide.com/explainers/volumes-disk-washer-shell.html">
+<meta property="og:site_name" content="Higher Math Guide">
+<meta property="og:image" content="https://highermathguide.com/images/riemann-sums-stone-terrace.webp">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Terraced stone steps rising along a curved hillside in warm late-afternoon light">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Disks, Washers, and Shells, Higher Math Guide">
+<meta name="twitter:description" content="How to choose disks, washers, or shells, with a cone check, a washer that must be squared, and shells that match.">
+<meta name="twitter:image" content="https://highermathguide.com/images/riemann-sums-stone-terrace.webp">
+<meta name="twitter:image:alt" content="Terraced stone steps rising along a curved hillside in warm late-afternoon light">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Disks, washers, and shells",
+  "description": "How to choose disks, washers, or shells, with a cone check, a washer that must be squared, and shells that match.",
+  "url": "https://highermathguide.com/explainers/volumes-disk-washer-shell.html",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://highermathguide.com/#organization",
+    "name": "Higher Math Guide",
+    "url": "https://highermathguide.com/",
+    "brand": {
+      "@type": "Brand",
+      "name": "Higher Math Guide"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://highermathguide.com/#organization",
+    "name": "Higher Math Guide",
+    "url": "https://highermathguide.com/",
+    "brand": {
+      "@type": "Brand",
+      "name": "Higher Math Guide"
+    }
+  },
+  "image": "https://highermathguide.com/images/riemann-sums-stone-terrace.webp",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://highermathguide.com/explainers/volumes-disk-washer-shell.html",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://highermathguide.com/#organization",
+    "name": "Higher Math Guide",
+    "url": "https://highermathguide.com/",
+    "brand": {
+      "@type": "Brand",
+      "name": "Higher Math Guide"
+    }
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which method should I try first?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Draw the strip perpendicular to the axis. If it reaches the axis, write a disk. If it has a hole, write a washer and square both radii before you subtract. If getting those radii means inverting an ugly function, turn the strip parallel to the axis and write a shell."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I subtract the radii and then square?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The area of a washer is pi R^2 minus pi r^2, which is pi times (R^2 minus r^2). It is not pi(R-r)^2, and it is not pi(R-r). For the region between y=x and y=x^2 on [0,1], revolved around the x axis, the correct volume is 2pi/15. Integrating the difference of the radii produces pi/6, which is the volume of that region around the y axis instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should shells and washers give the same number?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only when they describe the same solid. The region between y=x and y=x^2 on [0,1] has volume pi/6 around the y axis, by shells and by washers. Around the x axis the volume is 2pi/15. A mismatch on the same axis means a radius is backwards."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What changes if the axis is y=2 instead of the x axis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every radius. The radius is the distance to the axis you named. Under y=x from 0 to 1, revolved around y=2, the outer radius is 2 and the inner radius is 2-x, and the volume is 5pi/3. Using x as the radius computes a different solid and gives pi/3."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://highermathguide.com/explainers/volumes-disk-washer-shell.html#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://highermathguide.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Explainers",
+      "item": "https://highermathguide.com/explainers/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Disks, washers, and shells",
+      "item": "https://highermathguide.com/explainers/volumes-disk-washer-shell.html"
+    }
+  ]
+}
+</script>
+<script>
+/* hmg-consent */
+(function () {
+  var KEY = "hmg-consent";
+  var ID = "G-9MKRPRJMF5";
+  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  function read() {
+    try {
+      var value = localStorage.getItem(KEY) || "";
+      return value === "granted" || value === "denied" ? value : "";
+    } catch (err) {
+      return "";
+    }
+  }
+  function signals(value) {
+    return {
+      ad_storage: value,
+      ad_user_data: value,
+      ad_personalization: value,
+      analytics_storage: value
+    };
+  }
+  var stored = read();
+  var defaults = signals("denied");
+  if (!stored) defaults.wait_for_update = 500;
+  gtag("consent", "default", defaults);
+  function loadGa() {
+    if (document.getElementById("hmg-gtag")) return;
+    var tag = document.createElement("script");
+    tag.id = "hmg-gtag";
+    tag.async = true;
+    tag.src = SRC;
+    document.head.appendChild(tag);
+    gtag("js", new Date());
+    gtag("config", ID);
+  }
+  window.hmgSetConsent = function (choice) {
+    var next = choice === "granted" ? "granted" : "denied";
+    try { localStorage.setItem(KEY, next); } catch (err) {}
+    gtag("consent", "update", signals(next));
+    if (next === "granted") loadGa();
+    return next;
+  };
+  window.hmgConsent = function () { return read(); };
+  if (stored === "granted") window.hmgSetConsent("granted");
+})();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="logo" href="../">Higher <span>Math</span> Guide</a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="site-nav" id="site-nav" aria-label="Primary">
+<ul>
+<li><a href="../">Home</a></li>
+<li><a href="../topics/">Topics</a></li>
+<li><a href="../explainers/" aria-current="page">Explainers</a></li>
+<li><a href="../glossary/">Glossary</a></li>
+<li><a href="../pathways/">Pathways</a></li>
+<li><a href="../calculators/">Calculators</a></li>
+<li><a href="../about/">About</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contact/" class="nav-cta">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="wrap">
+<article class="narrow">
+<header class="hero" style="border:none;margin:0;padding-bottom:0">
+<h1>Disks, washers, and shells</h1>
+<p class="byline">By the Higher Math Guide editorial team. Last reviewed: 9 December 2026.</p>
+<p class="article-meta">Explainer · Calculus · Educational only · Updated 9 Dec 2026</p>
+</header>
+<figure class="article-figure">
+<img src="../images/riemann-sums-stone-terrace.webp" alt="Terraced stone steps rising along a curved hillside in warm late-afternoon light" width="1280" height="720" loading="lazy" decoding="async">
+<figcaption>Stacked steps, not a graph. Volume by slicing stacks cross sections in the same spirit, and the picture is not the integral. <a class="src" href="../image-policy/">Source</a></figcaption>
+</figure>
+<div class="article-body">
+
+<p>Pick the strip before you pick the formula. If the strip is perpendicular to the axis of rotation, the slice is a disk, or a washer when the slice has a hole. If the strip is parallel to that axis, the slice is a cylindrical shell. <a href="https://openstax.org/books/calculus-volume-1/pages/6-3-volumes-of-revolution-cylindrical-shells" rel="noopener noreferrer">OpenStax Calculus Volume 1, section 6.3</a>, says this in the language of axes: disks and washers integrate along the coordinate axis parallel to the axis of revolution, and shells integrate along the coordinate axis perpendicular to it. Choosing the variable is the advantage. The formula is not.</p>
+
+<h2>Disks, checked against a cone</h2>
+<p><a href="https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing" rel="noopener noreferrer">Section 6.2</a> states the disk method as equation 6.3. If $f$ is continuous and does not go below the axis, the region under $y=f(x)$ from $a$ to $b$, revolved around the $x$ axis, has volume</p>
+<p>$$V=\int_{a}^{b}\pi [f(x)]^{2}\,dx.$$</p>
+<p>The cross section is a circle of radius $f(x)$. You square the radius, multiply by $\pi$, and integrate. Revolve $y=x$ from $0$ to $2$ around the $x$ axis:</p>
+<p>$$V=\pi\int_{0}^{2}x^{2}\,dx=\pi\left[\frac{x^{3}}{3}\right]_{0}^{2}=\frac{8\pi}{3}.$$</p>
+<p>That solid is a cone of radius $2$ and height $2$. The geometric formula is $\frac{1}{3}\pi r^{2}h=\frac{1}{3}\pi\cdot 4\cdot 2=\frac{8\pi}{3}$. Same number. Section 6.2 asks you to derive the cone formula by slicing, as an exercise, which is this comparison with the letters left in. If your integral for a cone does not match $\frac{1}{3}\pi r^{2}h$, the integral is wrong. Do not "fix" the geometry formula.</p>
+<p>A second disk, with no famous name, so the square is the only thing to get right: revolve $y=\sqrt{x}$ from $0$ to $4$ around the $x$ axis. The radius is $\sqrt{x}$, and its square is $x$, so</p>
+<p>$$V=\pi\int_{0}^{4}x\,dx=\pi\left[\frac{x^{2}}{2}\right]_{0}^{4}=8\pi.$$</p>
+<p>Forgetting the square and integrating $\pi\sqrt{x}$ is a different solid. The antiderivative would involve $x^{3/2}$, and nothing in the cone check would have caught it, because the cone's radius was already $x$ and squaring it was obvious. Square even when it seems to do nothing, and especially when it seems to do something messy.</p>
+
+<h2>Washers, and the square you must not skip</h2>
+<p>A washer is a disk with a hole. Equation 6.5 in section 6.2 says: if $f(x)\ge g(x)\ge 0$ on $[a,b]$, the volume of the region between them, revolved around the $x$ axis, is</p>
+<p>$$V=\int_{a}^{b}\pi\left([f(x)]^{2}-[g(x)]^{2}\right)\,dx.$$</p>
+<p>You square, then subtract. You do not subtract and then square. OpenStax introduces the picture with the region between $y=x$ and $y=1$ on $[1,4]$, revolved around the $x$ axis. The outer radius is $x$ and the inner radius is $1$, so the area of a slice is $\pi(x^{2}-1)$, and</p>
+<p>$$V=\pi\int_{1}^{4}(x^{2}-1)\,dx=\pi\left[\frac{x^{3}}{3}-x\right]_{1}^{4}=\pi\left(\left(\frac{64}{3}-4\right)-\left(\frac{1}{3}-1\right)\right)=\pi\left(\frac{52}{3}+\frac{2}{3}\right)=18\pi.$$</p>
+<p>That $18\pi$ is the value of this integral. It is the calculation to reproduce, not a number to memorize.</p>
+<p>Our own region, between $y=x$ and $y=x^{2}$ from $0$ to $1$, revolved around the $x$ axis. On that interval the line is above the parabola, so the outer radius is $x$ and the inner radius is $x^{2}$:</p>
+<p>$$V=\pi\int_{0}^{1}(x^{2}-x^{4})\,dx=\pi\left[\frac{x^{3}}{3}-\frac{x^{5}}{5}\right]_{0}^{1}=\pi\left(\frac{1}{3}-\frac{1}{5}\right)=\frac{2\pi}{15}.$$</p>
+<p>The mistake of integrating $\pi(x-x^{2})$, subtracting the radii before squaring, gives $\pi(1/2-1/3)=\pi/6$. That number will show up again on this page, as the volume of a different solid. If you see $\pi/6$ for this region around the $x$ axis, you skipped the squares. $\pi/6$ is not a rough version of $2\pi/15$.</p>
+
+<h2>Shells, and a case where both methods agree</h2>
+<p>Equation 6.6 in section 6.3: if $f$ is continuous and does not go below the axis, the region under $y=f(x)$ from $a$ to $b$, revolved around the $y$ axis, has volume</p>
+<p>$$V=\int_{a}^{b}2\pi x f(x)\,dx.$$</p>
+<p>OpenStax's first shell example is $f(x)=1/x$ on $[1,3]$. The $x$ in the shell formula cancels the $x$ in the denominator:</p>
+<p>$$V=\int_{1}^{3}2\pi x\cdot\frac{1}{x}\,dx=\int_{1}^{3}2\pi\,dx=4\pi.$$</p>
+<p>The cancellation is the reason they chose $1/x$. It is also a trap if you cancel before checking that $x\neq 0$ on the interval. Here $x$ runs from $1$ to $3$, so you are safe. On an interval that included $0$, $1/x$ was never a height to begin with.</p>
+<p>Take the region between $y=x$ and $y=x^{2}$ on $[0,1]$ again, and revolve it around the $y$ axis. A vertical strip at position $x$ has height $x-x^{2}$ and radius $x$, so shells say</p>
+<p>$$V=\int_{0}^{1}2\pi x(x-x^{2})\,dx=2\pi\int_{0}^{1}(x^{2}-x^{3})\,dx=2\pi\left[\frac{x^{3}}{3}-\frac{x^{4}}{4}\right]_{0}^{1}=2\pi\left(\frac{1}{3}-\frac{1}{4}\right)=\frac{\pi}{6}.$$</p>
+<p>Washers in the other variable should agree, because it is the same solid. For $y$ from $0$ to $1$, $x$ runs from the line $x=y$ out to the parabola $x=\sqrt{y}$. Outer radius $\sqrt{y}$, inner radius $y$:</p>
+<p>$$V=\pi\int_{0}^{1}\left(y-y^{2}\right)\,dy=\pi\left[\frac{y^{2}}{2}-\frac{y^{3}}{3}\right]_{0}^{1}=\pi\left(\frac{1}{2}-\frac{1}{3}\right)=\frac{\pi}{6}.$$</p>
+<p>Same volume. If your shell integral and your washer integral disagree, one radius is upside down or you revolved around a different axis. The $x$ axis volume of this region was $2\pi/15$. That solid is shorter and fatter in a different way. Do not average the two answers.</p>
+<p>Shells can also recover the $8\pi$ disk from $y=\sqrt{x}$ on $[0,4]$, if you insist. A horizontal strip at height $y$ runs from $x=y^{2}$ to $x=4$, and revolving around the $x$ axis makes the radius $y$:</p>
+<p>$$V=\int_{0}^{2}2\pi y(4-y^{2})\,dy=2\pi\left[2y^{2}-\frac{y^{4}}{4}\right]_{0}^{2}=2\pi(8-4)=8\pi.$$</p>
+<p>It matches, and it was more work. When the function is already solved for $y$ and you are revolving around the $x$ axis, write the disk. Switch to shells when solving for the other variable is ugly, or when the axis is the $y$ axis and you do not want to invert the function. Revolving $y=x+\sin x$ around the $y$ axis is a shell problem. Solving for $x$ is not a reasonable first move.</p>
+
+<h2>An axis that is not a coordinate axis</h2>
+<p>Revolve the region under $y=x$ from $0$ to $1$ around the line $y=2$, not around the $x$ axis. The slice perpendicular to the $x$ axis is a washer. The far edge of the region is $y=0$, which sits $2$ units from the line $y=2$. The near edge is $y=x$, which sits $2-x$ units from that line. So</p>
+<p>$$V=\pi\int_{0}^{1}\left(2^{2}-(2-x)^{2}\right)\,dx=\pi\int_{0}^{1}(4x-x^{2})\,dx=\pi\left[2x^{2}-\frac{x^{3}}{3}\right]_{0}^{1}=\pi\left(2-\frac{1}{3}\right)=\frac{5\pi}{3}.$$</p>
+<p>Using the function value $x$ as the radius gives the disk around the $x$ axis, $\pi\int_{0}^{1}x^{2}\,dx=\pi/3$, which is a different solid. The radius is the distance to the axis you named. If the axis moves, every radius moves with it. A sketch with the line $y=2$ drawn, and one segment from that line down to $y=x$ and another down to $y=0$, is worth more than another formula.</p>
+
+<table class="stat-table">
+<thead>
+<tr><th>Method</th><th>Strip</th><th>What you integrate</th><th>Skip it when</th></tr>
+</thead>
+<tbody>
+<tr><td>Disk</td><td>Perpendicular to the axis, no hole</td><td>$\pi$ times radius squared</td><td>The region does not reach the axis. That hole is a washer.</td></tr>
+<tr><td>Washer</td><td>Perpendicular to the axis, with a hole</td><td>$\pi$ times (outer squared minus inner squared)</td><td>You would have to invert an ugly function to get those radii. Try shells.</td></tr>
+<tr><td>Shell</td><td>Parallel to the axis</td><td>$2\pi$ times radius times height times thickness</td><td>The disk is already one line, as with $y=\sqrt{x}$ around the $x$ axis.</td></tr>
+</tbody>
+</table>
+
+<h2>What has to be true before the integral means volume</h2>
+<p>OpenStax asks $f$ to be continuous, and for the disk and shell rules quoted above it asks $f$ not to go below the axis, so the radius is the function value rather than an absolute value. If the graph dips below the axis and you still revolve the region between the graph and the axis, the radius is the distance, $|f(x)|$, and squaring makes the sign irrelevant. If you are between two curves, the outer radius is the one farther from the axis, which is not always the function you wrote first. On $[0,1]$, $x$ is farther from the $x$ axis than $x^{2}$ is. To the right of $x=1$ that inequality flips, and a formula copied from $[0,1]$ onto $[1,2]$ swaps outer and inner without warning.</p>
+<p>The integral is a limit of slice volumes. <a href="riemann-sums-intuition.html">Riemann sums</a> is that limit in one variable, and the <a href="../calculators/integral-riemann.html">Riemann sum calculator</a> will draw rectangles for an integrand you already trust. It will not decide whether the integrand should have been $\pi(x^{2}-x^{4})$ or $2\pi x(x-x^{2})$. Write the slice, then use the calculator as a numerical check on the definite integral. The <a href="fundamental-theorem-of-calculus.html">fundamental theorem</a> is what turns the antiderivative into the number. If the antiderivative is the hard part, <a href="u-substitution-explained.html">u substitution</a> and <a href="integration-by-parts-intuition.html">integration by parts</a> are the two techniques that show up inside these volume integrals. They do not choose the radius.</p>
+
+<p>Last reviewed: 9 December 2026.</p>
+
+<h2 id="faq">Questions while the integral is still unset</h2>
+<section class="faq-item" id="which-first">
+<h3>Which method should I try first?</h3>
+<p>Draw the strip perpendicular to the axis. If it reaches the axis, write a disk. If it has a hole, write a washer and square both radii before you subtract. If getting those radii means inverting an ugly function, turn the strip parallel to the axis and write a shell.</p>
+</section>
+<section class="faq-item" id="square-order">
+<h3>Do I subtract the radii and then square?</h3>
+<p>No. The area of a washer is $\pi R^{2}-\pi r^{2}$, which is $\pi(R^{2}-r^{2})$. It is not $\pi(R-r)^{2}$, and it is not $\pi(R-r)$. For the region between $y=x$ and $y=x^{2}$ on $[0,1]$, revolved around the $x$ axis, the correct volume is $2\pi/15$. Integrating the difference of the radii produces $\pi/6$, which is the volume of that region around the $y$ axis instead.</p>
+</section>
+<section class="faq-item" id="both-methods">
+<h3>Should shells and washers give the same number?</h3>
+<p>Only when they describe the same solid. The region between $y=x$ and $y=x^{2}$ on $[0,1]$ has volume $\pi/6$ around the $y$ axis, by shells and by washers. Around the $x$ axis the volume is $2\pi/15$. A mismatch on the same axis means a radius is backwards.</p>
+</section>
+<section class="faq-item" id="moved-axis">
+<h3>What changes if the axis is $y=2$ instead of the $x$ axis?</h3>
+<p>Every radius. The radius is the distance to the axis you named. Under $y=x$ from $0$ to $1$, revolved around $y=2$, the outer radius is $2$ and the inner radius is $2-x$, and the volume is $5\pi/3$. Using $x$ as the radius computes a different solid and gives $\pi/3$.</p>
+</section>
+
+<div class="related"><h2>Related</h2>
+<p>The limit that makes a slice volume into an integral is <a href="riemann-sums-intuition.html">Riemann sums</a>. Evaluating the antiderivative is the <a href="fundamental-theorem-of-calculus.html">fundamental theorem of calculus</a>. When the antiderivative itself is the obstacle, use <a href="u-substitution-explained.html">u substitution</a> or <a href="integration-by-parts-intuition.html">integration by parts</a>. The other applied chapter, fences and boxes rather than solids, is <a href="applied-optimization.html">applied optimization</a>. The course map is <a href="../topics/calculus-foundations.html">calculus foundations</a>, and a numerical check on an integrand you have already written is the <a href="../calculators/integral-riemann.html">Riemann sum calculator</a>.</p>
+</div>
+</div>
+</article>
+</div>
+</main>
+
+<footer class="site-footer">
+<div class="footer-inner">
+<div>
+<a class="logo" href="../" style="color:#fff;text-decoration:none">Higher <span style="color:#a8b8d4">Math</span> Guide</a>
+<p style="margin:0.6rem 0 0;max-width:28rem">Higher mathematics, explained without the fog. A free learning resource.</p>
+</div>
+<div>
+<h2>Explore</h2>
+<ul>
+<li><a href="../topics/">Topics</a></li>
+<li><a href="../explainers/">Explainers</a></li>
+<li><a href="../glossary/">Glossary</a></li>
+<li><a href="../pathways/">Pathways</a></li>
+<li><a href="../calculators/">Calculators</a></li>
+<li><a href="../sources/">Sources</a></li>
+</ul>
+</div>
+<div>
+<h2>About</h2>
+<ul>
+<li><a href="../about/">About</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contact/">Contact</a></li>
+<li><a href="../disclaimer/">Disclaimer</a></li>
+<li><a href="../terms/">Terms</a></li>
+<li><a href="../privacy/">Privacy</a></li>
+<li><a href="../editorial/">Editorial policy</a></li>
+<li><a href="../image-policy/">Image policy</a></li>
+<li><a href="../contact/">Email</a></li>
+</ul>
+</div>
+<div class="footer-cta">
+<p>Questions, a correction, or a topic you want explained? This site is free and educational.</p>
+<a class="btn" href="../contact/">Write to Higher Math Guide</a>
+</div>
+<nav class="footer-legal" aria-label="Legal">
+<a href="../terms/">Terms</a>
+<a href="../disclaimer/">Disclaimer</a>
+<a href="../privacy/">Privacy</a>
+<a href="../image-policy/">Image policy</a>
+<a href="../contact/">Contact</a>
+<a href="../copyright/">Copyright</a>
+<a href="#cookie-settings" id="cookie-settings" class="js-cookie-settings">Cookie settings</a>
+</nav>
+</div>
+</footer>
+<script src="../js/main.js"></script>
+<script>
+/* hmg-consent-ui */
+(function () {
+  function banner() { return document.getElementById("hmg-consent"); }
+  function current() { return window.hmgConsent ? window.hmgConsent() : ""; }
+  function paint(box) {
+    var stored = current();
+    var buttons = box.querySelectorAll("button[data-consent]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-consent") === stored ? "true" : "false");
+    }
+  }
+  function links() { return document.querySelectorAll(".js-cookie-settings"); }
+  function syncLinks(open) {
+    var nodes = links();
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].setAttribute("aria-controls", "hmg-consent");
+      nodes[i].setAttribute("aria-expanded", open ? "true" : "false");
+    }
+  }
+  function show(moveFocus) {
+    var box = banner();
+    if (!box) return;
+    box.hidden = false;
+    paint(box);
+    syncLinks(true);
+    if (moveFocus) box.focus();
+  }
+  function hide() {
+    var box = banner();
+    if (!box) return;
+    box.hidden = true;
+    syncLinks(false);
+  }
+  function build() {
+    if (banner()) return;
+    var box = document.createElement("div");
+    box.id = "hmg-consent";
+    box.className = "consent-banner";
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", "Cookie choices");
+    box.tabIndex = -1;
+    box.hidden = true;
+    var text = document.createElement("p");
+    text.id = "hmg-consent-text";
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    var policy = document.createElement("a");
+    policy.href = "https://highermathguide.com/privacy/";
+    policy.textContent = "Read the privacy policy";
+    text.appendChild(policy);
+    text.appendChild(document.createTextNode("."));
+    var actions = document.createElement("div");
+    actions.className = "consent-actions";
+    [["Reject", "denied"], ["Accept", "granted"]].forEach(function (pair) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("data-consent", pair[1]);
+      btn.textContent = pair[0];
+      actions.appendChild(btn);
+    });
+    box.appendChild(text);
+    box.appendChild(actions);
+    box.addEventListener("click", function (event) {
+      var target = event.target;
+      if (!target || !target.getAttribute) return;
+      var value = target.getAttribute("data-consent");
+      if (value !== "granted" && value !== "denied") return;
+      if (window.hmgSetConsent) window.hmgSetConsent(value);
+      hide();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || box.hidden) return;
+      if (!current()) return;
+      hide();
+    });
+    var skip = document.querySelector(".skip-link");
+    if (skip && skip.parentNode) skip.parentNode.insertBefore(box, skip.nextSibling);
+    else document.body.appendChild(box);
+  }
+  function openSettings(event) {
+    if (event && event.preventDefault) event.preventDefault();
+    build();
+    show(true);
+  }
+  window.hmgOpenConsent = openSettings;
+  function boot() {
+    build();
+    var nodes = links();
+    for (var i = 0; i < nodes.length; i++) nodes[i].addEventListener("click", openSettings);
+    var stored = current();
+    if (!stored) show(false);
+    else if (location.hash === "#cookie-settings") show(true);
+    else syncLinks(false);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2a796980ec83472687c1d36c60177e23"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "$", right: "$", display: false},
+      {left: "\\(", right: "\\)", display: false}
+    ]});
+  }
+});
+</script>
+</body>
+</html>

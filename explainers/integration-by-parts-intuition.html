@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Integration by Parts Intuition, Higher Math Guide</title>
-<meta name="description" content="Why integration by parts swaps one integral for another using the product rule backwards, with the LIATE hint and two worked patterns.">
+<meta name="description" content="Integration by parts from the product rule, including a squared polynomial, definite integrals, the loop for e to the x sine, and the integral LIATE gets wrong.">
 <link rel="canonical" href="https://highermathguide.com/explainers/integration-by-parts-intuition.html">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="Integration by Parts Intuition, Higher Math Guide">
-<meta property="og:description" content="Why integration by parts swaps one integral for another using the product rule backwards, with the LIATE hint and two worked patterns.">
+<meta property="og:description" content="Integration by parts from the product rule, including a squared polynomial, definite integrals, the loop for e to the x sine, and the integral LIATE gets wrong.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://highermathguide.com/explainers/integration-by-parts-intuition.html">
 <meta property="og:site_name" content="Higher Math Guide">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Open grid notebook and wooden ruler on a desk beside a blank whiteboard">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Integration by Parts Intuition, Higher Math Guide">
-<meta name="twitter:description" content="Why integration by parts swaps one integral for another using the product rule backwards, with the LIATE hint and two worked patterns.">
+<meta name="twitter:description" content="Integration by parts from the product rule, including a squared polynomial, definite integrals, the loop for e to the x sine, and the integral LIATE gets wrong.">
 <meta name="twitter:image" content="https://highermathguide.com/images/integration-by-parts-desk.webp">
 <link rel="stylesheet" href="../css/styles.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
@@ -30,7 +30,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Integration by parts: the product rule run in reverse",
-  "description": "Why integration by parts swaps one integral for another using the product rule backwards, with the LIATE hint and two worked patterns.",
+  "description": "Integration by parts from the product rule, including a squared polynomial, definite integrals, the loop for e to the x sine, and the integral LIATE gets wrong.",
   "url": "https://highermathguide.com/explainers/integration-by-parts-intuition.html",
   "author": {
     "@type": "Organization",
@@ -56,7 +56,7 @@
   "isAccessibleForFree": true,
   "inLanguage": "en",
   "datePublished": "2026-11-05",
-  "dateModified": "2026-11-05"
+  "dateModified": "2026-12-09"
 }
 </script>
 <script type="application/ld+json">
@@ -215,7 +215,7 @@
 <header class="hero" style="border:none;margin:0;padding-bottom:0">
 <h1>Integration by parts: the product rule run in reverse</h1>
 <p class="byline">By the Higher Math Guide editorial team</p>
-<p class="article-meta">Explainer · Calculus · Educational only · Updated 5 Nov 2026</p>
+<p class="article-meta">Explainer · Calculus · Educational only · Updated 9 Dec 2026</p>
 </header>
 <figure class="article-photo">
 <img src="../images/integration-by-parts-desk.webp" alt="Open grid notebook and wooden ruler on a desk beside a blank whiteboard" width="1280" height="720" loading="lazy" decoding="async">
@@ -230,7 +230,7 @@
 You choose a factor to call \(u\) (differentiate it) and a factor to call \(dv\) (integrate it). The goal is a new integral that is easier than the original.</p>
 
 <h2>How to choose \(u\) and \(dv\)</h2>
-<p>A common classroom mnemonic is LIATE (rough priority for \(u\)): Logarithmic, Inverse trig, Algebraic, Trig, Exponential. Prefer a \(u\) that simplifies when differentiated and a \(dv\) that is easy to integrate. The mnemonic is a hint, not a theorem — if the new integral looks worse, swap choices.</p>
+<p>A common classroom mnemonic is LIATE (rough priority for \(u\)): Logarithmic, Inverse trig, Algebraic, Trig, Exponential. Prefer a \(u\) that simplifies when differentiated and a \(dv\) that is easy to integrate. The mnemonic is a hint, not a theorem. If the new integral looks worse, swap choices.</p>
 
 <h2>Pattern 1: polynomial times exponential</h2>
 <p>For \(\int x e^{x}\,dx\), take \(u=x\), \(dv=e^{x}\,dx\). Then \(du=dx\), \(v=e^{x}\), so
@@ -246,8 +246,51 @@ One parts step clears the polynomial factor.</p>
 \]
 Parts turns a lonely log into an algebraic integral.</p>
 
-<h2>When to stop or loop</h2>
-<p>Sometimes parts produces a similar integral (classic: \(\int e^{x}\sin x\,dx\)). Apply parts twice and solve algebraically for the original integral. Related techniques: <a href="partial-fractions-intuition.html">partial fractions</a>, <a href="separable-differential-equations.html">separable DEs</a>, and <a href="../calculators/">calculators</a> for checks — not substitutes for understanding.</p>
+
+<h2>A polynomial that needs two passes</h2>
+<p>For \(\int x^{2}e^{x}\,dx\), the algebraic factor still simplifies when you differentiate it, so take \(u=x^{2}\) and \(dv=e^{x}\,dx\). Then \(du=2x\,dx\) and \(v=e^{x}\), and</p>
+<p>\[\int x^{2}e^{x}\,dx = x^{2}e^{x}-2\int x e^{x}\,dx.\]</p>
+<p>The new integral is the one already worked above: \(\int x e^{x}\,dx = xe^{x}-e^{x}\), up to a constant we attach once at the end. Substitute it:</p>
+<p>\[\int x^{2}e^{x}\,dx = x^{2}e^{x}-2(xe^{x}-e^{x})+C = e^{x}(x^{2}-2x+2)+C.\]</p>
+<p>Differentiate the result before you trust it. The product rule on \(e^{x}(x^{2}-2x+2)\) gives \(e^{x}(x^{2}-2x+2)+e^{x}(2x-2)\). The \(2x\) and the \(-2x\) cancel, and the constants \(2-2\) cancel, leaving \(x^{2}e^{x}\). If a leftover \(2xe^{x}\) survives, the minus sign in front of the \(2\) was dropped on the way back from the first pass.</p>
+<p>A table is the same bookkeeping when the polynomial is longer and the other factor can be integrated as many times as you like. Write \(u\) down the left until it hits \(0\), write the integrals of \(dv\) down the right, and alternate signs:</p>
+<table class="stat-table">
+<thead>
+<tr><th>Sign</th><th>Differentiate</th><th>Integrate</th></tr>
+</thead>
+<tbody>
+<tr><td>\(+1\)</td><td>\(x^{2}\)</td><td>\(e^{x}\)</td></tr>
+<tr><td>\(-1\)</td><td>\(2x\)</td><td>\(e^{x}\)</td></tr>
+<tr><td>\(+1\)</td><td>\(2\)</td><td>\(e^{x}\)</td></tr>
+<tr><td>stop</td><td>\(0\)</td><td></td></tr>
+</tbody>
+</table>
+<p>Reading across and then down, \(x^{2}e^{x}-2xe^{x}+2e^{x}+C\), the same antiderivative. Stop the table when the differentiated column is zero. Do not start a table when the integrated column cycles, as sine does, or when you cannot integrate it, as \(1/x\) inside a product often cannot. The table is not a different theorem. It is a way to avoid losing a sign on the third pass.</p>
+
+<h2>Definite integrals</h2>
+<p>On a definite integral the constant cancels, and forgetting the lower limit does not. From \(0\) to \(1\),</p>
+<p>\[\int_{0}^{1} xe^{x}\,dx = \bigl[e^{x}(x-1)\bigr]_{0}^{1} = e^{1}(0)-e^{0}(0-1) = 0-(-1) = 1.\]</p>
+<p>The same antiderivative written as \(xe^{x}-e^{x}\) gives \((e-e)-(0-1)=1\). Both evaluations are the check. An indefinite integral on this page that lacks \(+C\) is unfinished. A definite integral that lacks the lower limit is a different mistake, and a correct \(+C\) will not repair it.</p>
+<p>From \(1\) to \(e\), the logarithm pattern gives</p>
+<p>\[\int_{1}^{e}\ln x\,dx = \bigl[x\ln x-x\bigr]_{1}^{e} = (e-e)-(0-1) = 1.\]</p>
+<p>At the bottom endpoint, \(1\cdot\ln 1=0\). People replace that with \(1\) because the log "feels like it should contribute." It contributes nothing, and the \(-x\) at \(x=1\) is the entire lower value.</p>
+
+<h2>Where the mnemonic points the wrong way</h2>
+<p>LIATE ranks an algebraic factor ahead of an exponential, so it tells you to attack \(\int x e^{x^{2}}\,dx\) with \(u=x\) and \(dv=e^{x^{2}}\,dx\). There is no elementary \(v\). Look at the inside of the exponential before you assign \(u\). The derivative of \(x^{2}\) is \(2x\), and an \(x\) is already sitting in the integrand. That is substitution, not parts. Let \(u=x^{2}\), so \(du=2x\,dx\), and</p>
+<p>\[\int x e^{x^{2}}\,dx = \frac{1}{2}\int e^{u}\,du = \frac{1}{2}e^{x^{2}}+C.\]</p>
+<p>Differentiate \(\frac{1}{2}e^{x^{2}}\) and the chain rule returns \(x e^{x^{2}}\). The page for that move is <a href="u-substitution-explained.html">u substitution</a>. If a piece of the integrand is the derivative of the inside of a composition, try substitution first. The mnemonic does not know that rule, and it will waste a page of parts on an integral that is one substitution long.</p>
+
+<h2>When the original integral comes back</h2>
+<p>Let \(I=\int e^{x}\sin x\,dx\). Take \(u=\sin x\) and \(dv=e^{x}\,dx\), so \(du=\cos x\,dx\) and \(v=e^{x}\). Then</p>
+<p>\[I = e^{x}\sin x-\int e^{x}\cos x\,dx.\]</p>
+<p>On the new integral take \(u=\cos x\) and \(dv=e^{x}\,dx\), so \(du=-\sin x\,dx\) and \(v=e^{x}\). The minus sign on \(du\) is the one that makes the algebra close:</p>
+<p>\[\int e^{x}\cos x\,dx = e^{x}\cos x-\int e^{x}(-\sin x)\,dx = e^{x}\cos x+I.\]</p>
+<p>Put that back:</p>
+<p>\[I = e^{x}\sin x-(e^{x}\cos x+I) = e^{x}(\sin x-\cos x)-I.\]</p>
+<p>Add \(I\) to both sides and divide by \(2\):</p>
+<p>\[I = \frac{e^{x}(\sin x-\cos x)}{2}+C.\]</p>
+<p>Differentiate to see the cosines cancel. The derivative of \(e^{x}(\sin x-\cos x)\) is \(e^{x}(\sin x-\cos x)+e^{x}(\cos x+\sin x)=2e^{x}\sin x\). Divide by \(2\) and the integrand returns. If you lose the minus on \(du=-\sin x\,dx\), the \(I\) on the right shows up with the wrong sign and you cannot solve for it. That is not a signal to apply parts a third time. It is a sign error.</p>
+<p>Stop when the new integral is one you already know, or when the original integral returns and you can solve for it. If the new integral is worse and the original does not return, swap \(u\) and \(dv\), or leave parts. Partial fractions, on <a href="partial-fractions-intuition.html">partial fractions intuition</a>, is the other standard split, and it applies to rational functions, not to \(e^{x}\sin x\).</p>
 
 <h2>Sources</h2>
 <ul>
@@ -272,7 +315,11 @@ Parts turns a lonely log into an algebraic integral.</p>
 <section class="faq-item" id="is-integration-by-parts-the-same-as-the-product-">
 <h3>Is integration by parts the same as the product rule?</h3>
 <p>It is the product rule integrated and rearranged. Differentiating uv recovers the product rule; integrating recovers parts.</p>
-</section></div>
+</section>
+<div class="related"><h2>Related</h2>
+<p>Substitution, for the integral the mnemonic mishandles, is <a href="u-substitution-explained.html">u substitution</a>. A rational function that should be split instead of integrated by parts is <a href="partial-fractions-intuition.html">partial fractions</a>. When a volume integral happens to need either technique, the radius is chosen on <a href="volumes-disk-washer-shell.html">disks, washers, and shells</a>, and parts will not choose it for you. The course map is <a href="../topics/calculus-foundations.html">calculus foundations</a>.</p>
+</div>
+</div>
 </article>
 </div>
 </main>

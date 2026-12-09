@@ -157,10 +157,12 @@
 <li><a href="#continuity">Continuity</a></li>
 <li><a href="#convergence">Convergence (sequence/series)</a></li>
 <li><a href="#curl">Curl</a></li>
+<li><a href="#cylindrical-shell">Cylindrical shell</a></li>
 <li><a href="#definite-integral">Definite integral</a></li>
 <li><a href="#derivative">Derivative</a></li>
 <li><a href="#determinant">Determinant</a></li>
 <li><a href="#differential-equation">Differential equation</a></li>
+<li><a href="#disk-method">Disk method</a></li>
 <li><a href="#divergence">Divergence</a></li>
 <li><a href="#eigenspace">Eigenspace</a></li>
 <li><a href="#eigenvalue">Eigenvalue</a></li>
@@ -178,6 +180,7 @@
 <li><a href="#linear-independence">Linear independence</a></li>
 <li><a href="#linear-map">Linear map (linear transformation)</a></li>
 <li><a href="#matrix">Matrix</a></li>
+<li><a href="#optimization">Optimization</a></li>
 <li><a href="#partial-derivative">Partial derivative</a></li>
 <li><a href="#partial-fraction-decomposition">Partial fraction decomposition</a></li>
 <li><a href="#partial-sum">Partial sum</a></li>
@@ -192,6 +195,7 @@
 <li><a href="#stokes-theorem">Stokes theorem</a></li>
 <li><a href="#vector">Vector</a></li>
 <li><a href="#vector-field">Vector field</a></li>
+<li><a href="#washer-method">Washer method</a></li>
 <li><a href="#wronskian">Wronskian</a></li>
 </ul>
 </nav>
@@ -203,10 +207,12 @@
 <section class="glossary-term" id="continuity"><h3>Continuity</h3><p>A function is continuous at a if the limit as x→a equals f(a). Informally, the graph does not jump at a. See <a href="../explainers/epsilon-delta-intuition.html">epsilon delta intuition</a>.</p></section>
 <section class="glossary-term" id="convergence"><h3>Convergence (sequence/series)</h3><p>A sequence converges if terms approach a limit. A series converges if its sequence of partial sums converges. See <a href="../explainers/sequences-series-infinite-sums.html">sequences, series, and infinite sums</a>.</p></section>
 <section class="glossary-term" id="curl"><h3>Curl</h3><p>A local measure of rotation in a vector field. In the plane it is the scalar Qx minus Py. Positive means a counterclockwise tendency. In space it is a vector. Its direction is the axis of that rotation, and its length is the strength. A gradient of a smooth scalar function has curl zero. See <a href="../explainers/stokes-theorem-intuition.html">Stokes theorem intuition</a>. Estimate it on the <a href="../calculators/divergence-curl.html">divergence and curl calculator</a>.</p></section>
+<section class="glossary-term" id="cylindrical-shell"><h3>Cylindrical shell</h3><p>A volume method that uses strips parallel to the axis of rotation. For the region under y = f(x) from a to b, revolved around the y axis, OpenStax Calculus Volume 1, section 6.3, equation 6.6, gives the integral of 2 pi x f(x). See <a href="../explainers/volumes-disk-washer-shell.html">disks, washers, and shells</a>.</p></section>
 <section class="glossary-term" id="definite-integral"><h3>Definite integral</h3><p>The signed accumulation of f from a to b, written ∫_a^b f(x) dx; equal to net signed area when f is integrable. See <a href="../calculators/integral-riemann.html">Riemann sum calculator</a>.</p></section>
 <section class="glossary-term" id="derivative"><h3>Derivative</h3><p>The instantaneous rate of change of f at a point; slope of the tangent / best linear approximation when it exists. See <a href="../explainers/what-a-derivative-measures.html">what a derivative measures</a>.</p></section>
 <section class="glossary-term" id="determinant"><h3>Determinant</h3><p>A scalar associated to a square matrix measuring oriented volume scaling; zero iff the matrix is singular. See <a href="../calculators/matrix-2x2.html">2 by 2 matrix calculator</a>.</p></section>
 <section class="glossary-term" id="differential-equation"><h3>Differential equation</h3><p>An equation relating a function to its derivatives. Solutions are functions (or families of functions), not just numbers. See <a href="../topics/differential-equations.html">differential equations</a>. For y' + P(x) y = Q(x), the <a href="../calculators/first-order-linear-ode.html">integrating factor calculator</a> builds μ(x) and writes the steps. For a y'' + b y' + c y = 0, the <a href="../calculators/second-order-ode.html">second order differential equation calculator</a> solves the characteristic equation and writes the steps. The <a href="../calculators/wronskian.html">Wronskian calculator</a> tests linear independence of two or three candidate solutions. The <a href="../calculators/laplace-transform.html">Laplace transform calculator</a> applies a short table and inverts a proper rational transform.</p></section>
+<section class="glossary-term" id="disk-method"><h3>Disk method</h3><p>Volume of a solid of revolution whose cross section is a disk. Revolve the region under y = f(x) from a to b around the x axis and integrate pi times the square of f(x). OpenStax Calculus Volume 1, section 6.2, equation 6.3. A cone of radius 2 and height 2, from revolving y = x, has volume 8 pi over 3, matching one third pi r squared h. See <a href="../explainers/volumes-disk-washer-shell.html">disks, washers, and shells</a>.</p></section>
 <section class="glossary-term" id="divergence"><h3>Divergence</h3><p>A local measure of spreading in a vector field: the sum of the matching partial derivatives Px + Qy + Rz. Positive means a source tendency. Negative means a sink tendency. The divergence theorem equates the flux through a closed surface with the triple integral of this quantity. See <a href="../topics/multivariable-vector-calculus.html">multivariable and vector calculus</a>. Estimate it on the <a href="../calculators/divergence-curl.html">divergence and curl calculator</a>.</p></section>
 <section class="glossary-term" id="eigenspace"><h3>Eigenspace</h3><p>For eigenvalue λ, the subspace of all eigenvectors for λ together with the zero vector; null space of A−λI. See <a href="../explainers/eigenvalues-plain-language.html">eigenvalues in plain language</a>.</p></section>
 <section class="glossary-term" id="eigenvalue"><h3>Eigenvalue</h3><p>A scalar λ such that A v = λ v for some nonzero vector v. Geometrically, a stretch factor along an invariant line. See <a href="../explainers/eigenvalues-plain-language.html">eigenvalues in plain language</a>.</p></section>
@@ -224,7 +230,8 @@
 <section class="glossary-term" id="linear-independence"><h3>Linear independence</h3><p>A set of vectors is linearly independent if the only linear combination equaling zero uses all-zero coefficients. See <a href="../topics/linear-algebra.html">linear algebra</a>. For functions, a nonzero Wronskian at one point proves independence on any interval that contains that point. A zero at one point does not prove dependence. Compute that determinant on the <a href="../calculators/wronskian.html">Wronskian calculator</a>.</p></section>
 <section class="glossary-term" id="linear-map"><h3>Linear map (linear transformation)</h3><p>A function between vector spaces that preserves addition and scalar multiplication. See <a href="../topics/linear-algebra.html">linear algebra</a>.</p></section>
 <section class="glossary-term" id="matrix"><h3>Matrix</h3><p>A rectangular array representing a linear map relative to chosen bases, or a system of linear equations. See <a href="../calculators/matrix-2x2.html">2 by 2 matrix calculator</a>.</p></section>
-<section class="glossary-term" id="partial-derivative"><h3>Partial derivative</h3><p>Derivative with respect to one variable while holding the others fixed. See <a href="../explainers/jacobian-matrices-plain-language.html">Jacobian matrices in plain language</a>.</p></section>
+<section class="glossary-term" id="optimization"><h3>Optimization</h3><p>Finding the largest or smallest value of a quantity on the domain the problem actually allows. On a closed interval, compare critical points with endpoints. OpenStax Calculus Volume 1, section 4.7, works a garden with 100 feet of wire against a wall: 25 feet by 50 feet, area 1250 square feet. See <a href="../explainers/applied-optimization.html">applied optimization</a>.</p></section>
+<section class="glossary-term" id="partial-derivative"><h3>Partial derivative</h3><p>Derivative with respect to one variable while holding the others fixed. For f(x, y) = x cubed plus x y squared, the partial with respect to x is 3 x squared plus y squared, which equals 7 at (1, 2). The limit and the mixed partials are on <a href="../explainers/partial-derivatives-explained.html">partial derivatives, one input at a time</a>. The matrix of all of them is on <a href="../explainers/jacobian-matrices-plain-language.html">Jacobian matrices in plain language</a>.</p></section>
 <section class="glossary-term" id="partial-fraction-decomposition"><h3>Partial fraction decomposition</h3><p>A way to write a rational function as a polynomial plus fractions whose denominators are powers of linear factors or irreducible quadratics. Used for antiderivatives and telescoping series. Read <a href="../explainers/partial-fractions-intuition.html">partial fractions intuition</a> for why the split works, or compute one on the <a href="../calculators/partial-fractions.html">partial fraction decomposition calculator</a>.</p></section>
 <section class="glossary-term" id="partial-sum"><h3>Partial sum</h3><p>The sum of the first N terms of a series; the sequence of partial sums decides convergence. See <a href="../explainers/sequences-series-infinite-sums.html">sequences, series, and infinite sums</a>.</p></section>
 <section class="glossary-term" id="probability"><h3>Probability</h3><p>A number between 0 and 1 assigned to events under a model, satisfying nonnegativity and countable additivity (in the standard axioms). See <a href="../topics/probability-statistics.html">probability and statistics</a>.</p></section>
@@ -238,6 +245,7 @@
 <section class="glossary-term" id="stokes-theorem"><h3>Stokes theorem</h3><p>The circulation of a smooth vector field F around the oriented boundary of a surface S equals the flux of curl F through S. Green’s theorem is the flat special case. See <a href="../explainers/stokes-theorem-intuition.html">Stokes theorem intuition</a>.</p></section>
 <section class="glossary-term" id="vector"><h3>Vector</h3><p>An element of a vector space; informally an arrow that can be added and scaled. See <a href="../topics/linear-algebra.html">linear algebra</a>.</p></section>
 <section class="glossary-term" id="vector-field"><h3>Vector field</h3><p>An assignment of a vector to each point of a region, for example the velocity of a flow. See <a href="../explainers/stokes-theorem-intuition.html">Stokes theorem intuition</a>.</p></section>
+<section class="glossary-term" id="washer-method"><h3>Washer method</h3><p>A disk with a hole. Integrate pi times (outer radius squared minus inner radius squared). Square first, then subtract. OpenStax Calculus Volume 1, section 6.2, equation 6.5. See <a href="../explainers/volumes-disk-washer-shell.html">disks, washers, and shells</a>.</p></section>
 <section class="glossary-term" id="wronskian"><h3>Wronskian</h3><p>The determinant of a matrix whose columns are a list of functions and their derivatives. For solutions of one linear homogeneous differential equation, a nonzero value means the solutions are linearly independent, and an identically zero Wronskian means they are dependent. A zero at one point, for arbitrary functions, does not prove dependence. Compute one on the <a href="../calculators/wronskian.html">Wronskian calculator</a>. See <a href="../topics/differential-equations.html">differential equations</a>.</p></section>
 </div>
 
