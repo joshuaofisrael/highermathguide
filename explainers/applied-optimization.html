@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applied Optimization: Fences, Boxes, and Endpoints, Higher Math Guide</title>
+<meta name="description" content="Worked optimization: OpenStax's 100 foot garden, the same fence with no wall, a corner cut box, and a can with and without a lid.">
+<link rel="canonical" href="https://highermathguide.com/explainers/applied-optimization.html">
+<meta name="theme-color" content="#2f4a7a">
+<meta property="og:title" content="Applied Optimization: Fences, Boxes, and Endpoints, Higher Math Guide">
+<meta property="og:description" content="Worked optimization: OpenStax's 100 foot garden, the same fence with no wall, a corner cut box, and a can with and without a lid.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://highermathguide.com/explainers/applied-optimization.html">
+<meta property="og:site_name" content="Higher Math Guide">
+<meta property="og:image" content="https://highermathguide.com/images/calculators.webp">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="A scientific calculator beside a notebook of algebra.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Applied Optimization: Fences, Boxes, and Endpoints, Higher Math Guide">
+<meta name="twitter:description" content="Worked optimization: OpenStax's 100 foot garden, the same fence with no wall, a corner cut box, and a can with and without a lid.">
+<meta name="twitter:image" content="https://highermathguide.com/images/calculators.webp">
+<meta name="twitter:image:alt" content="A scientific calculator beside a notebook of algebra.">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Applied optimization: fences, boxes, and the endpoints",
+  "description": "Worked optimization: OpenStax's 100 foot garden, the same fence with no wall, a corner cut box, and a can with and without a lid.",
+  "url": "https://highermathguide.com/explainers/applied-optimization.html",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://highermathguide.com/#organization",
+    "name": "Higher Math Guide",
+    "url": "https://highermathguide.com/",
+    "brand": {
+      "@type": "Brand",
+      "name": "Higher Math Guide"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://highermathguide.com/#organization",
+    "name": "Higher Math Guide",
+    "url": "https://highermathguide.com/",
+    "brand": {
+      "@type": "Brand",
+      "name": "Higher Math Guide"
+    }
+  },
+  "image": "https://highermathguide.com/images/calculators.webp",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://highermathguide.com/explainers/applied-optimization.html",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://highermathguide.com/#organization",
+    "name": "Higher Math Guide",
+    "url": "https://highermathguide.com/",
+    "brand": {
+      "@type": "Brand",
+      "name": "Higher Math Guide"
+    }
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I include the wall in the 100 feet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. OpenStax's garden spends the wire on three sides. The constraint is y+2x=100, the maximizer is 25 feet by 50 feet, and the area is 1250 square feet. If you pay for four sides, the same 100 feet gives a 25 by 25 square and 625 square feet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why close an open interval before differentiating?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The extreme value theorem applies to a continuous function on a closed bounded interval. OpenStax closes (0,50) to [0,50] for the garden, finds that the endpoints have area 0, and only then concludes that the interior critical point is the maximum you can build."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a negative second derivative enough?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It says the critical point is a local maximum. It does not say the endpoints are worse. On the garden they happen to be worse, and you only know that because A(0)=A(50)=0. On a can, there are no endpoints, and the argument is that the surface area goes to infinity as the radius goes to 0 or to infinity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I still have two variables at the derivative step?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The constraint has not been used. Solve for one variable when you can. When you cannot, stop and read Lagrange multipliers. A fence problem is not that case."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://highermathguide.com/explainers/applied-optimization.html#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://highermathguide.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Explainers",
+      "item": "https://highermathguide.com/explainers/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Applied optimization: fences, boxes, and the endpoints",
+      "item": "https://highermathguide.com/explainers/applied-optimization.html"
+    }
+  ]
+}
+</script>
+<script>
+/* hmg-consent */
+(function () {
+  var KEY = "hmg-consent";
+  var ID = "G-9MKRPRJMF5";
+  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  function read() {
+    try {
+      var value = localStorage.getItem(KEY) || "";
+      return value === "granted" || value === "denied" ? value : "";
+    } catch (err) {
+      return "";
+    }
+  }
+  function signals(value) {
+    return {
+      ad_storage: value,
+      ad_user_data: value,
+      ad_personalization: value,
+      analytics_storage: value
+    };
+  }
+  var stored = read();
+  var defaults = signals("denied");
+  if (!stored) defaults.wait_for_update = 500;
+  gtag("consent", "default", defaults);
+  function loadGa() {
+    if (document.getElementById("hmg-gtag")) return;
+    var tag = document.createElement("script");
+    tag.id = "hmg-gtag";
+    tag.async = true;
+    tag.src = SRC;
+    document.head.appendChild(tag);
+    gtag("js", new Date());
+    gtag("config", ID);
+  }
+  window.hmgSetConsent = function (choice) {
+    var next = choice === "granted" ? "granted" : "denied";
+    try { localStorage.setItem(KEY, next); } catch (err) {}
+    gtag("consent", "update", signals(next));
+    if (next === "granted") loadGa();
+    return next;
+  };
+  window.hmgConsent = function () { return read(); };
+  if (stored === "granted") window.hmgSetConsent("granted");
+})();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="logo" href="../">Higher <span>Math</span> Guide</a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="site-nav" id="site-nav" aria-label="Primary">
+<ul>
+<li><a href="../">Home</a></li>
+<li><a href="../topics/">Topics</a></li>
+<li><a href="../explainers/" aria-current="page">Explainers</a></li>
+<li><a href="../glossary/">Glossary</a></li>
+<li><a href="../pathways/">Pathways</a></li>
+<li><a href="../calculators/">Calculators</a></li>
+<li><a href="../about/">About</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contact/" class="nav-cta">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="wrap">
+<article class="narrow">
+<header class="hero" style="border:none;margin:0;padding-bottom:0">
+<h1>Applied optimization: fences, boxes, and the endpoints</h1>
+<p class="byline">By the Higher Math Guide editorial team. Last reviewed: 9 December 2026.</p>
+<p class="article-meta">Explainer · Calculus · Educational only · Updated 9 Dec 2026</p>
+</header>
+<figure class="article-figure">
+<img src="../images/calculators.webp" srcset="../images/calculators-800.webp 800w, ../images/calculators.webp 1280w" sizes="(max-width: 760px) 100vw, 720px" width="1280" height="720" alt="A scientific calculator beside a notebook of algebra." class="crop-8" loading="lazy" decoding="async">
+<figcaption>The algebra comes first. A calculator is for checking a critical point you already found. <a class="src" href="../image-policy/">Source</a></figcaption>
+</figure>
+<div class="article-body">
+
+<p>A fence problem is not a request for a derivative. It is a request for the largest area you can actually build, including the layouts that are legal and useless. <a href="https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems" rel="noopener noreferrer">OpenStax Calculus Volume 1, section 4.7</a>, starts with a garden that uses a rock wall as one side and $100$ feet of wire for the other three. Call $x$ the depth, perpendicular to the wall, and $y$ the side along the wall. The wire constraint is $y+2x=100$, so $y=100-2x$, and the area is</p>
+<p>$$A(x)=x(100-2x)=100x-2x^{2}.$$</p>
+<p>Both sides have to be positive, so $x$ lives in the open interval $(0,50)$. OpenStax points out that a continuous function is not guaranteed a maximum on an open interval, and the extreme value theorem does guarantee one on a closed bounded interval. They close the interval to $[0,50]$ and then check whether the winner is an interior point. That move is the part people skip. $A(0)=0$ and $A(50)=0$. Those are gardens with no area: a depth of zero, or a depth of $50$ feet that spends the entire wire on the two ends and leaves $y=0$.</p>
+<p>$A'(x)=100-4x$, so the only critical point is $x=25$. Then $y=50$, and $A(25)=1250$. OpenStax states that conclusion in section 4.7: $25$ feet by $50$ feet, and $1250$ square feet. The second derivative is $A''(x)=-4$, so the critical point is a local maximum. That fact does not replace the endpoint check. You know the local maximum is the best garden because the endpoints are $0$, not because the second derivative is negative. On a problem where an endpoint is competitive, the second derivative test will smile at you while the endpoint wins.</p>
+
+<h2>The same wire, and no wall</h2>
+<p>If the $100$ feet has to make all four sides, the constraint is $2x+2y=100$, so $y=50-x$, and $A(x)=x(50-x)=50x-x^{2}$ on $[0,50]$. Then $A'(x)=50-2x$, and $x=25$ forces $y=25$. The area is $625$ square feet. The endpoints are again $0$.</p>
+<p>Same footage, different picture, different answer. The wall garden is $25$ by $50$. The freestanding rectangle is a square, $25$ by $25$, and it encloses half the area. If your sketch counts a side that the problem gives you for free, you will build the square and call it optimal. Draw the wall before you write $A(x)$.</p>
+<table class="stat-table">
+<thead>
+<tr><th>Fence</th><th>Constraint</th><th>Area</th><th>Best rectangle</th><th>Best area</th></tr>
+</thead>
+<tbody>
+<tr><td>100 ft, one side a wall you already have</td><td>$y+2x=100$</td><td>$100x-2x^{2}$</td><td>25 ft by 50 ft</td><td>1250 square ft</td></tr>
+<tr><td>100 ft, four sides you must buy</td><td>$2x+2y=100$</td><td>$50x-x^{2}$</td><td>25 ft by 25 ft</td><td>625 square ft</td></tr>
+</tbody>
+</table>
+<p>The first row is OpenStax's garden. The second row is the same budget with the wall removed, worked here so the two pictures cannot be swapped by accident. Section 4.7 then lists a strategy in six moves: name the variables, say what is being optimized and over what values, write a formula, use the constraint to get down to one variable, read the domain off the physical limits, and only then hunt critical points and compare them with endpoints. The derivative is move six.</p>
+
+<h2>A square cut from a rectangular sheet</h2>
+<p>OpenStax example 4.33 in the same section asks for an open top box made from a $24$ inch by $36$ inch sheet, by cutting a square of side $x$ from each corner and folding. The height is $x$, the base is $(36-2x)$ by $(24-2x)$, and</p>
+<p>$$V(x)=x(36-2x)(24-2x)=4x^{3}-120x^{2}+864x.$$</p>
+<p>The short side is $24$ inches, so $x$ cannot reach $12$ or the flap disappears. The physical interval is $(0,12)$. Close it to $[0,12]$ for the same extreme value reason as the garden. $V(0)=0$ and $V(12)=0$.</p>
+<p>$$V'(x)=12x^{2}-240x+864.$$</p>
+<p>Divide by $12$ and solve $x^{2}-20x+72=0$. The roots are $10\pm 2\sqrt{7}$. Since $\sqrt{7}$ is a bit more than $2.645$, the root $10+2\sqrt{7}$ is about $15.29$, which is past $12$ and not a cut you can make. The root inside the interval is $10-2\sqrt{7}$, about $4.71$ inches. That is the cut. You do not need a decimal volume to answer the question OpenStax asked, which is the size of the square. If you want a decimal anyway, substitute $10-2\sqrt{7}$ back into $V$. Do not substitute $4.7$ and then treat the rounded volume as exact.</p>
+<p>A smaller sheet, worked here so the arithmetic stays in integers: a $12$ by $12$ square, cut $x$ from each corner. Then $V(x)=x(12-2x)^{2}=4x^{3}-48x^{2}+144x$ on $[0,6]$, and</p>
+<p>$$V'(x)=12x^{2}-96x+144=12(x-6)(x-2).$$</p>
+<p>The critical points are $x=6$, which is the endpoint where you have cut the sheet in half and the volume is $0$, and $x=2$. The volume at $x=2$ is $2\cdot 8\cdot 8=128$. At $x=3$, which looks like a reasonable guess, $V(3)=3\cdot 6\cdot 6=108$, which is less. The critical point wins on this square sheet. It will not be $x=2$ on the $24$ by $36$ sheet. Do not reuse a cut length from a different rectangle.</p>
+<p>The quadratic $x^{2}-20x+72$ is ordinary. If the arithmetic of the quadratic formula is the part that feels shaky, the <a href="../calculators/quadratic-formula.html">quadratic formula calculator</a> will take the coefficients $1$, $-20$, and $72$. Predict $10\pm 2\sqrt{7}$ first. The tool is a check on the roots, not a substitute for writing $V(x)$.</p>
+
+<h2>A can with a lid, and a can without one</h2>
+<p>Fix the volume at $1000$ cubic centimeters. That number is chosen so the algebra cancels. It is not a product size. For a closed cylinder, radius $r$ and height $h$, the volume constraint is $\pi r^{2} h=1000$, so $h=1000/(\pi r^{2})$. The surface, two bases and the side, is</p>
+<p>$$S(r)=2\pi r^{2}+2\pi r h=2\pi r^{2}+\frac{2000}{r}.$$</p>
+<p>Then $S'(r)=4\pi r-2000/r^{2}$. Set that to zero and $4\pi r^{3}=2000$, so $r^{3}=500/\pi$. The useful conclusion is the ratio, not the cube root:</p>
+<p>$$\frac{h}{r}=\frac{1000}{\pi r^{3}}=\frac{1000}{500}=2.$$</p>
+<p>The height is the diameter. As $r$ approaches $0$, the $2000/r$ term blows up. As $r$ grows, $2\pi r^{2}$ blows up. There is no endpoint to evaluate. The single critical point is the minimum because the surface area goes to infinity at both ends of $(0,\infty)$. Section 4.7 of OpenStax treats this kind of domain after the garden, once the closed interval case is in place. Inventing fake endpoints and plugging them in is the wrong instinct here. The garden needed endpoints because the area collapsed to zero. The can does not.</p>
+<p>Take the lid off. The surface is one base plus the side, $S(r)=\pi r^{2}+2000/r$. Then $S'(r)=2\pi r-2000/r^{2}$, so $2\pi r^{3}=2000$ and $r^{3}=1000/\pi$. The ratio collapses to $h/r=1$. An open can of this volume, with minimum material, is as tall as its radius. If you quote $h=2r$ for a can with no lid, you have paid for a top that the problem did not ask you to build. The factor of two in the closed can is exactly that second disk.</p>
+
+<h2>Where the method quietly fails</h2>
+<p>If two variables are still free when you differentiate, you have not used the constraint. Solving for one variable is the right move when the constraint is simple, which is every example on this page. When the constraint is a curve you cannot solve, the condition becomes "the gradients are parallel," which is <a href="lagrange-multipliers-intuition.html">Lagrange multipliers</a>, and it needs <a href="partial-derivatives-explained.html">partial derivatives</a> first. Do not invent a Lagrange multiplier for a fence. Do not force a fence method onto a circle constraint you cannot solve for $y$.</p>
+<p>Related rates are a different trap with a similar look. You differentiate an equation that still has two changing quantities, and you substitute the snapshot values only after that derivative exists. <a href="related-rates-explained.html">Related rates</a> works the balloon that way. Optimization substitutes the constraint before you differentiate, because the constraint is a fixed budget, not a moving object. Mixing those two timings is how a correct derivative answers the wrong question.</p>
+<p>A critical point of $A$ is a candidate. On a closed interval the winner is the candidate or an endpoint, whichever gives the better value of $A$, not of $A'$. People compare $A'(0)$ with $A'(25)$. The derivative is not the area. Evaluate $A$.</p>
+
+<p>Last reviewed: 9 December 2026.</p>
+
+<h2 id="faq">Questions that come up after the derivative</h2>
+<section class="faq-item" id="count-the-wall">
+<h3>Do I include the wall in the 100 feet?</h3>
+<p>No. OpenStax's garden spends the wire on three sides. The constraint is $y+2x=100$, the maximizer is $25$ feet by $50$ feet, and the area is $1250$ square feet. If you pay for four sides, the same $100$ feet gives a $25$ by $25$ square and $625$ square feet.</p>
+</section>
+<section class="faq-item" id="why-close">
+<h3>Why close an open interval before differentiating?</h3>
+<p>The extreme value theorem applies to a continuous function on a closed bounded interval. OpenStax closes $(0,50)$ to $[0,50]$ for the garden, finds that the endpoints have area $0$, and only then concludes that the interior critical point is the maximum you can build.</p>
+</section>
+<section class="faq-item" id="second-derivative">
+<h3>Is a negative second derivative enough?</h3>
+<p>It says the critical point is a local maximum. It does not say the endpoints are worse. On the garden they happen to be worse, and you only know that because $A(0)=A(50)=0$. On a can, there are no endpoints, and the argument is that the surface area goes to infinity as the radius goes to $0$ or to infinity.</p>
+</section>
+<section class="faq-item" id="two-variables">
+<h3>What if I still have two variables at the derivative step?</h3>
+<p>The constraint has not been used. Solve for one variable when you can. When you cannot, stop and read Lagrange multipliers. A fence problem is not that case.</p>
+</section>
+
+<div class="related"><h2>Related</h2>
+<p>What the derivative is measuring, before any fence, is <a href="what-a-derivative-measures.html">what a derivative actually measures</a>. The timing mistake that looks like this subject and is not is <a href="related-rates-explained.html">related rates</a>. Volumes of solids, the other applied chapter a first course assigns next, are <a href="volumes-disk-washer-shell.html">disks, washers, and shells</a>. The map of the whole course is <a href="../topics/calculus-foundations.html">calculus foundations</a>. Roots of $x^{2}-20x+72$ can be checked on the <a href="../calculators/quadratic-formula.html">quadratic formula calculator</a> after you have written the quadratic.</p>
+</div>
+</div>
+</article>
+</div>
+</main>
+
+<footer class="site-footer">
+<div class="footer-inner">
+<div>
+<a class="logo" href="../" style="color:#fff;text-decoration:none">Higher <span style="color:#a8b8d4">Math</span> Guide</a>
+<p style="margin:0.6rem 0 0;max-width:28rem">Higher mathematics, explained without the fog. A free learning resource.</p>
+</div>
+<div>
+<h2>Explore</h2>
+<ul>
+<li><a href="../topics/">Topics</a></li>
+<li><a href="../explainers/">Explainers</a></li>
+<li><a href="../glossary/">Glossary</a></li>
+<li><a href="../pathways/">Pathways</a></li>
+<li><a href="../calculators/">Calculators</a></li>
+<li><a href="../sources/">Sources</a></li>
+</ul>
+</div>
+<div>
+<h2>About</h2>
+<ul>
+<li><a href="../about/">About</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contact/">Contact</a></li>
+<li><a href="../disclaimer/">Disclaimer</a></li>
+<li><a href="../terms/">Terms</a></li>
+<li><a href="../privacy/">Privacy</a></li>
+<li><a href="../editorial/">Editorial policy</a></li>
+<li><a href="../image-policy/">Image policy</a></li>
+<li><a href="../contact/">Email</a></li>
+</ul>
+</div>
+<div class="footer-cta">
+<p>Questions, a correction, or a topic you want explained? This site is free and educational.</p>
+<a class="btn" href="../contact/">Write to Higher Math Guide</a>
+</div>
+<nav class="footer-legal" aria-label="Legal">
+<a href="../terms/">Terms</a>
+<a href="../disclaimer/">Disclaimer</a>
+<a href="../privacy/">Privacy</a>
+<a href="../image-policy/">Image policy</a>
+<a href="../contact/">Contact</a>
+<a href="../copyright/">Copyright</a>
+<a href="#cookie-settings" id="cookie-settings" class="js-cookie-settings">Cookie settings</a>
+</nav>
+</div>
+</footer>
+<script src="../js/main.js"></script>
+<script>
+/* hmg-consent-ui */
+(function () {
+  function banner() { return document.getElementById("hmg-consent"); }
+  function current() { return window.hmgConsent ? window.hmgConsent() : ""; }
+  function paint(box) {
+    var stored = current();
+    var buttons = box.querySelectorAll("button[data-consent]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-consent") === stored ? "true" : "false");
+    }
+  }
+  function links() { return document.querySelectorAll(".js-cookie-settings"); }
+  function syncLinks(open) {
+    var nodes = links();
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].setAttribute("aria-controls", "hmg-consent");
+      nodes[i].setAttribute("aria-expanded", open ? "true" : "false");
+    }
+  }
+  function show(moveFocus) {
+    var box = banner();
+    if (!box) return;
+    box.hidden = false;
+    paint(box);
+    syncLinks(true);
+    if (moveFocus) box.focus();
+  }
+  function hide() {
+    var box = banner();
+    if (!box) return;
+    box.hidden = true;
+    syncLinks(false);
+  }
+  function build() {
+    if (banner()) return;
+    var box = document.createElement("div");
+    box.id = "hmg-consent";
+    box.className = "consent-banner";
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", "Cookie choices");
+    box.tabIndex = -1;
+    box.hidden = true;
+    var text = document.createElement("p");
+    text.id = "hmg-consent-text";
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    var policy = document.createElement("a");
+    policy.href = "https://highermathguide.com/privacy/";
+    policy.textContent = "Read the privacy policy";
+    text.appendChild(policy);
+    text.appendChild(document.createTextNode("."));
+    var actions = document.createElement("div");
+    actions.className = "consent-actions";
+    [["Reject", "denied"], ["Accept", "granted"]].forEach(function (pair) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("data-consent", pair[1]);
+      btn.textContent = pair[0];
+      actions.appendChild(btn);
+    });
+    box.appendChild(text);
+    box.appendChild(actions);
+    box.addEventListener("click", function (event) {
+      var target = event.target;
+      if (!target || !target.getAttribute) return;
+      var value = target.getAttribute("data-consent");
+      if (value !== "granted" && value !== "denied") return;
+      if (window.hmgSetConsent) window.hmgSetConsent(value);
+      hide();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || box.hidden) return;
+      if (!current()) return;
+      hide();
+    });
+    var skip = document.querySelector(".skip-link");
+    if (skip && skip.parentNode) skip.parentNode.insertBefore(box, skip.nextSibling);
+    else document.body.appendChild(box);
+  }
+  function openSettings(event) {
+    if (event && event.preventDefault) event.preventDefault();
+    build();
+    show(true);
+  }
+  window.hmgOpenConsent = openSettings;
+  function boot() {
+    build();
+    var nodes = links();
+    for (var i = 0; i < nodes.length; i++) nodes[i].addEventListener("click", openSettings);
+    var stored = current();
+    if (!stored) show(false);
+    else if (location.hash === "#cookie-settings") show(true);
+    else syncLinks(false);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2a796980ec83472687c1d36c60177e23"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "$", right: "$", display: false},
+      {left: "\\(", right: "\\)", display: false}
+    ]});
+  }
+});
+</script>
+</body>
+</html>

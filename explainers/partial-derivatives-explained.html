@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partial Derivatives, One Input at a Time, Higher Math Guide</title>
+<meta name="description" content="Partial derivatives from the limit, with a polynomial worked both ways, mixed partials, and the chain rule checked at a point.">
+<link rel="canonical" href="https://highermathguide.com/explainers/partial-derivatives-explained.html">
+<meta name="theme-color" content="#2f4a7a">
+<meta property="og:title" content="Partial Derivatives, One Input at a Time, Higher Math Guide">
+<meta property="og:description" content="Partial derivatives from the limit, with a polynomial worked both ways, mixed partials, and the chain rule checked at a point.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://highermathguide.com/explainers/partial-derivatives-explained.html">
+<meta property="og:site_name" content="Higher Math Guide">
+<meta property="og:image" content="https://highermathguide.com/images/change-of-basis-two-maps.webp">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Two printed copies of the same coloured map at different angles on a table">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Partial Derivatives, One Input at a Time, Higher Math Guide">
+<meta name="twitter:description" content="Partial derivatives from the limit, with a polynomial worked both ways, mixed partials, and the chain rule checked at a point.">
+<meta name="twitter:image" content="https://highermathguide.com/images/change-of-basis-two-maps.webp">
+<meta name="twitter:image:alt" content="Two printed copies of the same coloured map at different angles on a table">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Partial derivatives, one input at a time",
+  "description": "Partial derivatives from the limit, with a polynomial worked both ways, mixed partials, and the chain rule checked at a point.",
+  "url": "https://highermathguide.com/explainers/partial-derivatives-explained.html",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://highermathguide.com/#organization",
+    "name": "Higher Math Guide",
+    "url": "https://highermathguide.com/",
+    "brand": {
+      "@type": "Brand",
+      "name": "Higher Math Guide"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://highermathguide.com/#organization",
+    "name": "Higher Math Guide",
+    "url": "https://highermathguide.com/",
+    "brand": {
+      "@type": "Brand",
+      "name": "Higher Math Guide"
+    }
+  },
+  "image": "https://highermathguide.com/images/change-of-basis-two-maps.webp",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "https://highermathguide.com/explainers/partial-derivatives-explained.html",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://highermathguide.com/#organization",
+    "name": "Higher Math Guide",
+    "url": "https://highermathguide.com/",
+    "brand": {
+      "@type": "Brand",
+      "name": "Higher Math Guide"
+    }
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does a partial derivative set the other variable to zero?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It treats the other variable as a constant. A constant multiplier stays. Only a term that does not contain the active variable drops out. For x^3+xy^2+7y^3, the partial in x keeps y^2 and drops 7y^3."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I always swap the order of mixed partials?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not from the notation alone. OpenStax Theorem 4.5 in section 4.3 says the mixed partials agree at a point when they are continuous on an open disk around that point. Polynomials, and e^{xy}, satisfy that. If you cannot see the continuity, compute both orders."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the gradient the same object as a partial derivative?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A partial derivative is one slope, with the other inputs frozen. The gradient is the vector whose components are those slopes. Its direction is the steepest increase under the usual dot product, which is a separate fact, worked on the multivariable topic page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the definition change for three variables?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Freeze every input except one, and take an ordinary derivative. For xyz the partial in z is xy, and the difference quotient equals xy before you even take the limit."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://highermathguide.com/explainers/partial-derivatives-explained.html#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://highermathguide.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Explainers",
+      "item": "https://highermathguide.com/explainers/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Partial derivatives, one input at a time",
+      "item": "https://highermathguide.com/explainers/partial-derivatives-explained.html"
+    }
+  ]
+}
+</script>
+<script>
+/* hmg-consent */
+(function () {
+  var KEY = "hmg-consent";
+  var ID = "G-9MKRPRJMF5";
+  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  function read() {
+    try {
+      var value = localStorage.getItem(KEY) || "";
+      return value === "granted" || value === "denied" ? value : "";
+    } catch (err) {
+      return "";
+    }
+  }
+  function signals(value) {
+    return {
+      ad_storage: value,
+      ad_user_data: value,
+      ad_personalization: value,
+      analytics_storage: value
+    };
+  }
+  var stored = read();
+  var defaults = signals("denied");
+  if (!stored) defaults.wait_for_update = 500;
+  gtag("consent", "default", defaults);
+  function loadGa() {
+    if (document.getElementById("hmg-gtag")) return;
+    var tag = document.createElement("script");
+    tag.id = "hmg-gtag";
+    tag.async = true;
+    tag.src = SRC;
+    document.head.appendChild(tag);
+    gtag("js", new Date());
+    gtag("config", ID);
+  }
+  window.hmgSetConsent = function (choice) {
+    var next = choice === "granted" ? "granted" : "denied";
+    try { localStorage.setItem(KEY, next); } catch (err) {}
+    gtag("consent", "update", signals(next));
+    if (next === "granted") loadGa();
+    return next;
+  };
+  window.hmgConsent = function () { return read(); };
+  if (stored === "granted") window.hmgSetConsent("granted");
+})();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="logo" href="../">Higher <span>Math</span> Guide</a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="site-nav" id="site-nav" aria-label="Primary">
+<ul>
+<li><a href="../">Home</a></li>
+<li><a href="../topics/">Topics</a></li>
+<li><a href="../explainers/" aria-current="page">Explainers</a></li>
+<li><a href="../glossary/">Glossary</a></li>
+<li><a href="../pathways/">Pathways</a></li>
+<li><a href="../calculators/">Calculators</a></li>
+<li><a href="../about/">About</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contact/" class="nav-cta">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="wrap">
+<article class="narrow">
+<header class="hero" style="border:none;margin:0;padding-bottom:0">
+<h1>Partial derivatives, one input at a time</h1>
+<p class="byline">By the Higher Math Guide editorial team. Last reviewed: 9 December 2026.</p>
+<p class="article-meta">Explainer · Multivariable calculus · Educational only · Updated 9 Dec 2026</p>
+</header>
+<figure class="article-figure">
+<img src="../images/change-of-basis-two-maps.webp" alt="Two printed copies of the same coloured map at different angles on a table" width="1280" height="720" loading="lazy" decoding="async">
+<figcaption>Two copies of one map, turned differently. A partial derivative walks one direction on the map and holds the other fixed. <a class="src" href="../image-policy/">Source</a></figcaption>
+</figure>
+<div class="article-body">
+
+<p>Take $f(x,y)=x^{3}+xy^{2}$. At the point $(1,2)$ the surface sits at height $f(1,2)=1+4=5$. If you move a little in $x$ and refuse to let $y$ change, the slope of that slice is $7$. If you move in $y$ and freeze $x$, the slope is $4$. Those two numbers are the partial derivatives. They are ordinary derivatives of ordinary functions. The only new habit is announcing which input you froze.</p>
+
+<h2>The limit OpenStax actually writes</h2>
+<p><a href="https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives" rel="noopener noreferrer">OpenStax Calculus Volume 3, section 4.3</a>, writes the partial derivative with respect to $x$ as the limit</p>
+<p>$$\frac{\partial f}{\partial x}=\lim_{h\to 0}\frac{f(x+h,y)-f(x,y)}{h}$$</p>
+<p>and the partial with respect to $y$ with its own increment, which that section calls $k$:</p>
+<p>$$\frac{\partial f}{\partial y}=\lim_{k\to 0}\frac{f(x,y+k)-f(x,y)}{k}.$$</p>
+<p>Those are equations 4.12 and 4.13 in the current OpenStax text. The rounded $d$ is a name, not a new operation. It tells you that other inputs were held still. If your course writes $f_x$ or $f_1$, it is pointing at the same limit.</p>
+<p>Here is that limit for $f(x,y)=x^{3}+xy^{2}$ at $(1,2)$, in the $x$ direction, before any shortcut.</p>
+<p>$$f(1+h,2)=(1+h)^{3}+(1+h)\cdot 4=1+3h+3h^{2}+h^{3}+4+4h=5+7h+3h^{2}+h^{3}.$$</p>
+<p>Subtract $f(1,2)=5$, divide by $h$, and the difference quotient is $7+3h+h^{2}$. Send $h$ to $0$ and the slope is $7$. The shortcut, treating $y$ as a constant multiplier, gives $\partial f/\partial x=3x^{2}+y^{2}$, which is also $7$ at $(1,2)$. Do this limit once on a polynomial you trust. After that, the shortcut is earned. Skipping the limit entirely is how people start treating $y$ as zero instead of as a constant.</p>
+
+<h2>Holding a variable fixed is not setting it to zero</h2>
+<p>A term with no $x$ in it dies when you differentiate in $x$. A term that multiplies $x$ by an expression in $y$ keeps that expression. For $f(x,y)=x^{3}+xy^{2}+7y^{3}$, the partial in $x$ is $3x^{2}+y^{2}$. The $7y^{3}$ contributes nothing, because it does not change when $x$ moves. The $xy^{2}$ contributes $y^{2}$, not zero, and not $2xy$. If you got $2xy$ you differentiated in $y$ by accident.</p>
+<p>The partial in $y$ is $2xy+21y^{2}$. Now $x^{3}$ is the term that sits still. At $(1,2)$ these are $3+4=7$ and $4+84=88$. Two different slopes, one point. A single number cannot describe how this surface tilts.</p>
+<p>OpenStax says the practical rule in the same section: treat every independent variable except the one you are differentiating as a constant, then differentiate as in single variable calculus. That sentence is the whole method. The failures are bookkeeping, not a new theory.</p>
+
+<h2>A product the shortcut can hide</h2>
+<p>Let $f(x,y)=e^{xy}$. Holding $y$ fixed, the exponent is $y$ times $x$, so the chain rule contributes a factor of $y$:</p>
+<p>$$\frac{\partial f}{\partial x}=y\,e^{xy},\qquad \frac{\partial f}{\partial y}=x\,e^{xy}.$$</p>
+<p>At $(0,0)$ both partials are $0$, and $f(0,0)=1$. A zero slope is not a zero height. The surface is flat to first order there and the value is still $1$. If a later line in your work says "the derivative is zero, so the function is zero," that line is wrong for the same reason it is wrong in single variable calculus. $e^{x}$ has derivative $e^{x}$, which can be $1$ while you are not at a root. Here both rates vanish and the function does not.</p>
+<p>Differentiate $\partial f/\partial x$ again in $x$ and you get $y^{2}e^{xy}$. Differentiate it in $y$ and the product rule fires, because $y$ is no longer a constant once $y$ is the variable:</p>
+<p>$$\frac{\partial}{\partial y}\left(y\,e^{xy}\right)=e^{xy}+y\cdot x\,e^{xy}=e^{xy}(1+xy).$$</p>
+<p>The other order, $\partial/\partial x$ of $x e^{xy}$, produces the same expression. These mixed partials agree everywhere, and they are continuous everywhere, because the exponential is. That is the situation <a href="https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives" rel="noopener noreferrer">OpenStax Theorem 4.5</a> in section 4.3 covers. The theorem says: if $f_{xy}$ and $f_{yx}$ are continuous on an open disk around the point, then they are equal at that point. OpenStax also titles the result with Clairaut's name. The hypothesis is continuity of those mixed partials, not "partials always commute." If a page or a classmate drops the hypothesis, they are stating a different theorem.</p>
+<p>For a polynomial you will not see the hypothesis fail. Use the theorem as permission to compute the easier order, and write down that the mixed partials are continuous when the function is a polynomial, a rational function on its domain, or an exponential of a polynomial. If you cannot say why they are continuous, compute both orders. It is four lines, and a mismatch means an algebra error long before it means a counterexample.</p>
+
+<h2>Three inputs, same rule</h2>
+<p>OpenStax extends the definition in the same section to $w=f(x,y,z)$. You still freeze every variable except one. For $f(x,y,z)=xyz$, the partial in $z$ is $xy$. Check it from the limit if you want the habit to stick:</p>
+<p>$$\frac{f(x,y,z+k)-f(x,y,z)}{k}=\frac{xy(z+k)-xyz}{k}=xy.$$</p>
+<p>The difference quotient is already $xy$, for every $k\neq 0$. The limit is $xy$, with no remainder hiding in $k$. The <a href="../calculators/gradient-directional-derivative.html">gradient calculator</a> has a three variable example, $f(x,y,z)=xy+z^{2}$ at $(1,2,3)$, whose gradient is $(2,1,6)$. The partial in $z$ is the third coordinate, $6$. Walking in the direction $(0,0,1)$ changes the function at that same rate, because the other two partials are multiplied by a direction component of $0$.</p>
+
+<h2>One parameter, two partials</h2>
+<p>Suppose $z=x^{2}y$, and the inputs ride on a single parameter: $x=t^{2}$, $y=t+1$. Then $z$ is really a function of $t$, and</p>
+<p>$$\frac{dz}{dt}=\frac{\partial z}{\partial x}\frac{dx}{dt}+\frac{\partial z}{\partial y}\frac{dy}{dt}=(2xy)(2t)+(x^{2})(1).$$</p>
+<p>At $t=1$ you have $x=1$ and $y=2$, so the rate is $(2\cdot 1\cdot 2)\cdot 2+1=9$. The direct route substitutes first: $z=t^{4}(t+1)=t^{5}+t^{4}$, and $z'(t)=5t^{4}+4t^{3}$, which is also $9$ at $t=1$. If those two numbers disagree, the chain rule line is where the algebra broke. A missing factor of $2$ from $dx/dt=2t$ is the usual break.</p>
+<p>This is the chain rule with one parameter. When the output is a vector, or several parameters move at once, the same bookkeeping becomes a matrix. That matrix is the subject of <a href="jacobian-matrices-plain-language.html">Jacobian matrices in plain language</a>, and the <a href="../calculators/jacobian.html">Jacobian calculator</a> will differentiate a formula you type. Predict the entries before you press the button. For $F(x,y)=(x+y,\, xy)$ at $(1,1)$, every first partial equals $1$, the matrix is all ones, and the determinant is $0$. The <a href="../topics/multivariable-vector-calculus.html">multivariable topic map</a> works that example and says what a zero determinant does to area.</p>
+
+<h2>When you are not allowed to divide</h2>
+<p>The circle $x^{2}+y^{2}=25$ is a level set of $F(x,y)=x^{2}+y^{2}-25$. Where the circle is the graph of a function $y(x)$, implicit differentiation and the partials tell the same slope:</p>
+<p>$$\frac{dy}{dx}=-\frac{F_x}{F_y}=-\frac{x}{y}.$$</p>
+<p>At $(3,4)$ the slope is $-3/4$. At $(5,0)$ you have $F_y=2y=0$. Do not divide. The tangent there is vertical, so $y$ is not a function of $x$ in any small window around $x=5$. The <a href="implicit-differentiation-intuition.html">implicit differentiation</a> page is the single variable writeup of this move. The partials version adds one warning the single variable page can leave implicit: if the partial in the variable you are solving for is zero, stop and look at the curve before you write a slope.</p>
+<p>The gradient is the vector of first partials. For $F(x,y)=x^{2}+y^{2}$ it is $(2x,2y)$, which at $(3,4)$ is $(6,8)$. It points straight out from the origin, perpendicular to the circle. The <a href="../glossary/#gradient">glossary line for gradient</a> says the same thing in one sentence. <a href="lagrange-multipliers-intuition.html">Lagrange multipliers</a> is the next page if the question is a maximum on a constraint, rather than a slope on the constraint. If the question is a maximum of a function of one variable, with a fence or a box, you do not need partials at all. Use <a href="applied-optimization.html">applied optimization</a>.</p>
+
+<h2>What the calculator is estimating</h2>
+<p>The gradient calculator on this site estimates partials with a central difference. The step in the box starts at $0.001$. For $f(x,y)=x^{3}+xy^{2}$ at $(1,2)$, the exact partial in $x$ is $7$. The central difference in $x$ is</p>
+<p>$$\frac{f(1+h,2)-f(1-h,2)}{2h}=7+h^{2}.$$</p>
+<p>With $h=0.001$ that is $7.000001$, not $7$ exactly, and not anything near $3$ or $4$. The partial in $y$ is $2xy=4$, and the central difference in $y$ is exact for this polynomial because the third derivative in $y$ is zero. Type <code>x^3+x*y^2</code> at $(1,2)$ if you want a numerical check. If the screen is off by a tenth, the expression is parsed wrong. If it is off by a millionth, that is the step size, and the algebra in this section is still the answer. The tool's own page works $x^{2}+y^{2}$ at $(1,2)$ by hand first, gradient $(2,4)$, and tells you to distrust the screen when that check fails.</p>
+
+<h2>A mistake that looks like a finished answer</h2>
+<p>Students differentiate $x^{2}y$ in $x$ and write $2x$. They differentiated $x^{2}$ and forgot that $y$ multiplies it. The partial is $2xy$. At $(1,2)$ the wrong answer is $2$ and the right answer is $4$. Both are tidy. Tidy is not a check. Plug the point into the definition, or differentiate $x^{2}y$ as a product of $x^{2}$ and a constant $y$.</p>
+<p>The other common slip is doing both partials and then adding them, as if there were a single derivative of a function of two variables. There isn't, until you say which direction you walk. The gradient packages the partials. A directional derivative is the dot product of the gradient with a unit vector. Adding $\partial f/\partial x$ to $\partial f/\partial y$ is neither of those.</p>
+
+<p>Last reviewed: 9 December 2026.</p>
+
+<h2 id="faq">Questions the definition tends to raise</h2>
+<section class="faq-item" id="constant-or-zero">
+<h3>Does a partial derivative set the other variable to zero?</h3>
+<p>No. It treats the other variable as a constant. A constant multiplier stays. Only a term that does not contain the active variable drops out. For $x^{3}+xy^{2}+7y^{3}$, the partial in $x$ keeps $y^{2}$ and drops $7y^{3}$.</p>
+</section>
+<section class="faq-item" id="mixed-order">
+<h3>Can I always swap the order of mixed partials?</h3>
+<p>Not from the notation alone. OpenStax Theorem 4.5 in section 4.3 says the mixed partials agree at a point when they are continuous on an open disk around that point. Polynomials, and $e^{xy}$, satisfy that. If you cannot see the continuity, compute both orders.</p>
+</section>
+<section class="faq-item" id="gradient-same">
+<h3>Is the gradient the same object as a partial derivative?</h3>
+<p>No. A partial derivative is one slope, with the other inputs frozen. The gradient is the vector whose components are those slopes. Its direction is the steepest increase under the usual dot product, which is a separate fact, worked on the multivariable topic page.</p>
+</section>
+<section class="faq-item" id="three-variables">
+<h3>Does the definition change for three variables?</h3>
+<p>No. Freeze every input except one, and take an ordinary derivative. For $xyz$ the partial in $z$ is $xy$, and the difference quotient equals $xy$ before you even take the limit.</p>
+</section>
+
+<div class="related"><h2>Related</h2>
+<p>The survey, with the temperature field $70+2x-y$ and the reason a gradient can fail to be a gradient of something else, is the <a href="../topics/multivariable-vector-calculus.html">multivariable and vector calculus</a> map. The matrix version of this page is <a href="jacobian-matrices-plain-language.html">Jacobian matrices</a>. Constrained maxima live on <a href="lagrange-multipliers-intuition.html">Lagrange multipliers</a>. One variable maxima, the fence and the box, are <a href="applied-optimization.html">applied optimization</a>. The single variable slope on an equation is <a href="implicit-differentiation-intuition.html">implicit differentiation</a>. Short definitions sit at <a href="../glossary/#partial-derivative">partial derivative</a> and <a href="../glossary/#gradient">gradient</a>.</p>
+</div>
+</div>
+</article>
+</div>
+</main>
+
+<footer class="site-footer">
+<div class="footer-inner">
+<div>
+<a class="logo" href="../" style="color:#fff;text-decoration:none">Higher <span style="color:#a8b8d4">Math</span> Guide</a>
+<p style="margin:0.6rem 0 0;max-width:28rem">Higher mathematics, explained without the fog. A free learning resource.</p>
+</div>
+<div>
+<h2>Explore</h2>
+<ul>
+<li><a href="../topics/">Topics</a></li>
+<li><a href="../explainers/">Explainers</a></li>
+<li><a href="../glossary/">Glossary</a></li>
+<li><a href="../pathways/">Pathways</a></li>
+<li><a href="../calculators/">Calculators</a></li>
+<li><a href="../sources/">Sources</a></li>
+</ul>
+</div>
+<div>
+<h2>About</h2>
+<ul>
+<li><a href="../about/">About</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contact/">Contact</a></li>
+<li><a href="../disclaimer/">Disclaimer</a></li>
+<li><a href="../terms/">Terms</a></li>
+<li><a href="../privacy/">Privacy</a></li>
+<li><a href="../editorial/">Editorial policy</a></li>
+<li><a href="../image-policy/">Image policy</a></li>
+<li><a href="../contact/">Email</a></li>
+</ul>
+</div>
+<div class="footer-cta">
+<p>Questions, a correction, or a topic you want explained? This site is free and educational.</p>
+<a class="btn" href="../contact/">Write to Higher Math Guide</a>
+</div>
+<nav class="footer-legal" aria-label="Legal">
+<a href="../terms/">Terms</a>
+<a href="../disclaimer/">Disclaimer</a>
+<a href="../privacy/">Privacy</a>
+<a href="../image-policy/">Image policy</a>
+<a href="../contact/">Contact</a>
+<a href="../copyright/">Copyright</a>
+<a href="#cookie-settings" id="cookie-settings" class="js-cookie-settings">Cookie settings</a>
+</nav>
+</div>
+</footer>
+<script src="../js/main.js"></script>
+<script>
+/* hmg-consent-ui */
+(function () {
+  function banner() { return document.getElementById("hmg-consent"); }
+  function current() { return window.hmgConsent ? window.hmgConsent() : ""; }
+  function paint(box) {
+    var stored = current();
+    var buttons = box.querySelectorAll("button[data-consent]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-consent") === stored ? "true" : "false");
+    }
+  }
+  function links() { return document.querySelectorAll(".js-cookie-settings"); }
+  function syncLinks(open) {
+    var nodes = links();
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].setAttribute("aria-controls", "hmg-consent");
+      nodes[i].setAttribute("aria-expanded", open ? "true" : "false");
+    }
+  }
+  function show(moveFocus) {
+    var box = banner();
+    if (!box) return;
+    box.hidden = false;
+    paint(box);
+    syncLinks(true);
+    if (moveFocus) box.focus();
+  }
+  function hide() {
+    var box = banner();
+    if (!box) return;
+    box.hidden = true;
+    syncLinks(false);
+  }
+  function build() {
+    if (banner()) return;
+    var box = document.createElement("div");
+    box.id = "hmg-consent";
+    box.className = "consent-banner";
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", "Cookie choices");
+    box.tabIndex = -1;
+    box.hidden = true;
+    var text = document.createElement("p");
+    text.id = "hmg-consent-text";
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    var policy = document.createElement("a");
+    policy.href = "https://highermathguide.com/privacy/";
+    policy.textContent = "Read the privacy policy";
+    text.appendChild(policy);
+    text.appendChild(document.createTextNode("."));
+    var actions = document.createElement("div");
+    actions.className = "consent-actions";
+    [["Reject", "denied"], ["Accept", "granted"]].forEach(function (pair) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("data-consent", pair[1]);
+      btn.textContent = pair[0];
+      actions.appendChild(btn);
+    });
+    box.appendChild(text);
+    box.appendChild(actions);
+    box.addEventListener("click", function (event) {
+      var target = event.target;
+      if (!target || !target.getAttribute) return;
+      var value = target.getAttribute("data-consent");
+      if (value !== "granted" && value !== "denied") return;
+      if (window.hmgSetConsent) window.hmgSetConsent(value);
+      hide();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || box.hidden) return;
+      if (!current()) return;
+      hide();
+    });
+    var skip = document.querySelector(".skip-link");
+    if (skip && skip.parentNode) skip.parentNode.insertBefore(box, skip.nextSibling);
+    else document.body.appendChild(box);
+  }
+  function openSettings(event) {
+    if (event && event.preventDefault) event.preventDefault();
+    build();
+    show(true);
+  }
+  window.hmgOpenConsent = openSettings;
+  function boot() {
+    build();
+    var nodes = links();
+    for (var i = 0; i < nodes.length; i++) nodes[i].addEventListener("click", openSettings);
+    var stored = current();
+    if (!stored) show(false);
+    else if (location.hash === "#cookie-settings") show(true);
+    else syncLinks(false);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2a796980ec83472687c1d36c60177e23"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "$", right: "$", display: false},
+      {left: "\\(", right: "\\)", display: false}
+    ]});
+  }
+});
+</script>
+</body>
+</html>

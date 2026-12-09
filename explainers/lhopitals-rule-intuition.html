@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>L'Hôpital's Rule Intuition, Higher Math Guide</title>
-<meta name="description" content="Why 0/0 and ∞/∞ limits can be replaced by the limit of f'/g' when the hypotheses hold, with two worked sketches and common traps.">
+<meta name="description" content="L'Hôpital's rule when the hypotheses hold, with two round limits, a product rewritten as a quotient, and a derivative ratio that oscillates.">
 <link rel="canonical" href="https://highermathguide.com/explainers/lhopitals-rule-intuition.html">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="L'Hôpital's Rule Intuition, Higher Math Guide">
-<meta property="og:description" content="Why 0/0 and ∞/∞ limits can be replaced by the limit of f'/g' when the hypotheses hold, with two worked sketches and common traps.">
+<meta property="og:description" content="L'Hôpital's rule when the hypotheses hold, with two round limits, a product rewritten as a quotient, and a derivative ratio that oscillates.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://highermathguide.com/explainers/lhopitals-rule-intuition.html">
 <meta property="og:site_name" content="Higher Math Guide">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Student desk with graph paper, pencil, and scientific calculator">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="L'Hôpital's Rule Intuition, Higher Math Guide">
-<meta name="twitter:description" content="Why 0/0 and ∞/∞ limits can be replaced by the limit of f'/g' when the hypotheses hold, with two worked sketches and common traps.">
+<meta name="twitter:description" content="L'Hôpital's rule when the hypotheses hold, with two round limits, a product rewritten as a quotient, and a derivative ratio that oscillates.">
 <meta name="twitter:image" content="https://highermathguide.com/images/lhopitals-rule-desk.webp">
 <link rel="stylesheet" href="../css/styles.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
@@ -56,7 +56,7 @@
   "isAccessibleForFree": true,
   "inLanguage": "en",
   "datePublished": "2026-11-05",
-  "dateModified": "2026-11-05"
+  "dateModified": "2026-12-09"
 }
 </script>
 <script type="application/ld+json">
@@ -88,7 +88,7 @@
       "name": "Does L'H\u00f4pital's rule always work for 0/0?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Only when the stated differentiability and nonzero-denominator-derivative conditions hold and the limit of f'/g' exists (or is infinite). Otherwise use another method."
+        "text": "Only when the functions are differentiable near the point, the derivative of the denominator is not zero in a punctured neighborhood, and the limit of f'/g' exists or is infinite. Otherwise use another method."
       }
     },
     {
@@ -215,7 +215,7 @@
 <header class="hero" style="border:none;margin:0;padding-bottom:0">
 <h1>L'Hôpital's rule: why the derivatives take over at indeterminate limits</h1>
 <p class="byline">By the Higher Math Guide editorial team</p>
-<p class="article-meta">Explainer · Calculus · Educational only · Updated 5 Nov 2026</p>
+<p class="article-meta">Explainer · Calculus · Educational only · Updated 9 Dec 2026</p>
 </header>
 <figure class="article-photo">
 <img src="../images/lhopitals-rule-desk.webp" alt="Student desk with graph paper, pencil, and scientific calculator" width="1280" height="720" loading="lazy" decoding="async">
@@ -230,7 +230,7 @@
 <li>You are taking \(\lim_{x\to a} f(x)/g(x)\) (or \(x\to\pm\infty\)).</li>
 <li>After substituting, you get \(0/0\) or \(\infty/\infty\) (other forms need rewriting first).</li>
 <li>\(f\) and \(g\) are differentiable near \(a\) (except possibly at \(a\)), and \(g'(x)\neq 0\) in a punctured neighborhood.</li>
-<li>The limit of \(f'/g'\) exists or is infinite — then the original limit matches it.</li>
+<li>The limit of \(f'/g'\) exists or is infinite. Then the original limit matches it.</li>
 </ul>
 <p>If the limit of \(f'/g'\) fails to exist as a real number or infinity, the rule does not conclude that the original limit fails; you need another method.</p>
 
@@ -240,14 +240,61 @@
 <h2>Quick sketch: \(\infty/\infty\)</h2>
 <p>For \(\lim_{x\to\infty}\dfrac{\ln x}{x}\), substitution is \(\infty/\infty\). The derivative ratio is \(\dfrac{1/x}{1}=\dfrac{1}{x}\to 0\). Growth of \(x\) outpaces \(\ln x\).</p>
 
+
+<h2>Two rounds, because one round is still indeterminate</h2>
+<p>The limit \(\lim_{x\to 0}(1-\cos x)/x^{2}\) is \(0/0\). Differentiating the top and the bottom separately produces \(\sin x/(2x)\), which is still \(0/0\). Differentiate again: \(\cos x/2\), and that limit is \(1/2\). Stopping after the first round leaves you holding an indeterminate form and calling it an answer. You can also rewrite \(\sin x/(2x)\) as \(\frac{1}{2}\cdot(\sin x)/x\) and use the standard limit of \((\sin x)/x\). Both routes are the rule plus algebra. Memorizing "\(1/2\)" without either route is not.</p>
+<p>The same shape with a different function: \(\lim_{x\to 0}(e^{x}-1-x)/x^{2}\). First ratio, \((e^{x}-1)/(2x)\), still \(0/0\). Second ratio, \(e^{x}/2\), limit \(1/2\). The second derivative of the denominator \(x^{2}\) is \(2\), not \(0\). If your second differentiation wiped the denominator out, you differentiated \(2x\) as though it were a constant.</p>
+<p><a href="https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule" rel="noopener noreferrer">OpenStax Calculus Volume 1, section 4.8</a>, is the statement of the hypotheses already listed above. The section is where the book puts the rule. These two limits are here so the second application is visible, not so that a new hypothesis appears.</p>
+
+<h2>A product has to become a quotient first</h2>
+<p>\(\lim_{x\to 0^{+}} x\ln x\) is a product, something headed toward \(0\) times something headed toward \(-\infty\). The rule does not apply to a product. Rewrite</p>
+<p>\[x\ln x = \frac{\ln x}{1/x}.\]</p>
+<p>As \(x\to 0^{+}\), the numerator heads toward \(-\infty\) and the denominator toward \(+\infty\). That is the \(\infty/\infty\) case, signs included. Differentiate the top and the bottom separately. The derivative of \(\ln x\) is \(1/x\). The derivative of \(1/x\) is \(-1/x^{2}\). The ratio collapses:</p>
+<p>\[\frac{1/x}{-1/x^{2}} = -x.\]</p>
+<p>And \(-x\to 0\). So the limit is \(0\), approached through negative values, because \(-x\) is negative for \(x&gt;0\). It does not run off to \(-\infty\), and it does not approach \(0\) from above. The sign in the derivative of \(1/x\) is the entire reason.</p>
+<p>That same limit is the exponent in \(x^{x}\) as \(x\to 0^{+}\). Write \(x^{x}=e^{x\ln x}\). The exponent tends to \(0\), so the exponential tends to \(e^{0}=1\). The form looks like \(0^{0}\). There is no separate rule for that picture. The logarithm turned it into the product above.</p>
+
+<h2>Combine a difference before you differentiate</h2>
+<p>\(\lim_{x\to\infty}\bigl(\sqrt{x^{2}+x}-x\bigr)\) looks like \(\infty-\infty\). The rule still does not apply, because you do not have a quotient. Multiply by the conjugate:</p>
+<p>\[\sqrt{x^{2}+x}-x = \frac{(x^{2}+x)-x^{2}}{\sqrt{x^{2}+x}+x} = \frac{x}{\sqrt{x^{2}+x}+x}.\]</p>
+<p>For \(x&gt;0\), factor \(x\) out of the square root: \(\sqrt{x^{2}+x}=x\sqrt{1+1/x}\). The fraction becomes</p>
+<p>\[\frac{x}{x\sqrt{1+1/x}+x} = \frac{1}{\sqrt{1+1/x}+1}\to\frac{1}{2}.\]</p>
+<p>No derivative. After the conjugate the form is no longer indeterminate, so L'Hôpital would be the long way around a limit that algebra already finished. If the expression is a difference of two large roots, conjugate first and only then ask whether a derivative is still needed.</p>
+
+<h2>The power that looks like 1 to the infinity</h2>
+<p>Let \(y=(1+1/x)^{x}\) and send \(x\to\infty\). Then</p>
+<p>\[\ln y = x\ln\bigl(1+\frac{1}{x}\bigr) = \frac{\ln(1+1/x)}{1/x},\]</p>
+<p>which is \(0/0\). The derivative of the numerator is \(\frac{1}{1+1/x}\cdot(-1/x^{2})\). The derivative of the denominator \(1/x\) is \(-1/x^{2}\). Those factors cancel, and the ratio is \(1/(1+1/x)\), whose limit is \(1\). So \(\ln y\to 1\) and \(y\to e\), by continuity of the exponential. You did not use a special rule for "\(1\) to an infinite power." You used a logarithm, one application of L'Hôpital, and the fact that \(e^{t}\) is continuous at \(t=1\). If the limit of \(\ln y\) had failed to exist, there would be nothing to exponentiate.</p>
+<p>When \(x\) is restricted to the positive integers, the same limit is the sequence \((1+1/n)^{n}\). The language of sequences, as opposed to this real \(x\), is on <a href="sequences-series-infinite-sums.html">sequences and series</a>. The value \(e\) is what the calculation above produces. It is not a separate definition you have to take on faith once the logarithm limit is done.</p>
+
+<h2>A derivative ratio with no limit</h2>
+<p>\(\lim_{x\to\infty}(x+\sin x)/x\) rewrites as \(1+(\sin x)/x\). The extra term is squeezed to \(0\) because \(|\sin x|\le 1\), so \(|\sin x|/|x|\le 1/|x|\). The limit is \(1\).</p>
+<p>Differentiate the original top and bottom anyway and you get \((1+\cos x)/1\), which oscillates and has no limit. The hypotheses on this page say the rule applies when the limit of \(f'/g'\) exists or is infinite. Here it does not, so the rule is silent. It does not say the original limit fails to exist. A writeup that ends with "the derivatives oscillate, therefore the limit does not exist" has invented the converse. The algebra in the previous paragraph is the limit, and it is \(1\).</p>
+
+<h2>The quotient rule is a different derivative</h2>
+<p>For \(\sin x / x\) at \(0\), L'Hôpital differentiates the numerator and the denominator as two separate functions and gets \(\cos x / 1\), whose limit is \(1\). The quotient rule applied to \(\sin x / x\) produces \((x\cos x-\sin x)/x^{2}\). That is the derivative of the quotient, which is a new function, and its limit at \(0\) is another \(0/0\) problem. You have not used the rule. You have differentiated the wrong object. If the problem asks for \(\frac{d}{dx}(\sin x / x)\), the quotient rule is the right tool and L'Hôpital is not. Read the question before you touch either one. The object you are differentiating, when the rule really does apply, is the derivative in <a href="what-a-derivative-measures.html">what a derivative actually measures</a>, not a slope of the original quotient.</p>
+
+<table class="stat-table">
+<thead>
+<tr><th>What you see</th><th>First move</th><th>Worked above</th></tr>
+</thead>
+<tbody>
+<tr><td>\(0/0\) or \(\infty/\infty\)</td><td>Derivative ratio, if the hypotheses hold</td><td>\((1-\cos x)/x^{2}\to 1/2\), and \((\ln x)/x\to 0\)</td></tr>
+<tr><td>A product headed toward \(0\cdot\infty\)</td><td>Rewrite as a quotient</td><td>\(x\ln x\to 0\) as \(x\to 0^{+}\)</td></tr>
+<tr><td>A difference headed toward \(\infty-\infty\)</td><td>Conjugate, or a common denominator</td><td>\(\sqrt{x^{2}+x}-x\to 1/2\)</td></tr>
+<tr><td>A power headed toward \(1^{\infty}\) or \(0^{0}\)</td><td>Take the logarithm</td><td>\((1+1/x)^{x}\to e\), and \(x^{x}\to 1\)</td></tr>
+<tr><td>Derivative ratio oscillates</td><td>The rule is silent. Try algebra.</td><td>\((x+\sin x)/x\to 1\)</td></tr>
+</tbody>
+</table>
+
 <h2>Common traps</h2>
 <ul>
-<li>Applying the rule when the form is not indeterminate (for example \(1/0\) style blow-ups).</li>
+<li>Applying the rule when the form is not indeterminate (for example a \(1/0\) blow up).</li>
 <li>Differentiating the quotient with the quotient rule instead of separately differentiating numerator and denominator.</li>
-<li>Stopping after one application when \(f'/g'\) is still indeterminate — you may need another round, or a rewrite (factor, conjugate, algebra).</li>
+<li>Stopping after one application when \(f'/g'\) is still indeterminate. You may need another round, or a rewrite (factor, conjugate, algebra).</li>
 </ul>
 
-<p>Related: <a href="what-a-derivative-measures.html">what a derivative measures</a>, <a href="epsilon-delta-intuition.html">epsilon-delta intuition</a>, and the <a href="../topics/calculus-foundations.html">calculus foundations topic</a>.</p>
+<p>Related: <a href="what-a-derivative-measures.html">what a derivative measures</a>, <a href="epsilon-delta-intuition.html">epsilon delta intuition</a>, and the <a href="../topics/calculus-foundations.html">calculus foundations topic</a>.</p>
 
 <h2>Sources</h2>
 <ul>
@@ -263,7 +310,7 @@
 </section>
 <section class="faq-item" id="does-l-h-pital-s-rule-always-work-for-0-0">
 <h3>Does L'Hôpital's rule always work for 0/0?</h3>
-<p>Only when the stated differentiability and nonzero-denominator-derivative conditions hold and the limit of f'/g' exists (or is infinite). Otherwise use another method.</p>
+<p>Only when the functions are differentiable near the point, the derivative of the denominator is not zero in a punctured neighborhood, and the limit of f'/g' exists or is infinite. Otherwise use another method.</p>
 </section>
 <section class="faq-item" id="should-i-use-the-quotient-rule-inside-l-h-pital-">
 <h3>Should I use the quotient rule inside L'Hôpital's rule?</h3>
@@ -272,7 +319,11 @@
 <section class="faq-item" id="what-if-f-g-is-still-indeterminate">
 <h3>What if f'/g' is still indeterminate?</h3>
 <p>You may apply the rule again if conditions still hold, or rewrite the expression algebraically before differentiating.</p>
-</section></div>
+</section>
+<div class="related"><h2>Related</h2>
+<p>The slope you differentiate, when the rule really applies, is explained in <a href="what-a-derivative-measures.html">what a derivative actually measures</a>. The sentence "the limit equals \(1\)" is given a precise meaning on <a href="epsilon-delta-intuition.html">epsilon delta intuition</a>. Integer versions of \((1+1/n)^{n}\) sit with <a href="sequences-series-infinite-sums.html">sequences and series</a>. A maximum of a fence or a box is <a href="applied-optimization.html">applied optimization</a>, which never asks for this rule. The course map is <a href="../topics/calculus-foundations.html">calculus foundations</a>.</p>
+</div>
+</div>
 </article>
 </div>
 </main>
