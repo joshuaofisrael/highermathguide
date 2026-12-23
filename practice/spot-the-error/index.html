@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find the First Mathematical Mistake, Higher Math Guide</title>
+<meta name="description" content="Practice common calculus mistakes and linear algebra errors. Find the first false line in 30 original worked examples, with hints, counterexamples, and a daily puzzle.">
+<link rel="canonical" href="https://highermathguide.com/practice/spot-the-error/">
+<meta name="theme-color" content="#2f4a7a">
+<meta property="og:title" content="Find the First Mathematical Mistake, Higher Math Guide">
+<meta property="og:description" content="Practice common calculus mistakes and linear algebra errors. Find the first false line in 30 original worked examples, with hints, counterexamples, and a daily puzzle.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://highermathguide.com/practice/spot-the-error/">
+<meta property="og:site_name" content="Higher Math Guide">
+<meta property="og:image" content="https://highermathguide.com/images/hero-chalkboard.webp">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="A green chalkboard filled with handwritten calculus, integrals, and matrix notes in a quiet study.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Find the First Mathematical Mistake, Higher Math Guide">
+<meta name="twitter:description" content="Practice common calculus mistakes and linear algebra errors. Find the first false line in 30 original worked examples, with hints, counterexamples, and a daily puzzle.">
+<meta name="twitter:image" content="https://highermathguide.com/images/hero-chalkboard.webp">
+<meta name="twitter:image:alt" content="A green chalkboard filled with handwritten calculus, integrals, and matrix notes in a quiet study.">
+<link rel="stylesheet" href="../../css/styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://highermathguide.com/practice/spot-the-error/#webpage",
+      "name": "Find the first mathematical mistake",
+      "description": "Practice common calculus mistakes and linear algebra errors. Find the first false line in 30 original worked examples, with hints, counterexamples, and a daily puzzle.",
+      "url": "https://highermathguide.com/practice/spot-the-error/",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Higher Math Guide",
+        "url": "https://highermathguide.com/"
+      },
+      "publisher": {
+        "@id": "https://highermathguide.com/#organization"
+      }
+    },
+    {
+      "@type": "LearningResource",
+      "name": "Find the first mathematical mistake",
+      "url": "https://highermathguide.com/practice/spot-the-error/",
+      "learningResourceType": "Practice set",
+      "educationalUse": "Practice",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "Higher Math Guide",
+        "url": "https://highermathguide.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does find the first mathematical mistake ask you to do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each item is a short worked argument with numbered lines. Exactly one line is the first unjustified step. Later lines may follow from that step. You select the first false line, then read a counterexample and a correction."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this page solve the algebra for you?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The catalogue of calculators already covers row reduction, eigenvalues, LU factorization, Gram Schmidt, derivatives, limits, and probability. This page asks you to audit a written argument. A related calculator is linked only after you have chosen a line."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the daily puzzle work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The date in UTC selects one of the 30 problems. Everyone who opens the page on that UTC date sees the same item. A share card reports whether you finished, how many hints you used, and your set progress. It does not name the problem or the false line."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a teacher print the set?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The educator set lists all 30 arguments with the first false line, the correction, and a counterexample. Print that section for marking. The interactive board stays on screen for students."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://highermathguide.com/#organization",
+      "name": "Higher Math Guide",
+      "url": "https://highermathguide.com/",
+      "brand": {
+        "@type": "Brand",
+        "@id": "https://highermathguide.com/#site",
+        "name": "Higher Math Guide"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://highermathguide.com/practice/spot-the-error/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://highermathguide.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Find the first mathematical mistake",
+      "item": "https://highermathguide.com/practice/spot-the-error/"
+    }
+  ]
+}
+</script>
+<script>
+/* hmg-consent */
+(function () {
+  var KEY = "hmg-consent";
+  var ID = "G-9MKRPRJMF5";
+  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  function read() {
+    try {
+      var value = localStorage.getItem(KEY) || "";
+      return value === "granted" || value === "denied" ? value : "";
+    } catch (err) {
+      return "";
+    }
+  }
+  function signals(value) {
+    return {
+      ad_storage: value,
+      ad_user_data: value,
+      ad_personalization: value,
+      analytics_storage: value
+    };
+  }
+  var stored = read();
+  var defaults = signals("denied");
+  if (!stored) defaults.wait_for_update = 500;
+  gtag("consent", "default", defaults);
+  function loadGa() {
+    if (document.getElementById("hmg-gtag")) return;
+    var tag = document.createElement("script");
+    tag.id = "hmg-gtag";
+    tag.async = true;
+    tag.src = SRC;
+    document.head.appendChild(tag);
+    gtag("js", new Date());
+    gtag("config", ID);
+  }
+  window.hmgSetConsent = function (choice) {
+    var next = choice === "granted" ? "granted" : "denied";
+    try { localStorage.setItem(KEY, next); } catch (err) {}
+    gtag("consent", "update", signals(next));
+    if (next === "granted") loadGa();
+    return next;
+  };
+  window.hmgConsent = function () { return read(); };
+  if (stored === "granted") window.hmgSetConsent("granted");
+})();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="logo" href="../../">Higher <span>Math</span> Guide</a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="site-nav" id="site-nav" aria-label="Primary">
+<ul>
+<li><a href="../../">Home</a></li>
+<li><a href="../../topics/">Topics</a></li>
+<li><a href="../../explainers/">Explainers</a></li>
+<li><a href="../../glossary/">Glossary</a></li>
+<li><a href="../../pathways/">Pathways</a></li>
+<li><a href="../../calculators/">Calculators</a></li>
+<li><a href="../../about/">About</a></li>
+<li><a href="../../faq/">FAQ</a></li>
+<li><a href="../../contact/" class="nav-cta">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+
+<div class="wrap">
+<article class="narrow">
+<nav aria-label="Breadcrumb">
+<p><a href="../../">Home</a> · <span aria-current="page">Find the first mathematical mistake</span></p>
+</nav>
+<header class="hero" style="border:none;margin:0;padding-bottom:0.5rem">
+<p class="section-kicker">Practice with solutions</p>
+<h1>Find the first mathematical mistake</h1>
+<p class="byline">By the Higher Math Guide editorial team</p>
+<p class="article-meta">Practice set · Runs in your browser · Educational only · Updated 23 Dec 2026</p>
+</header>
+<p class="edu-note">Educational practice. A correct click is not a course grade. Check any disputed line against the definition.</p>
+<figure class="page-banner is-slim">
+<img src="../../images/hero-chalkboard.webp" srcset="../../images/hero-chalkboard-800.webp 800w, ../../images/hero-chalkboard.webp 1280w" sizes="(max-width: 760px) 100vw, 720px" width="1280" height="720" alt="A green chalkboard filled with handwritten calculus, integrals, and matrix notes in a quiet study." class="crop-4" loading="lazy" decoding="async">
+<figcaption>A board of worked lines, the same object this page asks you to audit. <a class="src" href="../../image-policy/">Source</a></figcaption>
+</figure>
+<div class="article-body">
+<p>These 30 worked examples are original to Higher Math Guide. Each one is a short argument with numbered lines. One line is the first mathematical mistake. Your job is to find that line, not to recompute the whole problem from a blank page.</p>
+<p>The set is built for readers who search for common calculus mistakes, who want to find the error in a proof, or who want linear algebra practice with solutions. The mistakes include division by zero, a limit interchange that is not allowed, an eigenvector with the wrong sign, a converse used as if it were the theorem, a Jacobian missing a factor, and improper integrals or series treated as ordinary finite calculations.</p>
+<p>This is not another symbolic solver. The <a href="../../calculators/">calculator catalogue</a> already covers reduced row echelon form, eigenvalues, LU factorization, Gram Schmidt, derivatives, limits, and probability. After you choose a line, the explanation links the matching tool so you can check a number you already understand.</p>
+</div>
+
+<section class="spot-board" id="spot-board" aria-labelledby="spot-title">
+<p class="section-kicker" id="spot-kicker">Daily puzzle</p>
+<h2 id="spot-title">Loading the worked example</h2>
+<p class="article-meta" id="spot-topic"></p>
+<p id="spot-prompt"></p>
+<div class="spot-toolbar">
+<label for="spot-picker">Open a problem from the set
+<select id="spot-picker"></select>
+</label>
+<button class="btn btn-secondary" type="button" id="spot-daily">Today's puzzle</button>
+<button class="btn btn-secondary" type="button" id="spot-next">Next problem</button>
+</div>
+<ol class="spot-steps" id="spot-steps"></ol>
+<div class="spot-actions">
+<button class="btn" type="button" id="spot-check">Check this line</button>
+<button class="btn btn-secondary" type="button" id="spot-hint">Need a hint</button>
+<button class="btn btn-secondary" type="button" id="spot-share">Share a score card</button>
+</div>
+<p id="spot-status" class="edu-note" role="status"></p>
+<div id="spot-hints"></div>
+<div id="spot-result" class="spot-result" hidden></div>
+<p id="spot-score" class="article-meta"></p>
+<label class="spot-screen-only" id="spot-share-label" for="spot-share-text" hidden>Spoiler free score card</label>
+<textarea class="spot-share" id="spot-share-text" hidden readonly></textarea>
+</section>
+
+<section class="article-body" aria-labelledby="how-to-use">
+<h2 id="how-to-use">How to use a worked example</h2>
+<ol>
+<li>Read the claim and every line before you click. The first false line is the one that breaks a hypothesis, a definition, or an allowed algebraic move.</li>
+<li>Select that line, then check it. A later line can look worse and still be a consequence of the first break.</li>
+<li>Hints open one at a time. The first hint names the question to ask. Later hints narrow the line. The explanation, the counterexample, and the calculator link appear after a correct choice, or after you ask for the last hint.</li>
+<li>The daily puzzle uses the UTC date, so the same item is on the board for everyone on that date. Share the score card if you want. It records progress without naming the problem or the line.</li>
+</ol>
+</section>
+
+<section class="article-body" aria-labelledby="set-list">
+<h2 id="set-list">The 30 arguments</h2>
+<p>Titles stay visible so you can return to a topic. The false line stays hidden until you check it or open the educator set.</p>
+<ol id="spot-title-list"></ol>
+</section>
+
+<section class="article-body" id="educator" aria-labelledby="educator-heading">
+<h2 id="educator-heading">Printable educator set</h2>
+<p>This section prints the 30 arguments with the first false line marked, a correction, and a counterexample. Use it for marking. Students working the interactive board should stay above this heading until they have tried the item.</p>
+<p class="spot-screen-only"><button class="btn" type="button" id="spot-print">Print the educator set</button></p>
+<div id="educator-set"></div>
+</section>
+
+<section class="article-body" aria-labelledby="related-reading">
+<h2 id="related-reading">Where to read the idea behind a mistake</h2>
+<ul>
+<li>Limits and holes: <a href="../../explainers/epsilon-delta-intuition.html">epsilon delta intuition</a> and the <a href="../../calculators/limit-estimator.html">numerical limit estimator</a>.</li>
+<li>Derivative rules: <a href="../../explainers/what-a-derivative-measures.html">what a derivative measures</a>, <a href="../../explainers/chain-rule-intuition.html">the chain rule</a>, and the <a href="../../calculators/numerical-derivative.html">numerical derivative calculator</a>.</li>
+<li>Series tests: <a href="../../explainers/convergence-tests-series.html">convergence tests for series</a>.</li>
+<li>Proof habits: <a href="../../topics/real-analysis-proofs.html">real analysis and proof habits</a> and <a href="../../pathways/intro-to-proofs.html">intro to proofs</a>.</li>
+<li>Eigenvectors and elimination: <a href="../../explainers/eigenvalues-plain-language.html">eigenvalues in plain language</a>, the <a href="../../calculators/rref.html">RREF calculator</a>, and the <a href="../../calculators/lu-decomposition.html">LU calculator</a>.</li>
+<li>Jacobians: <a href="../../explainers/jacobian-matrices-plain-language.html">Jacobian matrices in plain language</a> and the <a href="../../calculators/jacobian.html">Jacobian calculator</a>.</li>
+<li>Conditional probability: <a href="../../explainers/bayes-theorem-without-fog.html">Bayes theorem without the fog</a>.</li>
+</ul>
+</section>
+
+<h2>Common questions</h2>
+<section class="faq-item" id="what">
+<h2>What does find the first mathematical mistake ask you to do?</h2>
+<p>Each item is a short worked argument with numbered lines. Exactly one line is the first unjustified step. Later lines may follow from that step. You select the first false line, then read a counterexample and a correction.</p>
+</section>
+<section class="faq-item" id="solver">
+<h2>Does this page solve the algebra for you?</h2>
+<p>No. The catalogue of calculators already covers row reduction, eigenvalues, LU factorization, Gram Schmidt, derivatives, limits, and probability. This page asks you to audit a written argument. A related calculator is linked only after you have chosen a line.</p>
+</section>
+<section class="faq-item" id="daily">
+<h2>How does the daily puzzle work?</h2>
+<p>The date in UTC selects one of the 30 problems. Everyone who opens the page on that UTC date sees the same item. A share card reports whether you finished, how many hints you used, and your set progress. It does not name the problem or the false line.</p>
+</section>
+<section class="faq-item" id="print">
+<h2>Can a teacher print the set?</h2>
+<p>Yes. The educator set lists all 30 arguments with the first false line, the correction, and a counterexample. Print that section for marking. The interactive board stays on screen for students.</p>
+</section>
+
+<div class="cta-panel">
+<p>If a line looks wrong and the explanation does not settle it, send the problem title and the line number.</p>
+<a class="btn" href="../../contact/">Write to Higher Math Guide</a>
+</div>
+<div class="related"><h2>Related</h2><ul>
+<li><a href="../../topics/calculus-foundations.html">Calculus foundations</a></li>
+<li><a href="../../topics/linear-algebra.html">Linear algebra</a></li>
+<li><a href="../../topics/real-analysis-proofs.html">Real analysis and proof habits</a></li>
+<li><a href="../../calculators/">Calculators</a></li>
+<li><a href="../../pathways/intro-to-proofs.html">Intro to proofs</a></li>
+</ul></div>
+<div class="callout warning"><strong>Disclaimer.</strong> Educational only. This page is not a course and not a substitute for a text. See the <a href="../../disclaimer/">disclaimer</a>.</div>
+</article>
+</div>
+
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<div>
+<a class="logo" href="../../" style="color:#fff;text-decoration:none">Higher <span style="color:#a8b8d4">Math</span> Guide</a>
+<p style="margin:0.6rem 0 0;max-width:28rem">Higher mathematics, explained without the fog. A free learning resource.</p>
+</div>
+<div>
+<h2>Explore</h2>
+<ul>
+<li><a href="../../topics/">Topics</a></li>
+<li><a href="../../explainers/">Explainers</a></li>
+<li><a href="../../glossary/">Glossary</a></li>
+<li><a href="../../pathways/">Pathways</a></li>
+<li><a href="../../calculators/">Calculators</a></li>
+<li><a href="../../sources/">Sources</a></li>
+</ul>
+</div>
+<div>
+<h2>About</h2>
+<ul>
+<li><a href="../../about/">About</a></li>
+<li><a href="../../faq/">FAQ</a></li>
+<li><a href="../../contact/">Contact</a></li>
+<li><a href="../../disclaimer/">Disclaimer</a></li>
+<li><a href="../../terms/">Terms</a></li>
+<li><a href="../../privacy/">Privacy</a></li>
+<li><a href="../../editorial/">Editorial policy</a></li>
+<li><a href="../../image-policy/">Image policy</a></li>
+<li><a href="../../contact/">Email</a></li>
+</ul>
+</div>
+<div class="footer-cta">
+<p>Questions, a correction, or a topic you want explained? This site is free and educational.</p>
+<a class="btn" href="../../contact/">Write to Higher Math Guide</a>
+</div>
+<nav class="footer-legal" aria-label="Legal">
+<a href="../../terms/">Terms</a>
+<a href="../../disclaimer/">Disclaimer</a>
+<a href="../../privacy/">Privacy</a>
+<a href="../../image-policy/">Image policy</a>
+<a href="../../contact/">Contact</a>
+<a href="../../copyright/">Copyright</a>
+<a href="#cookie-settings" id="cookie-settings" class="js-cookie-settings">Cookie settings</a>
+</nav>
+</div>
+</footer>
+<script src="../../js/main.js"></script>
+<script src="../../js/spot-the-error-data.js"></script>
+<script src="../../js/spot-the-error.js"></script>
+<script>
+/* hmg-consent-ui */
+(function () {
+  function banner() { return document.getElementById("hmg-consent"); }
+  function current() { return window.hmgConsent ? window.hmgConsent() : ""; }
+  function paint(box) {
+    var stored = current();
+    var buttons = box.querySelectorAll("button[data-consent]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-consent") === stored ? "true" : "false");
+    }
+  }
+  function links() { return document.querySelectorAll(".js-cookie-settings"); }
+  function syncLinks(open) {
+    var nodes = links();
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].setAttribute("aria-controls", "hmg-consent");
+      nodes[i].setAttribute("aria-expanded", open ? "true" : "false");
+    }
+  }
+  function show(moveFocus) {
+    var box = banner();
+    if (!box) return;
+    box.hidden = false;
+    paint(box);
+    syncLinks(true);
+    if (moveFocus) box.focus();
+  }
+  function hide() {
+    var box = banner();
+    if (!box) return;
+    box.hidden = true;
+    syncLinks(false);
+  }
+  function build() {
+    if (banner()) return;
+    var box = document.createElement("div");
+    box.id = "hmg-consent";
+    box.className = "consent-banner";
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", "Cookie choices");
+    box.tabIndex = -1;
+    box.hidden = true;
+    var text = document.createElement("p");
+    text.id = "hmg-consent-text";
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    var policy = document.createElement("a");
+    policy.href = "https://highermathguide.com/privacy/";
+    policy.textContent = "Read the privacy policy";
+    text.appendChild(policy);
+    text.appendChild(document.createTextNode("."));
+    var actions = document.createElement("div");
+    actions.className = "consent-actions";
+    [["Reject", "denied"], ["Accept", "granted"]].forEach(function (pair) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("data-consent", pair[1]);
+      btn.textContent = pair[0];
+      actions.appendChild(btn);
+    });
+    box.appendChild(text);
+    box.appendChild(actions);
+    box.addEventListener("click", function (event) {
+      var target = event.target;
+      if (!target || !target.getAttribute) return;
+      var value = target.getAttribute("data-consent");
+      if (value !== "granted" && value !== "denied") return;
+      if (window.hmgSetConsent) window.hmgSetConsent(value);
+      hide();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || box.hidden) return;
+      if (!current()) return;
+      hide();
+    });
+    var skip = document.querySelector(".skip-link");
+    if (skip && skip.parentNode) skip.parentNode.insertBefore(box, skip.nextSibling);
+    else document.body.appendChild(box);
+  }
+  function openSettings(event) {
+    if (event && event.preventDefault) event.preventDefault();
+    build();
+    show(true);
+  }
+  window.hmgOpenConsent = openSettings;
+  function boot() {
+    build();
+    var nodes = links();
+    for (var i = 0; i < nodes.length; i++) nodes[i].addEventListener("click", openSettings);
+    var stored = current();
+    if (!stored) show(false);
+    else if (location.hash === "#cookie-settings") show(true);
+    else syncLinks(false);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2a796980ec83472687c1d36c60177e23"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

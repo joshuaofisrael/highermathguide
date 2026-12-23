@@ -39,6 +39,7 @@ const SECTION = {
   glossary: "Glossary",
   pathways: "Pathways",
   calculators: "Calculators",
+  practice: "Practice",
   about: "About",
   faq: "FAQ",
   contact: "Contact",
