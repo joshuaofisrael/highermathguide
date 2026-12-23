@@ -38,6 +38,7 @@ After a successful deploy from `main`, `node scripts/indexnow-ping.js` POSTs the
 | `glossary/` | Core terms with anchors |
 | `pathways/` | AP Calc AB bridge; linear algebra; intro to proofs |
 | `calculators/` | Index + browser tools |
+| `practice/spot-the-error/` | Find the first false line in 30 original worked examples |
 | `sources/` | Outbound reference directory |
 | `contact/` | Contact form posted to FormSubmit (`[Contact: highermathguide.com] New message`) |
 | `disclaimer/` | Educational disclaimer |
