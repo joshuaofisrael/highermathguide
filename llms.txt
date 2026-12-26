@@ -1,6 +1,6 @@
 # Higher Math Guide
 
-> Higher Math Guide is a free educational site that explains higher mathematics without the fog. Learn from original explainers, topic maps, study pathways, a glossary, and 27 browser calculators covering calculus, multivariable and vector calculus, linear algebra, probability, real analysis, and differential equations. Educational only, not a substitute for coursework, tutoring, or professional advice.
+> Higher Math Guide is a free educational site that explains higher mathematics without the fog. Learn from original explainers, topic maps, study pathways, a glossary, 27 browser calculators, and a practice set that asks you to find the first mathematical mistake in a worked argument. Subjects include calculus, multivariable and vector calculus, linear algebra, probability, real analysis, and differential equations. Educational only, not a substitute for coursework, tutoring, or professional advice.
 
 The legal publisher is named on the terms of use. The site may show Google AdSense ads and may later use affiliate links, which may earn a commission at no extra cost. Site: https://highermathguide.com/ Contact: https://highermathguide.com/contact/.
 
@@ -94,6 +94,10 @@ Calculators run in the browser and give numerical estimates for learning. A nume
 - [AP Calculus AB bridge](https://highermathguide.com/pathways/ap-calc-ab-bridge.html): from AP Calculus AB skills toward college calculus
 - [Linear algebra first course](https://highermathguide.com/pathways/linear-algebra-first-course.html): vectors, matrices, and eigenvalues in order, with a bridge to Jacobians
 - [Intro to proofs](https://highermathguide.com/pathways/intro-to-proofs.html): quantifiers, epsilon delta limits, sequences, and series tests
+
+## Practice
+
+- [Find the first mathematical mistake](https://highermathguide.com/practice/spot-the-error/): 30 original worked examples covering common calculus mistakes, proof errors, and linear algebra practice with solutions. Select the first false line, then read a hint sequence, a counterexample, and a correction. A daily puzzle is seeded by the UTC date. A printable educator set lists the solutions.
 
 ## Reference and about
 
