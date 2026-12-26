@@ -250,8 +250,8 @@
 <header class="hero" style="border:none;margin:0;padding-bottom:0.5rem">
 <p class="section-kicker">Transforms and inverses</p>
 <h1>Laplace transform calculator</h1>
-<p class="byline">By the Higher Math Guide editorial team. Last reviewed: 26 October 2026.</p>
-<p class="article-meta">Calculator · Runs offline in your browser · Educational only · Updated 2 Nov 2026</p>
+<p class="byline">By the Higher Math Guide editorial team. Last reviewed: 26 December 2026.</p>
+<p class="article-meta">Calculator · Runs offline in your browser · Educational only · Updated 26 Dec 2026</p>
 </header>
 <p class="edu-note">Educational tool; results are estimates for learning, verify with your textbook or instructor.</p>
 <figure class="page-banner is-slim">
@@ -259,8 +259,12 @@
 <figcaption>A calculator beside the sort of transform table a first differential equations course keeps on one page. <a class="src" href="../image-policy/">Source</a></figcaption>
 </figure>
 <div class="article-body">
-<p>This page is a Laplace transform calculator with steps for the homework searches that ask for the transform of f(t), an inverse Laplace transform calculator, or a Laplace transform table you can check by hand. Forward mode reads a linear combination of the usual terms: constants, powers of t, exponentials, sine, cosine, sinh, cosh, and a product of one exponential with one of those. It names the table row, then applies linearity and the first shift theorem. Inverse mode reads a proper rational function of s. When the denominator factors into linear factors and quadratics with rational coefficients, it writes the partial fractions and the function of t.</p>
-<p>The box opens on 2e^(−t) − e^(−2t). That is the solution of y'' + 3y' + 2y = 0 with y(0) = 1 and y'(0) = 0, worked in full further down. Its transform is (s + 3)/((s + 1)(s + 2)). Switch to inverse and paste that fraction if you want the return trip. The characteristic-equation route to the same solution is the <a href="second-order-ode.html">second order differential equation calculator</a>. The algebra of a harder split is the <a href="partial-fractions.html">partial fraction decomposition calculator</a>. The map around both is <a href="../topics/differential-equations.html">differential equations</a>, and separation, which is a different method, is the <a href="../explainers/separable-differential-equations.html">separable walkthrough</a>.</p>
+<h2 id="definition">What the Laplace transform is</h2>
+<p>The Laplace transform of f(t) is the function of s given by the one-sided, or unilateral, integral</p>
+<p style="font-weight:600">F(s) = ∫ from 0 to ∞ of e^(−st) f(t) dt,</p>
+<p>taken for every s whose real part is large enough that the integral converges. That single definition is standard across differential equations courses; Lebl's <em>Differential Equations for Engineers</em> and Paul's Online Math Notes both state it this way, and the sources at the foot of this page link to each. The transform turns a derivative with respect to t into multiplication by s, which is why it converts a linear differential equation with constant coefficients into an algebra problem for Y(s).</p>
+<p>You rarely compute that integral by hand on homework. A short table, linearity, and the first shift theorem reconstruct almost every transform a first course asks for: L{c₁ f + c₂ g} = c₁ F + c₂ G, and L{e^(at) f(t)} = F(s − a). This page is a Laplace transform calculator with steps for the homework searches that ask for the transform of f(t), an inverse Laplace transform calculator, or a Laplace transform table you can check by hand. Forward mode reads a linear combination of the usual terms: constants, powers of t, exponentials, sine, cosine, sinh, cosh, and a product of one exponential with one of those. It names the table row, then applies linearity and the first shift theorem. Inverse mode reads a proper rational function of s. When the denominator factors into linear factors and quadratics with rational coefficients, it writes the partial fractions and the function of t.</p>
+<p>The box opens on 2e^(−t) − e^(−2t). That is the solution of y'' + 3y' + 2y = 0 with y(0) = 1 and y'(0) = 0, worked in full further down and checked by hand against the calculator's own output. Its transform is (s + 3)/((s + 1)(s + 2)). Switch to inverse and paste that fraction if you want the return trip. The characteristic-equation route to the same solution is the <a href="second-order-ode.html">second order differential equation calculator</a>. The algebra of a harder split is the <a href="partial-fractions.html">partial fraction decomposition calculator</a>. The map around both is <a href="../topics/differential-equations.html">differential equations</a>, and separation, which is a different method, is the <a href="../explainers/separable-differential-equations.html">separable walkthrough</a>.</p>
 <p>If a formula is outside the table, the page says so. It does not invent a transform for a step function, a logarithm, a tangent, or a denominator it cannot factor.</p>
 </div>
 
@@ -297,13 +301,8 @@
 </form>
 
 <div class="article-body">
-<h2 id="definition">What the transform is</h2>
-<p>For a function f that does not grow faster than an exponential, the Laplace transform is the improper integral</p>
-<p>F(s) = ∫ from 0 to ∞ of e^(−st) f(t) dt,</p>
-<p>taken for s whose real part is large enough that the integral converges. You rarely compute that integral on homework. You use a short table, linearity, and the shift theorem, then you check the answer against the table. That is what this page does. The outputs for the forms it accepts are exact rational functions, not decimal samples of the integral.</p>
-<p>Linearity says L{c₁ f + c₂ g} = c₁ F + c₂ G. The first shift theorem says L{e^(at) f(t)} = F(s − a). Multiplying by t differentiates the transform: L{t f(t)} = −d/ds F(s), and a higher power of t repeats that derivative. Those three sentences generate every row below.</p>
-
 <h2 id="table">Laplace transform table</h2>
+<p>You rarely compute the defining integral by hand once you have this table. Multiplying by t differentiates the transform too: L{t f(t)} = −d/ds F(s), and a higher power of t repeats that derivative. With linearity and the first shift theorem from above, those statements generate every row below. The outputs this calculator gives for the forms it accepts are exact rational functions, not decimal samples of the integral.</p>
 <p>The variable t is time, and the formulas are for t &gt; 0. The number a is the exponential growth rate. The number b is a frequency, taken positive in the sine and sinh rows. n is a nonnegative integer, so the case n = 0 of the power row is the constant function 1.</p>
 <div style="overflow-x:auto">
 <table class="stat-table">
@@ -380,6 +379,7 @@ The characteristic equation r^2 + 3r + 2 = 0 has roots −1 and −2, so the sam
 <p>The third mistake is reading b/(s^2 + b^2) as b sin(bt). That fraction is already the transform of sin(bt). The b in the numerator is part of the table row, not an extra constant in front of the sine.</p>
 <p>The fourth mistake is a phase shift left inside the sine. sin(2t + 1) is not a table row. Expand it with the angle-addition formula into sin(2t) and cos(2t), then transform those. The page rejects the unexpanded form so it cannot return a wrong fraction.</p>
 <p>The fifth mistake is quoting the formula for every s. For e^(at), the integral converges only when the real part of s is greater than a. The algebraic expression 1/(s − a) is what you invert. The inequality is the sentence that says where the integral equals that expression.</p>
+<p>All five are the kind of first-wrong-line error that <a href="../practice/spot-the-error/">find the first mathematical mistake</a> trains on directly: you are handed a short worked argument and asked to point at the line where it stops following, the same skill this list is trying to build.</p>
 
 <h2>Related reading</h2>
 <p>Place the equation on the <a href="../topics/differential-equations.html">differential equations</a> map. Separation is a different first-order method: the <a href="../explainers/separable-differential-equations.html">separable walkthrough</a>. The standard form y' + P(x) y = Q(x) is the <a href="first-order-linear-ode.html">integrating factor calculator</a>. Constant coefficients without a transform are the <a href="second-order-ode.html">second order differential equation calculator</a>. After you have two candidate solutions, the <a href="wronskian.html">Wronskian calculator</a> tests linear independence, and a zero at one point is not, by itself, a proof of dependence.</p>
@@ -392,8 +392,10 @@ The characteristic equation r^2 + 3r + 2 = 0 has roots −1 and −2, so the sam
 <li>Paul’s Online Math Notes, Laplace transforms, including the table of pairs used in a first course. <a href="https://tutorial.math.lamar.edu/classes/de/laplacetransforms.aspx" rel="noopener">tutorial.math.lamar.edu</a> and the <a href="https://tutorial.math.lamar.edu/classes/de/laplace_table.aspx" rel="noopener">table of Laplace transforms</a>.</li>
 <li>MIT OpenCourseWare, 18.03SC Differential Equations, Laplace transform basics. <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iii-fourier-series-and-laplace-transform/laplace-transform-basics/" rel="noopener">ocw.mit.edu</a></li>
 <li>Jiří Lebl, <em>Differential Equations for Engineers</em>, the chapter on the Laplace transform and the table in Appendix B, on Mathematics LibreTexts. <a href="https://math.libretexts.org/Bookshelves/Differential_Equations/Differential_Equations_for_Engineers_(Lebl)/6%3A_The_Laplace_Transform/6.2%3A_Transforms_of_derivatives_and_ODEs" rel="noopener">Transforms of derivatives and ODEs</a> and the <a href="https://math.libretexts.org/Bookshelves/Differential_Equations/Differential_Equations_for_Engineers_(Lebl)/Appendix_B%3A_Table_of_Laplace_Transforms" rel="noopener">table of Laplace transforms</a>.</li>
+<li>NIST Digital Library of Mathematical Functions, §1.14, the Laplace transform definition and its basic operational rules. <a href="https://dlmf.nist.gov/1.14" rel="noopener">dlmf.nist.gov/1.14</a>.</li>
 </ul>
-<p>Last reviewed: 26 October 2026.</p>
+<p>Last reviewed: 26 December 2026.</p>
+<p>Every link above and the worked initial value problem on this page were checked by hand on 26 December 2026.</p>
 
 <h2>Common questions</h2>
 <section class="faq-item" id="steps">
@@ -432,6 +434,7 @@ The characteristic equation r^2 + 3r + 2 = 0 has roots −1 and −2, so the sam
 <li><a href="../explainers/partial-fractions-intuition.html">Partial fractions intuition</a></li>
 <li><a href="../explainers/separable-differential-equations.html">Separable differential equations</a></li>
 <li><a href="../topics/differential-equations.html">Differential equations</a></li>
+<li><a href="../practice/spot-the-error/">Find the first mathematical mistake</a></li>
 </ul></div>
 </article>
 </div>

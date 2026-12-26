@@ -153,7 +153,7 @@ assert(html.indexOf("<h1>") === html.lastIndexOf("<h1>"), "one H1");
 assert(html.indexOf("https://highermathguide.com/calculators/laplace-transform.html") >= 0, "canonical host");
 assert(html.indexOf("cloudflareinsights.com/beacon.min.js") >= 0, "beacon");
 assert(html.indexOf("Joshua") < 0, "no personal name");
-assert(html.indexOf("Last reviewed: 26 October 2026") >= 0, "review date");
+assert(html.indexOf("Last reviewed: 26 December 2026") >= 0, "review date");
 assert(html.indexOf("laplace transform calculator with steps") >= 0 || html.indexOf("Laplace transform calculator with steps") >= 0, "steps query in title or description");
 assert(html.indexOf("FAQPage") >= 0 && html.indexOf("BreadcrumbList") >= 0 && html.indexOf("WebApplication") >= 0, "json-ld types");
 
