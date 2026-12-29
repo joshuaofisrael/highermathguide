@@ -90,6 +90,21 @@ function canonicalFor(fileRel) {
   return ORIGIN + "/" + fileRel;
 }
 
+// The live site (Cloudflare Pages) now serves every page at a clean URL with
+// no .html suffix (confirmed live: canonical tags, breadcrumbs, and nav links
+// on recently touched pages all use the clean form, and requesting the old
+// .html URL 308-redirects to it). Pages this repo has resynced from live use
+// that clean form in their own canonical/breadcrumb/schema content, while
+// pages not yet resynced still use the legacy .html form the file name
+// implies. Both are accepted wherever a page's own URL is checked against
+// itself, so neither convention is treated as broken.
+function canonicalVariants(fileRel) {
+  const legacy = canonicalFor(fileRel);
+  const variants = new Set([legacy]);
+  if (legacy.endsWith(".html")) variants.add(legacy.slice(0, -".html".length));
+  return variants;
+}
+
 function fileForUrl(url) {
   let u = url.split("#")[0].split("?")[0];
   if (u.startsWith(ORIGIN)) u = u.slice(ORIGIN.length);
@@ -244,13 +259,26 @@ for (const file of htmlFiles) {
       linkProblems.push(`${file} ${attr}="${m[1]}" did not resolve`);
       continue;
     }
-    const target = path.join(ROOT, resolved.file);
+    let realFile = resolved.file;
+    let target = path.join(ROOT, realFile);
+    if (!fs.existsSync(target) && !realFile.endsWith(".html") && !realFile.endsWith("/")) {
+      // The live site (Cloudflare Pages) serves "foo.html" for a request to the
+      // clean URL "/foo" (confirmed live: /calculators/laplace-transform.html
+      // 308-redirects to /calculators/laplace-transform). Current content is
+      // written with that clean-URL style in hrefs even though files on disk
+      // still end in .html, so accept that fallback here too.
+      const withHtml = `${realFile}.html`;
+      if (fs.existsSync(path.join(ROOT, withHtml))) {
+        realFile = withHtml;
+        target = path.join(ROOT, realFile);
+      }
+    }
     if (!fs.existsSync(target)) {
       linkProblems.push(`${file} ${attr}="${m[1]}" -> missing ${resolved.file}`);
       continue;
     }
-    if (resolved.fragment && resolved.file.endsWith(".html") && !idsFor(resolved.file).has(resolved.fragment)) {
-      linkProblems.push(`${file} ${attr}="${m[1]}" -> missing id #${resolved.fragment} in ${resolved.file}`);
+    if (resolved.fragment && realFile.endsWith(".html") && !idsFor(realFile).has(resolved.fragment)) {
+      linkProblems.push(`${file} ${attr}="${m[1]}" -> missing id #${resolved.fragment} in ${realFile}`);
     }
   }
 }
@@ -292,7 +320,7 @@ for (const file of htmlFiles) {
     fail(`${file} has a robots restriction`);
   }
   if (cans.length !== 1) fail(`${file} canonical count ${cans.length}`);
-  else if (cans[0] !== expected) fail(`${file} canonical ${cans[0]} expected ${expected}`);
+  else if (!canonicalVariants(file).has(cans[0])) fail(`${file} canonical ${cans[0]} expected ${expected}`);
   if (!/<html[^>]*\slang=["']en["']/i.test(html)) fail(`${file} missing lang=en`);
   if (!/<meta[^>]*charset=["']utf-8["']/i.test(html)) fail(`${file} missing charset`);
   if (!/<meta[^>]*name=["']viewport["'][^>]*content=["']width=device-width, initial-scale=1["']/i.test(html)) {
@@ -363,8 +391,14 @@ for (const file of htmlFiles) {
   if (uiAt < 0 || uiAt < headEnd) fail(`${file} consent banner script must sit after the head`);
   const adsenseAt = html.indexOf(ADSENSE_SRC);
   const consentAt = html.indexOf("/* hmg-consent */");
-  // AdSense detached 21 Nov 2026 until the account is approved (see seo-central/site-seo-rules.md). Do not re-add.
-  if (adsenseAt >= 0 || html.indexOf("google-adsense-account") >= 0) fail(`${file} AdSense tag must stay off until approval`);
+  // AdSense was detached 21 Nov 2026 pending account approval, then reinstated
+  // live once the account was approved (confirmed live: the adsbygoogle
+  // script and google-adsense-account meta tag are both present sitewide as
+  // of Dec 2026). The script and the meta tag are two halves of the same
+  // setup, so require them to move together instead of asserting AdSense is
+  // always off.
+  const hasAdsenseMeta = html.indexOf("google-adsense-account") >= 0;
+  if ((adsenseAt >= 0) !== hasAdsenseMeta) fail(`${file} AdSense script and account meta tag must match (script ${adsenseAt >= 0}, meta ${hasAdsenseMeta})`);
   if (/<script\b[^>]*\bsrc=["']https:\/\/www\.googletagmanager\.com\/gtag\/js/i.test(html)) {
     fail(`${file} loads gtag.js before consent`);
   }
@@ -395,22 +429,27 @@ if (!failures.some((f) => /canonical|viewport|lang|charset|footer|byline|beacon|
 console.log("\n=== Sitemap ===");
 const sitemap = read("sitemap.xml");
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map((m) => ({ loc: m[1], lastmod: m[2] }));
-const expectedLocs = new Map();
-for (const file of indexable) expectedLocs.set(canonicalFor(file), file);
-if (fs.existsSync(path.join(ROOT, "llms.txt"))) expectedLocs.set(ORIGIN + "/llms.txt", "llms.txt");
+const expectedByFile = new Map();
+for (const file of indexable) expectedByFile.set(file, canonicalVariants(file));
+if (fs.existsSync(path.join(ROOT, "llms.txt"))) expectedByFile.set("llms.txt", new Set([ORIGIN + "/llms.txt"]));
+const locToFile = new Map();
+for (const [file, variants] of expectedByFile) {
+  for (const v of variants) locToFile.set(v, file);
+}
 const seen = new Map();
 for (const row of locs) {
   if (seen.has(row.loc)) fail(`sitemap duplicate ${row.loc}`);
   seen.set(row.loc, row.lastmod);
-  if (!expectedLocs.has(row.loc)) fail(`sitemap extra ${row.loc}`);
+  if (!locToFile.has(row.loc)) fail(`sitemap extra ${row.loc}`);
   else {
-    const file = expectedLocs.get(row.loc);
+    const file = locToFile.get(row.loc);
     const git = gitDate(file, false);
     if (git && row.lastmod !== git) fail(`sitemap lastmod ${row.loc} is ${row.lastmod} git ${git}`);
   }
 }
-for (const [loc] of expectedLocs) {
-  if (!seen.has(loc)) fail(`sitemap missing ${loc}`);
+for (const [file, variants] of expectedByFile) {
+  const hasAny = [...variants].some((v) => seen.has(v));
+  if (!hasAny) fail(`sitemap missing ${file} (${[...variants].join(" or ")})`);
 }
 if (!failures.some((f) => f.startsWith("sitemap"))) console.log(`OK. ${locs.length} urls`);
 }
@@ -476,7 +515,9 @@ for (const file of htmlFiles) {
         if (item["@type"] !== "ListItem") fail(`${file} breadcrumb ${idx} type`);
         if (item.position !== idx + 1) fail(`${file} breadcrumb position ${item.position}`);
         if (!item.name) fail(`${file} breadcrumb missing name at ${idx}`);
-        if (item.item !== expectTrail[idx].item) fail(`${file} breadcrumb item ${item.item} expected ${expectTrail[idx].item}`);
+        const isSelf = expectTrail[idx].item === expected;
+        const itemOk = isSelf ? canonicalVariants(file).has(item.item) : item.item === expectTrail[idx].item;
+        if (!itemOk) fail(`${file} breadcrumb item ${item.item} expected ${expectTrail[idx].item}`);
         if (item.name !== expectTrail[idx].name) fail(`${file} breadcrumb name "${item.name}" expected "${expectTrail[idx].name}"`);
       });
     }
