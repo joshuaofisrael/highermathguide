@@ -298,7 +298,7 @@
   "isAccessibleForFree": true,
   "inLanguage": "en",
   "datePublished": "2026-09-11",
-  "dateModified": "2026-11-20"
+  "dateModified": "2026-12-31"
 }
 </script>
 <script>
@@ -427,7 +427,7 @@
 <p>For the pivot test, worked examples and the link between independence and bases, read <a href="../explainers/linear-independence-explained.html">linear independence explained</a>.</p>
 <p>To count solutions without solving, read <a href="../explainers/rank-nullity-theorem.html">the rank nullity theorem explained</a>: rank plus nullity equals the number of columns.</p>
 <p>For worked examples, the sign rule, and why determinants multiply, read <a href="../explainers/determinant-geometric-meaning.html">what a determinant means geometrically</a>.</p>
-<p>Let $A=\begin{pmatrix}2&amp;4\\1&amp;2\end{pmatrix}$. The second column is twice the first, so the determinant is $0$. Reachable outputs are multiples of $(2,1)$. Thus $\mathbf{b}=(2,1)$ has solutions and $\mathbf{b}=(1,0)$ does not. The <a href="../calculators/matrix-2x2.html">2 by 2 matrix calculator</a> should refuse an inverse. Predict that refusal before you type the entries. The page also multiplies two matrices. It does not compute eigenvalues. When the matrix is 3 by 3, the <a href="../calculators/matrix-3x3.html">3 by 3 matrix calculator</a> expands the determinant along the first row and builds the inverse from the adjugate, in exact fractions.</p>
+<p>Let $A=\begin{pmatrix}2&amp;4\\1&amp;2\end{pmatrix}$. The second column is twice the first, so the determinant is $0$. Reachable outputs are multiples of $(2,1)$. Thus $\mathbf{b}=(2,1)$ has solutions and $\mathbf{b}=(1,0)$ does not. The <a href="../calculators/matrix-2x2.html">2 by 2 matrix calculator</a> should refuse an inverse. Predict that refusal before you type the entries. The page also multiplies two matrices. It does not compute eigenvalues. When the matrix is 3 by 3, the <a href="../calculators/matrix-3x3.html">3 by 3 matrix calculator</a> expands the determinant along the first row and builds the inverse from the adjugate, in exact fractions. A page that stays on the inverse alone for either size is the <a href="../calculators/matrix-inverse.html">matrix inverse calculator</a>.</p>
 
 <h2 id="eigen">Eigenvalues: lines the map keeps</h2>
 <p>An eigenvector is a nonzero vector $\mathbf{v}$ with $A\mathbf{v}=\lambda\mathbf{v}$. The map stretches or flips $\mathbf{v}$ and does not tip it off its line. The scalar $\lambda$ is the eigenvalue. The zero vector satisfies the equation for every $\lambda$, so the definition excludes it. The <a href="../glossary/#eigenspace">eigenspace</a> puts zero back in, because a subspace must contain zero. Read <a href="../explainers/eigenvalues-plain-language.html">eigenvalues in plain language</a> for the geometric tour, then the glossary lines for <a href="../glossary/#eigenvalue">eigenvalue</a> and <a href="../glossary/#eigenvector">eigenvector</a>.</p>
@@ -447,6 +447,7 @@
 <li>The <a href="../calculators/gram-schmidt.html">Gram Schmidt calculator</a> when a list of vectors should become an orthogonal basis. Order matters, and a zero remainder means dependence.</li>
 <li>The <a href="../calculators/lu-decomposition.html">LU decomposition calculator</a> when elimination should keep the multipliers instead of clearing all the way to reduced form.</li>
 <li>The <a href="../calculators/matrix-2x2.html">2 by 2 matrix calculator</a> for a determinant and for $AB$ versus $BA$, after you read the columns as images of the basis.</li>
+<li>The <a href="../calculators/matrix-inverse.html">matrix inverse calculator</a> for a 2 by 2 or 3 by 3 inverse from the determinant and the adjugate.</li>
 <li>The <a href="../calculators/matrix-3x3.html">3 by 3 matrix calculator</a> for cofactor expansion, the adjugate, and an inverse in exact fractions.</li>
 <li><a href="../explainers/eigenvalues-plain-language.html">Eigenvalues in plain language</a>, then the triangular example above by hand.</li>
 <li>Roots on the <a href="../calculators/eigenvalue-2x2.html">2 by 2 eigenvalue calculator</a>. Eigenvectors by hand for that case. When the matrix is 3 by 3, the <a href="../calculators/eigenvalue-3x3.html">3x3 eigenvalue calculator</a> row reduces for a real eigenvector. A repeated root still needs enough independent directions. Then read <a href="../explainers/diagonalization.html">diagonalization explained</a> and check $AP = PD$. The <a href="../pathways/linear-algebra-first-course.html">pathway</a> has that checkpoint.</li>
