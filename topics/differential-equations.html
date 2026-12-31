@@ -274,7 +274,7 @@
   "isAccessibleForFree": true,
   "inLanguage": "en",
   "datePublished": "2026-09-11",
-  "dateModified": "2026-10-28"
+  "dateModified": "2026-12-31"
 }
 </script>
 <script>
@@ -390,7 +390,7 @@
 <div class="callout"><strong>Illustration.</strong> The equation $y'=3y^{2/3}$ with $y(0)=0$ is a standard example where uniqueness fails. The zero function is a solution, because both sides are zero. So is $y=t^{3}$: the derivative is $3t^{2}$, and $3(t^{3})^{2/3}=3t^{2}$ as well. The partial derivative of the right hand side with respect to $y$ blows up at $y=0$, so the usual hypothesis is absent. Two solutions, one initial condition. The theorem was not violated. Its hypothesis was not met.</div>
 
 <h2 id="separable">Separable equations</h2>
-<p>If $y'=g(t)h(y)$, the rate factors into a piece in $t$ and a piece in $y$. You can often integrate both sides after rearranging. That is the workhorse of a first look. The full write up is <a href="../explainers/separable-differential-equations.html">the separable walkthrough</a>. The checkpoint below is the one to do cold.</p>
+<p>If $y'=g(t)h(y)$, the rate factors into a piece in $t$ and a piece in $y$. You can often integrate both sides after rearranging. That is the workhorse of a first look. The full write up is <a href="../explainers/separable-differential-equations.html">the separable walkthrough</a>. The <a href="../calculators/separable-ode.html">separable differential equation calculator</a> writes the separation, the integrals, and an optional initial condition for the supported families. The checkpoint below is the one to do cold.</p>
 <p>Consider $dy/dx = 2xy$. The right hand side is zero whenever $y=0$, so the constant function $y=0$ is a solution. For other solutions, divide by $y$ and integrate:</p>
 <p>$$\int \frac{1}{y}\,dy = \int 2x\,dx.$$</p>
 <p>You get $\ln|y| = x^{2}+C$, hence $y = Ae^{x^{2}}$ with $A$ a nonzero constant. The zero solution is the case the division hid. Some people write $A=0$ afterward to include it. That is harmless only if you noticed the division. Differentiate a nonzero answer: if $y=Ae^{x^{2}}$, then $y'=2xAe^{x^{2}}=2xy$, which matches. An initial condition $y(0)=3$ forces $A=3$. That pair is an initial value problem.</p>
@@ -468,6 +468,7 @@
 <li><a href="../calculators/numerical-derivative.html">Numerical derivative calculator</a></li>
 <li><a href="../calculators/integral-riemann.html">Riemann sum calculator</a></li>
 <li><a href="../calculators/partial-fractions.html">Partial fraction decomposition calculator</a></li>
+<li><a href="../calculators/separable-ode.html">Separable differential equation calculator</a></li>
 <li><a href="../calculators/first-order-linear-ode.html">Integrating factor calculator</a></li>
 <li><a href="../calculators/second-order-ode.html">Second order differential equation calculator</a></li>
 <li><a href="../calculators/wronskian.html">Wronskian calculator</a></li>

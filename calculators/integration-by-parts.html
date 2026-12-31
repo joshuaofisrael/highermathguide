@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integration by Parts Calculator with Steps, Higher Math Guide</title>
+<meta name="description" content="Integration by parts calculator with steps. Choose u and dv by LIATE, write uv minus the remaining integral, and check x e^x.">
+<link rel="canonical" href="https://highermathguide.com/calculators/integration-by-parts.html">
+<meta name="theme-color" content="#2f4a7a">
+<meta property="og:title" content="Integration by Parts Calculator with Steps, Higher Math Guide">
+<meta property="og:description" content="Integration by parts calculator with steps. Choose u and dv by LIATE, write uv minus the remaining integral, and check x e^x.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://highermathguide.com/calculators/integration-by-parts.html">
+<meta property="og:site_name" content="Higher Math Guide">
+<meta property="og:image" content="https://highermathguide.com/images/calculators.webp">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Algebra written in a notebook next to a calculator.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Integration by Parts Calculator with Steps, Higher Math Guide">
+<meta name="twitter:description" content="Integration by parts calculator with steps. Choose u and dv by LIATE, write uv minus the remaining integral, and check x e^x.">
+<meta name="twitter:image" content="https://highermathguide.com/images/calculators.webp">
+<meta name="twitter:image:alt" content="Algebra written in a notebook next to a calculator.">
+<link rel="stylesheet" href="../css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://highermathguide.com/calculators/integration-by-parts.html#webpage",
+      "name": "Integration by Parts Calculator with Steps",
+      "description": "Integration by parts calculator with steps. Choose u and dv by LIATE, write uv minus the remaining integral, and check x e^x.",
+      "url": "https://highermathguide.com/calculators/integration-by-parts.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Higher Math Guide",
+        "url": "https://highermathguide.com/",
+        "publisher": {
+          "@id": "https://highermathguide.com/#organization"
+        }
+      },
+      "publisher": {
+        "@id": "https://highermathguide.com/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://highermathguide.com/calculators/integration-by-parts.html#faq",
+      "url": "https://highermathguide.com/calculators/integration-by-parts.html",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does an integration by parts calculator with steps show?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It reads one product, chooses u and dv, writes du and v, and then writes the formula uv minus the integral of v du. The large line is the antiderivative plus C. The lines under it name the LIATE choice and the remaining integral."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does LIATE choose u on this page?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "LIATE ranks a logarithm first, then an inverse trigonometric factor, then an algebraic factor, then a trigonometric factor, then an exponential. This page uses that order as a starting choice. A logarithm is u when it appears with a power of x. An algebraic factor is u when it multiplies an exponential, a sine, or a cosine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the integration by parts formula?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If u and v are functions of x, the formula is the integral of u dv equals uv minus the integral of v du. The goal is a remaining integral that is easier than the original product. This page writes each piece before it simplifies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the integral of ln(x) use parts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The natural log is already a single factor. The page treats it as u and treats dx as dv. Then du is dx/x and v is x, so the remaining integral is the integral of 1, which is x. The antiderivative is x ln(x) minus x, plus C."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When does this page apply parts twice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A product of an exponential and a sine, or of an exponential and a cosine, returns a similar integral after one application. The page applies parts a second time and then solves for the original integral by algebra. The answer includes a factor such as 1/2 when the coefficients require it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which integrands does this page refuse?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It integrates one product at a time. A sum such as x plus e^x is refused. A product of sine and cosine is refused. A logarithm together with an exponential is refused. Powers of x above the page limits are refused. Tangent, a bare constant, and a lone power of x are outside the supported list."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://highermathguide.com/#organization",
+      "name": "Higher Math Guide",
+      "url": "https://highermathguide.com/",
+      "brand": {
+        "@type": "Brand",
+        "@id": "https://highermathguide.com/#site",
+        "name": "Higher Math Guide"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://highermathguide.com/calculators/integration-by-parts.html#app",
+      "name": "Integration by Parts Calculator with Steps",
+      "url": "https://highermathguide.com/calculators/integration-by-parts.html",
+      "description": "Integration by parts calculator with steps. Choose u and dv by LIATE, write uv minus the remaining integral, and check x e^x.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Organization",
+        "@id": "https://highermathguide.com/#organization",
+        "name": "Higher Math Guide",
+        "url": "https://highermathguide.com/"
+      },
+      "publisher": {
+        "@id": "https://highermathguide.com/#organization"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://highermathguide.com/calculators/integration-by-parts.html#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://highermathguide.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculators",
+      "item": "https://highermathguide.com/calculators/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Integration by parts calculator",
+      "item": "https://highermathguide.com/calculators/integration-by-parts.html"
+    }
+  ]
+}
+</script>
+<script>
+/* hmg-consent */
+(function () {
+  var KEY = "hmg-consent";
+  var ID = "G-9MKRPRJMF5";
+  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  function read() {
+    try {
+      var value = localStorage.getItem(KEY) || "";
+      return value === "granted" || value === "denied" ? value : "";
+    } catch (err) {
+      return "";
+    }
+  }
+  function signals(value) {
+    return {
+      ad_storage: value,
+      ad_user_data: value,
+      ad_personalization: value,
+      analytics_storage: value
+    };
+  }
+  var stored = read();
+  var defaults = signals("denied");
+  if (!stored) defaults.wait_for_update = 500;
+  gtag("consent", "default", defaults);
+  function loadGa() {
+    if (document.getElementById("hmg-gtag")) return;
+    var tag = document.createElement("script");
+    tag.id = "hmg-gtag";
+    tag.async = true;
+    tag.src = SRC;
+    document.head.appendChild(tag);
+    gtag("js", new Date());
+    gtag("config", ID);
+  }
+  window.hmgSetConsent = function (choice) {
+    var next = choice === "granted" ? "granted" : "denied";
+    try { localStorage.setItem(KEY, next); } catch (err) {}
+    gtag("consent", "update", signals(next));
+    if (next === "granted") loadGa();
+    return next;
+  };
+  window.hmgConsent = function () { return read(); };
+  if (stored === "granted") window.hmgSetConsent("granted");
+})();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="logo" href="../">Higher <span>Math</span> Guide</a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="site-nav" id="site-nav" aria-label="Primary">
+<ul>
+<li><a href="../">Home</a></li>
+<li><a href="../topics/">Topics</a></li>
+<li><a href="../explainers/">Explainers</a></li>
+<li><a href="../glossary/">Glossary</a></li>
+<li><a href="../pathways/">Pathways</a></li>
+<li><a href="../calculators/" aria-current="page">Calculators</a></li>
+<li><a href="../about/">About</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contact/" class="nav-cta">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+
+<div class="wrap">
+<article class="narrow">
+<nav class="article-meta" aria-label="Breadcrumb">
+<a href="../">Home</a>
+ · <a href="../calculators/">Calculators</a>
+ · <span aria-current="page">Integration by parts calculator</span>
+</nav>
+<header class="hero" style="border:none;margin:0;padding-bottom:0.5rem">
+<p class="section-kicker">Integration by parts</p>
+<h1>Integration by parts calculator</h1>
+<p class="byline">By the Higher Math Guide editorial team. Last reviewed: 31 December 2026.</p>
+<p class="article-meta">Calculator · Runs offline in your browser · Educational only · Updated 31 Dec 2026</p>
+</header>
+<p class="edu-note">Educational tool; results are estimates for learning, verify with your textbook or instructor.</p>
+<figure class="page-banner is-slim">
+<img src="../images/calculators.webp" srcset="../images/calculators-800.webp 800w, ../images/calculators.webp 1280w" sizes="(max-width: 760px) 100vw, 720px" width="1280" height="720" alt="Algebra written in a notebook next to a calculator." class="crop-6" loading="lazy" decoding="async">
+<figcaption>A notebook of integrals, with a calculator for the remaining arithmetic. <a class="src" href="../image-policy/">Source</a></figcaption>
+</figure>
+<div class="article-body">
+<p>This page is one method page for integration by parts. The box opens on x*e^x. The page chooses u and dv, writes du and v, and then writes uv minus the remaining integral, plus C. You can also type ln(x), a power of x times sine or cosine, or a product of an exponential with sine or cosine.</p>
+<p>Read the idea first in <a href="../explainers/integration-by-parts-intuition.html">integration by parts intuition</a>. Place the method on the <a href="../topics/calculus-foundations.html">calculus foundations</a> map. A substitution that undoes a chain rule is a different method. This page starts from a product and swaps it for another integral.</p>
+</div>
+
+<form class="calc-panel wide" id="ibp-form" style="margin:1.5rem 0" autocomplete="off">
+<label for="ibp-expr">Integrand</label>
+<input id="ibp-expr" type="text" value="x*e^x" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="ibp-hint">
+<p class="calc-hint" id="ibp-hint">Type one product in the variable x. Examples: x*e^x, ln(x), x*sin(x), x^2*e^x, and e^x*sin(x). Use ^ for powers. A star or juxtaposition multiplies. log means the natural log. A trailing dx is ignored. The page does not integrate a sum.</p>
+<div class="calc-actions">
+<button type="submit" class="btn" id="ibp-compute">Show steps</button>
+<button type="button" class="btn btn-secondary" id="ibp-clear">Clear</button>
+</div>
+<p class="calc-error" id="ibp-error" role="alert"></p>
+<div class="calc-result" id="ibp-result" role="status" aria-live="polite">
+<div class="amount" id="ibp-amount"></div>
+<div class="detail steps" id="ibp-detail"></div>
+</div>
+</form>
+
+<div class="article-body">
+<h2>How to read the result</h2>
+<p>The large line is the antiderivative, including the constant C. Under it, the steps name the integrand, the LIATE choice, the pieces u, dv, du, and v, the formula, and the remaining integral. If a constant factor sits in front of the product, the first line pulls that factor outside the integral.</p>
+<p>Fractions stay exact. A decimal such as 0.5 is kept as 1/2. A negative coefficient is written with the unicode minus −, not with a hyphen. Differentiate the answer and compare it with the integrand you typed. The two expressions should match wherever the original integrand is defined.</p>
+<p>The page integrates one product at a time. If the remaining integral is still a product of the same kind, the steps apply parts again. When a second application returns the original integral, the steps solve for that integral by algebra.</p>
+
+<h2>LIATE</h2>
+<p>LIATE is a classroom hint for the factor you call u: Logarithmic, Inverse trigonometric, Algebraic, Trigonometric, Exponential. Prefer a u that simplifies when you differentiate it, and a dv that you can integrate. The hint is a starting guess, not a theorem. If the new integral looks worse, swap the choices.</p>
+<p>On this page a logarithm outranks a power of x, so ln(x) becomes u and dx becomes dv. An algebraic factor outranks an exponential, a sine, or a cosine, so x becomes u when it multiplies e^x or sin(x). A trigonometric factor outranks an exponential when the two appear together, so sin(x) or cos(x) becomes u and the exponential is integrated. Inverse trigonometric factors are not on the supported list.</p>
+<p>The supported products are x^n e^(ax), x^n sin(ax), x^n cos(ax), x^n ln(x), e^(ax) sin(bx), and e^(ax) cos(bx), each with an optional constant factor. For an exponential, n can run from 0 through 4. For a sine, a cosine, or a logarithm, n can run from 0 through 3. A sum, a product of sine and cosine, and a logarithm beside an exponential are refused.</p>
+
+<h2>A fully worked example</h2>
+<p>Both examples below are written on the page, so you can read them with scripts turned off. The form opens on the first one. Clear the box and type ln(x) if you want the second case from the buttons as well.</p>
+<pre id="worked-static" style="white-space:pre-wrap;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:1rem;font-size:0.92rem;line-height:1.5;margin:1rem 0">Integral of x e^x. Apply integration by parts to ∫ x e^x dx.
+
+The integrand is x e^x.
+LIATE ranks algebraic factors before exponential factors, so choose u = x and dv = e^x dx.
+Differentiate u and integrate dv: du = dx and v = e^x.
+Integration by parts says ∫ u dv = uv − ∫ v du.
+Substitute: x e^x − ∫ e^x dx.
+The remaining integral is ∫ e^x dx = e^x.
+Simplify the collected terms: e^x (x − 1).
+Add the constant of integration: e^x (x − 1) + C.
+
+Integral of ln(x). Apply integration by parts to ∫ ln(x) dx.
+
+The integrand is ln(x).
+LIATE ranks logarithmic factors first, so choose u = ln(x) and dv = dx.
+Differentiate u and integrate dv: du = dx/x and v = x.
+Integration by parts says ∫ u dv = uv − ∫ v du.
+Substitute: x ln(x) − ∫ x (1/x) dx.
+The product x (1/x) simplifies to 1.
+The remaining integral is ∫ 1 dx = x.
+Simplify: x ln(x) − x.
+Add the constant of integration: x ln(x) − x + C.</pre>
+
+<h2>Related reading</h2>
+<p>Read <a href="../explainers/integration-by-parts-intuition.html">integration by parts intuition</a> for the product rule run in reverse, the LIATE hint, and two worked patterns. Place the method on <a href="../topics/calculus-foundations.html">calculus foundations</a>. A rational function that needs a split before you integrate is the <a href="partial-fractions.html">partial fraction decomposition calculator</a>. A definite integral estimated with rectangles is the <a href="integral-riemann.html">Riemann sum calculator</a>.</p>
+<p>The short definition of an antiderivative sits with the integral in the glossary. After you have a formula, the <a href="numerical-derivative.html">numerical derivative calculator</a> can audit a slope of that antiderivative at one point.</p>
+<div class="callout warning"><strong>Disclaimer.</strong> Educational estimate only. This page is not a computer algebra system and not a proof. See the <a href="../disclaimer/">site disclaimer</a> and the <a href="../faq/#calculators">FAQ on calculators versus understanding</a>.</div>
+</div>
+
+<h2>Sources</h2>
+<ul class="source-list">
+<li><a href="https://openstax.org/books/calculus-volume-2/pages/3-1-integration-by-parts" rel="noopener noreferrer">OpenStax, Calculus Volume 2, Integration by Parts</a></li>
+<li><a href="https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/part-b-partial-fractions-integration-by-parts-arc-length-and-surface-area/" rel="noopener noreferrer">MIT OCW 18.01SC, Techniques of integration (parts)</a></li>
+<li><a href="https://tutorial.math.lamar.edu/classes/calcii/IntegrationByParts.aspx" rel="noopener noreferrer">Paul's Online Math Notes, Integration by Parts</a></li>
+</ul>
+<p>Last reviewed: 31 December 2026.</p>
+
+<h2>Common questions</h2>
+<section class="faq-item" id="what">
+<h2>What does an integration by parts calculator with steps show?</h2>
+<p>It reads one product, chooses u and dv, writes du and v, and then writes the formula uv minus the integral of v du. The large line is the antiderivative plus C. The lines under it name the LIATE choice and the remaining integral.</p>
+</section>
+<section class="faq-item" id="liate">
+<h2>How does LIATE choose u on this page?</h2>
+<p>LIATE ranks a logarithm first, then an inverse trigonometric factor, then an algebraic factor, then a trigonometric factor, then an exponential. This page uses that order as a starting choice. A logarithm is u when it appears with a power of x. An algebraic factor is u when it multiplies an exponential, a sine, or a cosine.</p>
+</section>
+<section class="faq-item" id="formula">
+<h2>What is the integration by parts formula?</h2>
+<p>If u and v are functions of x, the formula is the integral of u dv equals uv minus the integral of v du. The goal is a remaining integral that is easier than the original product. This page writes each piece before it simplifies.</p>
+</section>
+<section class="faq-item" id="log">
+<h2>Why does the integral of ln(x) use parts?</h2>
+<p>The natural log is already a single factor. The page treats it as u and treats dx as dv. Then du is dx/x and v is x, so the remaining integral is the integral of 1, which is x. The antiderivative is x ln(x) minus x, plus C.</p>
+</section>
+<section class="faq-item" id="twice">
+<h2>When does this page apply parts twice?</h2>
+<p>A product of an exponential and a sine, or of an exponential and a cosine, returns a similar integral after one application. The page applies parts a second time and then solves for the original integral by algebra. The answer includes a factor such as 1/2 when the coefficients require it.</p>
+</section>
+<section class="faq-item" id="refuse">
+<h2>Which integrands does this page refuse?</h2>
+<p>It integrates one product at a time. A sum such as x plus e^x is refused. A product of sine and cosine is refused. A logarithm together with an exponential is refused. Powers of x above the page limits are refused. Tangent, a bare constant, and a lone power of x are outside the supported list.</p>
+</section>
+<div class="cta-panel">
+<p>Want a tool that matches a new explainer, or a check that a page and a calculator disagree? Write a short note.</p>
+<a class="btn" href="../contact/">Suggest a topic or tool</a>
+</div>
+<div class="related"><h2>Related tools and explainers</h2><ul>
+<li><a href="../explainers/integration-by-parts-intuition.html">Integration by parts intuition</a></li>
+<li><a href="partial-fractions.html">Partial fraction decomposition calculator</a></li>
+<li><a href="integral-riemann.html">Riemann sum calculator</a></li>
+<li><a href="numerical-derivative.html">Numerical derivative calculator</a></li>
+<li><a href="../topics/calculus-foundations.html">Calculus foundations</a></li>
+</ul></div>
+
+</article>
+</div>
+
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<div>
+<a class="logo" href="../" style="color:#fff;text-decoration:none">Higher <span style="color:#a8b8d4">Math</span> Guide</a>
+<p style="margin:0.6rem 0 0;max-width:28rem">Higher mathematics, explained without the fog. A free learning resource.</p>
+</div>
+<div>
+<h2>Explore</h2>
+<ul>
+<li><a href="../topics/">Topics</a></li>
+<li><a href="../explainers/">Explainers</a></li>
+<li><a href="../glossary/">Glossary</a></li>
+<li><a href="../pathways/">Pathways</a></li>
+<li><a href="../calculators/">Calculators</a></li>
+<li><a href="../sources/">Sources</a></li>
+</ul>
+</div>
+<div>
+<h2>About</h2>
+<ul>
+<li><a href="../about/">About</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contact/">Contact</a></li>
+<li><a href="../disclaimer/">Disclaimer</a></li>
+<li><a href="../terms/">Terms</a></li>
+<li><a href="../privacy/">Privacy</a></li>
+<li><a href="../editorial/">Editorial policy</a></li>
+<li><a href="../image-policy/">Image policy</a></li>
+<li><a href="../contact/">Email</a></li>
+</ul>
+</div>
+<div class="footer-cta">
+<p>Questions, a correction, or a topic you want explained? This site is free and educational.</p>
+<a class="btn" href="../contact/">Write to Higher Math Guide</a>
+</div>
+<nav class="footer-legal" aria-label="Legal">
+<a href="../terms/">Terms</a>
+<a href="../disclaimer/">Disclaimer</a>
+<a href="../privacy/">Privacy</a>
+<a href="../image-policy/">Image policy</a>
+<a href="../contact/">Contact</a>
+<a href="../copyright/">Copyright</a>
+<a href="#cookie-settings" id="cookie-settings" class="js-cookie-settings">Cookie settings</a>
+</nav>
+</div>
+</footer>
+<script src="../js/main.js"></script>
+<script src="../js/integration-by-parts.js"></script>
+<script>
+/* hmg-consent-ui */
+(function () {
+  function banner() { return document.getElementById("hmg-consent"); }
+  function current() { return window.hmgConsent ? window.hmgConsent() : ""; }
+  function paint(box) {
+    var stored = current();
+    var buttons = box.querySelectorAll("button[data-consent]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-consent") === stored ? "true" : "false");
+    }
+  }
+  function links() { return document.querySelectorAll(".js-cookie-settings"); }
+  function syncLinks(open) {
+    var nodes = links();
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].setAttribute("aria-controls", "hmg-consent");
+      nodes[i].setAttribute("aria-expanded", open ? "true" : "false");
+    }
+  }
+  function show(moveFocus) {
+    var box = banner();
+    if (!box) return;
+    box.hidden = false;
+    paint(box);
+    syncLinks(true);
+    if (moveFocus) box.focus();
+  }
+  function hide() {
+    var box = banner();
+    if (!box) return;
+    box.hidden = true;
+    syncLinks(false);
+  }
+  function build() {
+    if (banner()) return;
+    var box = document.createElement("div");
+    box.id = "hmg-consent";
+    box.className = "consent-banner";
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", "Cookie choices");
+    box.tabIndex = -1;
+    box.hidden = true;
+    var text = document.createElement("p");
+    text.id = "hmg-consent-text";
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    var policy = document.createElement("a");
+    policy.href = "https://highermathguide.com/privacy/";
+    policy.textContent = "Read the privacy policy";
+    text.appendChild(policy);
+    text.appendChild(document.createTextNode("."));
+    var actions = document.createElement("div");
+    actions.className = "consent-actions";
+    [["Reject", "denied"], ["Accept", "granted"]].forEach(function (pair) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("data-consent", pair[1]);
+      btn.textContent = pair[0];
+      actions.appendChild(btn);
+    });
+    box.appendChild(text);
+    box.appendChild(actions);
+    box.addEventListener("click", function (event) {
+      var target = event.target;
+      if (!target || !target.getAttribute) return;
+      var value = target.getAttribute("data-consent");
+      if (value !== "granted" && value !== "denied") return;
+      if (window.hmgSetConsent) window.hmgSetConsent(value);
+      hide();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || box.hidden) return;
+      if (!current()) return;
+      hide();
+    });
+    var skip = document.querySelector(".skip-link");
+    if (skip && skip.parentNode) skip.parentNode.insertBefore(box, skip.nextSibling);
+    else document.body.appendChild(box);
+  }
+  function openSettings(event) {
+    if (event && event.preventDefault) event.preventDefault();
+    build();
+    show(true);
+  }
+  window.hmgOpenConsent = openSettings;
+  function boot() {
+    build();
+    var nodes = links();
+    for (var i = 0; i < nodes.length; i++) nodes[i].addEventListener("click", openSettings);
+    var stored = current();
+    if (!stored) show(false);
+    else if (location.hash === "#cookie-settings") show(true);
+    else syncLinks(false);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2a796980ec83472687c1d36c60177e23"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
