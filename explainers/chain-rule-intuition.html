@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Chain Rule Explained with Intuition, Higher Math Guide</title>
 <meta name="description" content="Why the chain rule multiplies rates of change through a composition, with the outer times inner picture and two verified worked examples.">
-<link rel="canonical" href="https://highermathguide.com/explainers/chain-rule-intuition.html">
+<link rel="canonical" href="https://highermathguide.com/explainers/chain-rule-intuition">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="The Chain Rule Explained with Intuition, Higher Math Guide">
 <meta property="og:description" content="Why the chain rule multiplies rates of change through a composition, with the outer times inner picture and two verified worked examples.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/chain-rule-intuition.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/chain-rule-intuition">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/chain-rule-intuition-desk.webp">
 <meta property="og:image:width" content="1280">
@@ -31,7 +31,7 @@
   "@type": "Article",
   "headline": "The chain rule: outer rate times inner rate",
   "description": "Why the chain rule multiplies rates of change through a composition, with the outer times inner picture and two verified worked examples.",
-  "url": "https://highermathguide.com/explainers/chain-rule-intuition.html",
+  "url": "https://highermathguide.com/explainers/chain-rule-intuition",
   "author": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -63,7 +63,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "url": "https://highermathguide.com/explainers/chain-rule-intuition.html",
+  "url": "https://highermathguide.com/explainers/chain-rule-intuition",
   "publisher": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -114,7 +114,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/explainers/chain-rule-intuition.html#breadcrumb",
+  "@id": "https://highermathguide.com/explainers/chain-rule-intuition#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -132,7 +132,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "The chain rule: outer rate times inner rate",
-      "item": "https://highermathguide.com/explainers/chain-rule-intuition.html"
+      "item": "https://highermathguide.com/explainers/chain-rule-intuition"
     }
   ]
 }
@@ -142,7 +142,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -163,30 +162,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -219,7 +223,7 @@
 </header>
 <figure class="article-photo">
 <img src="../images/chain-rule-intuition-desk.webp" alt="Open grid notebook and wooden ruler on a desk beside a blank whiteboard" width="1280" height="720" loading="lazy" decoding="async">
-<figcaption>Illustrative AI generated photo <a class="src" href="../image-policy/">Source</a></figcaption>
+<figcaption><a class="src" href="../image-policy/">Source</a></figcaption>
 </figure>
 <div class="article-body">
 
@@ -227,7 +231,7 @@
 \[
 \frac{dy}{dx} = f'(g(x))\, g'(x).
 \]
-In words: evaluate the outer derivative at the inner output, then multiply by the inner derivative. You are composing two rates of change, so you multiply the two local scales. For the meaning of a single derivative before you stack them, see <a href="what-a-derivative-measures.html">what a derivative actually measures</a>.</p>
+In words: evaluate the outer derivative at the inner output, then multiply by the inner derivative. You are composing two rates of change, so you multiply the two local scales. For the meaning of a single derivative before you stack them, see <a href="what-a-derivative-measures">what a derivative actually measures</a>.</p>
 
 <nav class="article-meta" aria-label="Breadcrumb">
 <a href="../">Home</a>
@@ -261,28 +265,32 @@ Check at \(x = 0\): \(y = \sin 0 = 0\), and \(y' = 0\). That matches a horizonta
 <div class="card-grid" aria-label="Related reading">
 <article class="card">
 <img class="card-thumb" src="../images/hero-chalkboard.webp" width="1280" height="720" alt="A chalkboard of handwritten derivatives and tangent lines" loading="lazy" decoding="async">
-<h3><a href="what-a-derivative-measures.html">What a derivative measures</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="what-a-derivative-measures">What a derivative measures</a></h3>
 <p>The single rate you multiply, before a composition stacks two of them.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/u-substitution-keys.webp" width="1280" height="720" alt="A hand holding a brass key above a wooden desk beside an open blank notebook" loading="lazy" decoding="async">
-<h3><a href="u-substitution-explained.html">U substitution</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="u-substitution-explained">U substitution</a></h3>
 <p>The chain rule run backward, when an integral hides a composition.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/related-rates-balloon.webp" width="1280" height="720" alt="A pale spherical balloon sitting on a wooden table beside a simple hand pump" loading="lazy" decoding="async">
-<h3><a href="related-rates-explained.html">Related rates</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="related-rates-explained">Related rates</a></h3>
 <p>Differentiate an equation that ties two changing quantities, then substitute.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/hero-chalkboard.webp" width="1280" height="720" alt="A chalkboard covered with handwritten curves and calculus equations" loading="lazy" decoding="async">
-<h3><a href="implicit-differentiation-intuition.html">Implicit differentiation</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="implicit-differentiation-intuition">Implicit differentiation</a></h3>
 <p>The chain rule when y sits inside the equation instead of on its own.</p>
 </article>
 </div>
 
 <h2>Where the chain rule shows up next</h2>
-<p>Implicit differentiation is the chain rule with \(y\) treated as a function of \(x\): every time \(y\) sits inside another function, you pick up a factor of \(dy/dx\). Read <a href="implicit-differentiation-intuition.html">implicit differentiation intuition</a> when the curve is an equation rather than an explicit formula. The same product run backward is <a href="u-substitution-explained.html">u substitution</a>, which is how an integral undoes a composition. Related tools: the <a href="../calculators/numerical-derivative.html">numerical derivative calculator</a> for a slope check (an estimate, not a proof), and the <a href="../topics/calculus-foundations.html">calculus foundations</a> map for study order. A derivative of a quotient that collapses to 0/0 is a later use; <a href="lhopitals-rule-intuition.html">L'Hôpital's rule</a> still needs the derivatives the chain rule may have built.</p>
+<p>Implicit differentiation is the chain rule with \(y\) treated as a function of \(x\): every time \(y\) sits inside another function, you pick up a factor of \(dy/dx\). Read <a href="implicit-differentiation-intuition">implicit differentiation intuition</a> when the curve is an equation rather than an explicit formula. The same product run backward is <a href="u-substitution-explained">u substitution</a>, which is how an integral undoes a composition. Related tools: the <a href="../calculators/numerical-derivative">numerical derivative calculator</a> for a slope check (an estimate, not a proof), and the <a href="../topics/calculus-foundations">calculus foundations</a> map for study order. A derivative of a quotient that collapses to 0/0 is a later use; <a href="lhopitals-rule-intuition">L'Hôpital's rule</a> still needs the derivatives the chain rule may have built.</p>
 
 <h2>Common mistakes</h2>
 <ul>
@@ -321,28 +329,34 @@ Check at \(x = 0\): \(y = \sin 0 = 0\), and \(y' = 0\). That matches a horizonta
 <div class="card-grid" aria-label="Related reading at end">
 <article class="card">
 <img class="card-thumb" src="../images/lhopitals-rule-desk.webp" width="1280" height="720" alt="Student desk with graph paper, pencil, and scientific calculator" loading="lazy" decoding="async">
-<h3><a href="lhopitals-rule-intuition.html">L'Hôpital's rule</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="lhopitals-rule-intuition">L'Hôpital's rule</a></h3>
 <p>A 0/0 limit still needs the derivatives, including derivatives the chain rule built.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/fundamental-theorem-blackboard.webp" width="1280" height="720" alt="A chalk curve and a straight line joining two points on a classroom blackboard" loading="lazy" decoding="async">
-<h3><a href="fundamental-theorem-of-calculus.html">The fundamental theorem of calculus</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="fundamental-theorem-of-calculus">The fundamental theorem of calculus</a></h3>
 <p>Variable limits on an integral bring the chain rule back in.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/calculators.webp" width="1280" height="720" alt="A scientific calculator, pencils, and a notebook of handwritten equations on a wooden desk" loading="lazy" decoding="async">
-<h3><a href="../calculators/numerical-derivative.html">Numerical derivative calculator</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="../calculators/numerical-derivative">Numerical derivative calculator</a></h3>
 <p>A slope estimate for a check. The screen says an estimate, and the estimate is not a proof.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/hero-chalkboard.webp" width="1280" height="720" alt="A green chalkboard of handwritten calculus" loading="lazy" decoding="async">
-<h3><a href="../topics/calculus-foundations.html">Calculus foundations</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="../topics/calculus-foundations">Calculus foundations</a></h3>
 <p>The topic map for limits, derivatives, and the order to study them.</p>
 </article>
 </div>
 </div>
 </article>
 </div>
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/explainers/lhopitals-rule-intuition"><img src="/images/lhopitals-rule-desk.webp" width="320" height="180" alt="Student desk with graph paper, pencil, and scientific calculator" loading="lazy" decoding="async"><span>L&#x27;Hôpital&#x27;s Rule Intuition, Higher Math Guide</span></a><a class="rr23c" href="/explainers/implicit-differentiation-intuition"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard covered with handwritten curves and calculus equations." loading="lazy" decoding="async"><span>Implicit Differentiation Intuition, Higher Math Guide</span></a><a class="rr23c" href="/explainers/u-substitution-explained"><img src="/images/u-substitution-keys.webp" width="320" height="180" alt="A hand holding a brass key above a wooden desk beside an open blank notebook" loading="lazy" decoding="async"><span>U-substitution explained step by step: Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -436,7 +450,7 @@ Check at \(x = 0\): \(y = \sin 0 = 0\), and \(y' = 0\). That matches a horizonta
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

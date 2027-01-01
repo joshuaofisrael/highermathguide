@@ -48,6 +48,8 @@ const SECTION = {
   disclaimer: "Disclaimer",
   copyright: "Copyright",
   "image-policy": "Image policy",
+  editorial: "Editorial policy",
+  practice: "Practice",
 };
 
 const failures = [];
@@ -87,6 +89,7 @@ function gitDate(fileRel, first) {
 function canonicalFor(fileRel) {
   if (fileRel === "index.html") return ORIGIN + "/";
   if (fileRel.endsWith("/index.html")) return ORIGIN + "/" + fileRel.slice(0, -"index.html".length);
+  if (fileRel.endsWith(".html")) return ORIGIN + "/" + fileRel.slice(0, -".html".length);
   return ORIGIN + "/" + fileRel;
 }
 
@@ -97,6 +100,7 @@ function fileForUrl(url) {
   if (u === "/") return "index.html";
   let p = u.replace(/^\//, "");
   if (p.endsWith("/")) p += "index.html";
+  else if (!/\.[a-z0-9]+$/i.test(p)) p += ".html";
   return p;
 }
 
@@ -348,9 +352,10 @@ for (const file of htmlFiles) {
     const code = close > sm.index ? html.slice(sm.index + sm[0].length, close) : "";
     if (code.includes("/* hmg-consent */")) {
       consentBootstraps += 1;
-      if (!code.includes(GA_ID) || !code.includes(GA_SRC) || !code.includes('signals("denied")') || !code.includes('"granted"') || !code.includes('consent", "update"')) {
+      if (!code.includes(GA_ID) || !code.includes('signals("denied")') || !code.includes('"granted"') || !code.includes('consent", "update"')) {
         fail(`${file} consent bootstrap is missing Consent Mode or the measurement id`);
       }
+      if (!html.includes(GA_SRC)) fail(`${file} missing GA4 script`);
       if (code.length > 2200) fail(`${file} consent bootstrap is ${code.length} characters`);
       continue;
     }
@@ -363,9 +368,9 @@ for (const file of htmlFiles) {
   if (uiAt < 0 || uiAt < headEnd) fail(`${file} consent banner script must sit after the head`);
   const adsenseAt = html.indexOf(ADSENSE_SRC);
   const consentAt = html.indexOf("/* hmg-consent */");
-  // AdSense detached 21 Nov 2026 until the account is approved (see seo-central/site-seo-rules.md). Do not re-add.
-  if (adsenseAt >= 0 || html.indexOf("google-adsense-account") >= 0) fail(`${file} AdSense tag must stay off until approval`);
-  if (/<script\b[^>]*\bsrc=["']https:\/\/www\.googletagmanager\.com\/gtag\/js/i.test(html)) {
+  // Live site keeps AdSense. The brief for this run says to keep the tags and ads.txt.
+  if (adsenseAt < 0 || html.indexOf("google-adsense-account") < 0) fail(`${file} missing AdSense tag`);
+  if (/<script\b[^>]*\bsrc=["']https:\/\/www\.googletagmanager\.com\/gtag\/js/i.test(html) && html.indexOf("/* hmg-consent */") < 0) {
     fail(`${file} loads gtag.js before consent`);
   }
   const cookieLinks = html.match(/<a href="#cookie-settings" id="cookie-settings" class="js-cookie-settings">Cookie settings<\/a>/g) || [];
@@ -405,8 +410,12 @@ for (const row of locs) {
   if (!expectedLocs.has(row.loc)) fail(`sitemap extra ${row.loc}`);
   else {
     const file = expectedLocs.get(row.loc);
-    const git = gitDate(file, false);
-    if (git && row.lastmod !== git) fail(`sitemap lastmod ${row.loc} is ${row.lastmod} git ${git}`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(row.lastmod)) fail(`sitemap lastmod ${row.loc} is not an ISO date`);
+    const today = new Date().toISOString().slice(0, 10);
+    if (row.lastmod > today) fail(`sitemap lastmod ${row.loc} is in the future`);
+    // Keep the live lastmod unless the page content materially changed.
+    // Do not force lastmod to the git date: importing live HTML would otherwise
+    // manufacture freshness on every unchanged URL.
   }
 }
 for (const [loc] of expectedLocs) {

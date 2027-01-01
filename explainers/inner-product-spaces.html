@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What Is an Inner Product? Dot Product vs Cauchy Schwarz</title>
 <meta name="description" content="Inner products explained: four properties, a weighted product that can disagree with the dot product, and Cauchy Schwarz checked exactly.">
-<link rel="canonical" href="https://highermathguide.com/explainers/inner-product-spaces.html">
+<link rel="canonical" href="https://highermathguide.com/explainers/inner-product-spaces">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="What Is an Inner Product? Dot Product vs Cauchy Schwarz">
 <meta property="og:description" content="Inner products explained: four properties, a weighted product that can disagree with the dot product, and Cauchy Schwarz checked exactly.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/inner-product-spaces.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/inner-product-spaces">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/inner-product-spaces-blackboard.webp">
 <meta property="og:image:width" content="1280">
@@ -31,7 +31,7 @@
   "@type": "Article",
   "headline": "What is an inner product? Dot product versus Cauchy Schwarz",
   "description": "Inner products explained: four properties, a weighted product that can disagree with the dot product, and Cauchy Schwarz checked exactly.",
-  "url": "https://highermathguide.com/explainers/inner-product-spaces.html",
+  "url": "https://highermathguide.com/explainers/inner-product-spaces",
   "author": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -63,7 +63,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "url": "https://highermathguide.com/explainers/inner-product-spaces.html",
+  "url": "https://highermathguide.com/explainers/inner-product-spaces",
   "publisher": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -114,7 +114,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/explainers/inner-product-spaces.html#breadcrumb",
+  "@id": "https://highermathguide.com/explainers/inner-product-spaces#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -132,13 +132,13 @@
       "@type": "ListItem",
       "position": 3,
       "name": "Linear algebra",
-      "item": "https://highermathguide.com/topics/linear-algebra.html"
+      "item": "https://highermathguide.com/topics/linear-algebra"
     },
     {
       "@type": "ListItem",
       "position": 4,
       "name": "Inner products",
-      "item": "https://highermathguide.com/explainers/inner-product-spaces.html"
+      "item": "https://highermathguide.com/explainers/inner-product-spaces"
     }
   ]
 }
@@ -148,7 +148,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -169,30 +168,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -225,7 +229,7 @@
 </header>
 <figure class="article-figure">
 <img src="../images/inner-product-spaces-blackboard.webp" alt="A framed chalkboard with a chalk arc and a straight chord between two small circles" width="1280" height="720" loading="lazy" decoding="async">
-<figcaption>A chalk arc and the straight chord between its ends. Illustrative AI generated photo <a class="src" href="../image-policy/">Source</a></figcaption>
+<figcaption>A chalk arc and the straight chord between its ends. <a class="src" href="../image-policy/">Source</a></figcaption>
 </figure>
 <div class="article-body">
 <p><strong>An inner product</strong> is a product of two vectors that returns a scalar and obeys four rules: symmetry, linearity in the first argument, a value that is never negative when a vector is paired with itself, and that value equal to zero only for the zero vector. The ordinary <a href="../glossary/#inner-product">dot product</a> is the standard inner product on $\mathbb{R}^n$. It is not the only one. On the same two arrows, a weighted product can report a different angle, and it can report a right angle where the dot product does not. Cauchy Schwarz is the inequality that keeps those angles inside a legal cosine. This page states the four rules, checks a weighted product by exact arithmetic, and checks the inequality the same way, with no decimal approximation.</p>
@@ -233,7 +237,7 @@
 <nav class="article-meta" aria-label="Breadcrumb">
 <a href="../">Home</a>
  · <a href="./">Explainers</a>
- · <a href="../topics/linear-algebra.html">Linear algebra</a>
+ · <a href="../topics/linear-algebra">Linear algebra</a>
  · <span aria-current="page">Inner products</span>
 </nav>
 
@@ -252,12 +256,12 @@
 <h2>The dot product is one inner product</h2>
 <p>Jim Hefferon's open textbook <a href="https://hefferon.net/linearalgebra/" rel="noopener noreferrer">Linear Algebra</a>, Section II.2 (the PDF copy used here is the one hosted with the book), Definition 2.3, defines the dot product of two real vectors with the same number of components by</p>
 <p>$$\mathbf{u}\cdot\mathbf{v}=u_1 v_1+u_2 v_2+\cdots+u_n v_n.$$</p>
-<p>He calls this the dot product, or inner product, or scalar product. The square of the length is the repeated product: $\mathbf{u}\cdot\mathbf{u}=|\mathbf{u}|^2$. Symmetry is the commute of ordinary multiplication. Exercise 2.38 on that page asks the reader to check linearity. The repeated product $u_1^2+\cdots+u_n^2$ is a sum of squares, so it is never negative, and it is zero only when every component is zero. So the four properties hold, and the dot product is an inner product. It is the one the <a href="../calculators/vector-ops.html">vector operations calculator</a> and the <a href="../calculators/gram-schmidt.html">Gram Schmidt calculator</a> actually compute. Neither tool accepts a different formula.</p>
+<p>He calls this the dot product, or inner product, or scalar product. The square of the length is the repeated product: $\mathbf{u}\cdot\mathbf{u}=|\mathbf{u}|^2$. Symmetry is the commute of ordinary multiplication. Exercise 2.38 on that page asks the reader to check linearity. The repeated product $u_1^2+\cdots+u_n^2$ is a sum of squares, so it is never negative, and it is zero only when every component is zero. So the four properties hold, and the dot product is an inner product. It is the one the <a href="../calculators/vector-ops">vector operations calculator</a> and the <a href="../calculators/gram-schmidt">Gram Schmidt calculator</a> actually compute. Neither tool accepts a different formula.</p>
 
 <h2>A weighted product that still qualifies</h2>
 <p>Let $S=\begin{pmatrix}2&amp;0\\0&amp;1\end{pmatrix}$ and define</p>
 <p>$$\langle\mathbf{x},\mathbf{y}\rangle_S=\mathbf{x}^{\mathsf T} S\mathbf{y}=2x_1 y_1+x_2 y_2.$$</p>
-<p>$S$ is symmetric. Its eigenvalues are the diagonal entries $2$ and $1$, both positive. The characteristic polynomial is $\lambda^2-3\lambda+2=(\lambda-2)(\lambda-1)$, which the <a href="../calculators/eigenvalue-2x2.html">2 by 2 eigenvalue calculator</a> will match from the trace $3$ and the determinant $2$. Strang's <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/4d876a9159e32543eb0d73b4d4382f4c_MIT18_06S10ZoomNotes.pdf" rel="noopener noreferrer">18.06 ZoomNotes</a> list two tests for a symmetric matrix to be positive definite: every eigenvalue positive, and the energy $\mathbf{x}^{\mathsf T} S\mathbf{x}$ positive for every nonzero $\mathbf{x}$. Here the energy is $2x_1^2+x_2^2$, which is exactly $\langle\mathbf{x},\mathbf{x}\rangle_S$. It is zero only at the origin. Symmetry and linearity are the matching properties of matrix multiplication. So $\langle\,,\,\rangle_S$ is an inner product, and it is not the dot product: the first coordinate is counted twice.</p>
+<p>$S$ is symmetric. Its eigenvalues are the diagonal entries $2$ and $1$, both positive. The characteristic polynomial is $\lambda^2-3\lambda+2=(\lambda-2)(\lambda-1)$, which the <a href="../calculators/eigenvalue-2x2">2 by 2 eigenvalue calculator</a> will match from the trace $3$ and the determinant $2$. Strang's <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/4d876a9159e32543eb0d73b4d4382f4c_MIT18_06S10ZoomNotes.pdf" rel="noopener noreferrer">18.06 ZoomNotes</a> list two tests for a symmetric matrix to be positive definite: every eigenvalue positive, and the energy $\mathbf{x}^{\mathsf T} S\mathbf{x}$ positive for every nonzero $\mathbf{x}$. Here the energy is $2x_1^2+x_2^2$, which is exactly $\langle\mathbf{x},\mathbf{x}\rangle_S$. It is zero only at the origin. Symmetry and linearity are the matching properties of matrix multiplication. So $\langle\,,\,\rangle_S$ is an inner product, and it is not the dot product: the first coordinate is counted twice.</p>
 <p>Linearity is an identity, but it is worth seeing on numbers. Take $\mathbf{a}=(1,2)$, $\mathbf{b}=(2,1)$, and $\mathbf{w}=(0,1)$. Then $3\mathbf{a}+4\mathbf{w}=(3,10)$ and</p>
 <p>$$\langle(3,10),\mathbf{b}\rangle_S=2\cdot 3\cdot 2+10\cdot 1=22.$$</p>
 <p>The split version is $3\langle\mathbf{a},\mathbf{b}\rangle_S+4\langle\mathbf{w},\mathbf{b}\rangle_S=3\cdot 6+4\cdot 1=22$. Same integer, both ways.</p>
@@ -265,22 +269,26 @@
 <div class="card-grid" aria-label="Related reading">
 <article class="card">
 <img class="card-thumb" src="../images/gram-schmidt-gold-traces.webp" width="1280" height="720" alt="Gold circuit traces branching across a dark blue board, lit by small glowing points" loading="lazy" decoding="async">
-<h3><a href="gram-schmidt-process.html">The Gram Schmidt process</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="gram-schmidt-process">The Gram Schmidt process</a></h3>
 <p>Orthogonalizing a list with the ordinary dot product, which is one inner product among several.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/orthogonal-projection-blackboard.webp" width="1280" height="720" alt="A green classroom blackboard with a smooth chalk curve crossing a straight horizontal chalk line" loading="lazy" decoding="async">
-<h3><a href="orthogonal-projection-least-squares.html">Orthogonal projection and least squares</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="orthogonal-projection-least-squares">Orthogonal projection and least squares</a></h3>
 <p>The normal equations use the same dot product. A different product moves the foot of the perpendicular.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/change-of-basis-two-maps.webp" width="1280" height="720" alt="Two printed copies of the same coloured map at different angles on a table" loading="lazy" decoding="async">
-<h3><a href="change-of-basis.html">Change of basis explained</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="change-of-basis">Change of basis explained</a></h3>
 <p>Why an orthonormal basis makes $P^{-1}$ equal to $P^{\mathsf T}$, and which product that word orthonormal refers to.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/hero-chalkboard.webp" width="1280" height="720" alt="A chalkboard with handwritten matrices and linear algebra notes" loading="lazy" decoding="async">
-<h3><a href="eigenvalues-plain-language.html">Eigenvalues in plain language</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="eigenvalues-plain-language">Eigenvalues in plain language</a></h3>
 <p>The stretch factors that decide whether a symmetric matrix can define an inner product.</p>
 </article>
 </div>
@@ -303,7 +311,7 @@
 
 <aside class="callout" aria-label="Check another pair">
 <strong>Check another pair.</strong>
-<p>Take $(3,1)$ and $(1,3)$. The dot product is $6$, and the squared cosine is $36/100=9/25$. The weighted product is $2\cdot 3\cdot 1+1\cdot 3=9$, the squared lengths are $19$ and $11$, and the squared cosine is $81/209$. Confirm the dot product $6$ on the <a href="../calculators/vector-ops.html">vector operations calculator</a>. That page will not compute $81/209$, because it does not know $S$. For a list of vectors turned orthogonal under the dot product only, use the <a href="../calculators/gram-schmidt.html">Gram Schmidt calculator</a> beside the <a href="gram-schmidt-process.html">Gram Schmidt explainer</a>.</p>
+<p>Take $(3,1)$ and $(1,3)$. The dot product is $6$, and the squared cosine is $36/100=9/25$. The weighted product is $2\cdot 3\cdot 1+1\cdot 3=9$, the squared lengths are $19$ and $11$, and the squared cosine is $81/209$. Confirm the dot product $6$ on the <a href="../calculators/vector-ops">vector operations calculator</a>. That page will not compute $81/209$, because it does not know $S$. For a list of vectors turned orthogonal under the dot product only, use the <a href="../calculators/gram-schmidt">Gram Schmidt calculator</a> beside the <a href="gram-schmidt-process">Gram Schmidt explainer</a>.</p>
 </aside>
 
 <h2>Cauchy Schwarz, checked by integers</h2>
@@ -318,9 +326,9 @@
 <p>The $t$ that Treil plugs in is the product divided by the second squared length, $t=6/9=2/3$. The quadratic there equals $6-8+4=2$. The same remainder falls out of the inequality itself: $6-36/9=2$. The gap of $2$ is $54-36$ divided by $9$, so the quadratic check and the integer check are one fact written two ways.</p>
 
 <h2>What changes downstream</h2>
-<p>The <a href="gram-schmidt-process.html">Gram Schmidt process</a> subtracts projections whose coefficients are dot products. Replace every dot with $\langle\,,\,\rangle_S$ and you orthogonalize for the weighted geometry instead. The vectors that come out perpendicular for $S$ need not be perpendicular for the dot product. The <a href="orthogonal-projection-least-squares.html">least squares</a> normal equations $A^{\mathsf T}A\hat{\mathbf{x}}=A^{\mathsf T}\mathbf{b}$ are the same story: the transpose encodes the dot product. A different product replaces those transposes.</p>
-<p>On <a href="change-of-basis.html">change of basis</a>, an orthonormal basis is the case $P^{-1}=P^{\mathsf T}$. "Normal" means length $1$, and "ortho" means the product of distinct columns is zero. Both sentences use whichever inner product you fixed before you started. The ordinary dot product is the one that page checks with fractions. <a href="diagonalization.html">Diagonalization</a> of a real symmetric matrix produces an eigenbasis that is orthonormal for that same dot product. The eigenvalues of $S$ being positive is what let $S$ define a product in the first place. Those stretch factors are the subject of <a href="eigenvalues-plain-language.html">eigenvalues in plain language</a>.</p>
-<p>None of this replaces the <a href="what-is-a-vector-space.html">vector space axioms</a> or the <a href="basis-and-dimension.html">basis and dimension</a> count. An inner product is extra structure on a space that already has addition and scaling. <a href="linear-independence-explained.html">Linear independence</a> does not mention a product. A set can be independent and still fail to be orthogonal.</p>
+<p>The <a href="gram-schmidt-process">Gram Schmidt process</a> subtracts projections whose coefficients are dot products. Replace every dot with $\langle\,,\,\rangle_S$ and you orthogonalize for the weighted geometry instead. The vectors that come out perpendicular for $S$ need not be perpendicular for the dot product. The <a href="orthogonal-projection-least-squares">least squares</a> normal equations $A^{\mathsf T}A\hat{\mathbf{x}}=A^{\mathsf T}\mathbf{b}$ are the same story: the transpose encodes the dot product. A different product replaces those transposes.</p>
+<p>On <a href="change-of-basis">change of basis</a>, an orthonormal basis is the case $P^{-1}=P^{\mathsf T}$. "Normal" means length $1$, and "ortho" means the product of distinct columns is zero. Both sentences use whichever inner product you fixed before you started. The ordinary dot product is the one that page checks with fractions. <a href="diagonalization">Diagonalization</a> of a real symmetric matrix produces an eigenbasis that is orthonormal for that same dot product. The eigenvalues of $S$ being positive is what let $S$ define a product in the first place. Those stretch factors are the subject of <a href="eigenvalues-plain-language">eigenvalues in plain language</a>.</p>
+<p>None of this replaces the <a href="what-is-a-vector-space">vector space axioms</a> or the <a href="basis-and-dimension">basis and dimension</a> count. An inner product is extra structure on a space that already has addition and scaling. <a href="linear-independence-explained">Linear independence</a> does not mention a product. A set can be independent and still fail to be orthogonal.</p>
 
 <h2>Checkpoints</h2>
 <ol>
@@ -333,13 +341,13 @@
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Treating orthogonality as a picture you can see without a formula.</strong> $(1,1)$ and $(1,-2)$ look unrelated to a right angle in the usual grid, and the weighted product still says they are perpendicular. Name the product before you say the word orthogonal.</li>
-<li><strong>Using the Gram Schmidt calculator on a weighted problem.</strong> That tool, and the <a href="../calculators/vector-ops.html">vector operations calculator</a>, use the dot product. A zero on the screen is a zero dot product, not a zero of $\langle\,,\,\rangle_S$.</li>
+<li><strong>Using the Gram Schmidt calculator on a weighted problem.</strong> That tool, and the <a href="../calculators/vector-ops">vector operations calculator</a>, use the dot product. A zero on the screen is a zero dot product, not a zero of $\langle\,,\,\rangle_S$.</li>
 <li><strong>Dropping the squares in Cauchy Schwarz.</strong> The bound is on the absolute value of the product, against the product of the lengths. Comparing $6$ with $6\cdot 9$ is the wrong test. Comparing $36$ with $54$ is the right one.</li>
 <li><strong>Importing a complex formula into a real calculation.</strong> Strang's Hermitian product and Treil's $\mathbf{w}^{*}\mathbf{z}$ disagree about which slot gets the conjugate. On real entries both collapse to the dot product, so the disagreement is invisible until a component is actually complex.</li>
 </ul>
 
 <h2>Where this fits</h2>
-<p>This explainer sits in the linear algebra cluster after <a href="what-is-a-vector-space.html">what is a vector space</a> and <a href="basis-and-dimension.html">basis and dimension</a>, beside <a href="gram-schmidt-process.html">Gram Schmidt</a> and <a href="orthogonal-projection-least-squares.html">orthogonal projection</a>. The map is the <a href="../topics/linear-algebra.html">linear algebra topic</a>, and a study order is the <a href="../pathways/linear-algebra-first-course.html">linear algebra first course</a>. A <a href="determinant-geometric-meaning.html">determinant</a> tells you whether the columns of $S$ give a positive area scale. For this diagonal $S$ the determinant is $2$, which matches the product of the eigenvalues.</p>
+<p>This explainer sits in the linear algebra cluster after <a href="what-is-a-vector-space">what is a vector space</a> and <a href="basis-and-dimension">basis and dimension</a>, beside <a href="gram-schmidt-process">Gram Schmidt</a> and <a href="orthogonal-projection-least-squares">orthogonal projection</a>. The map is the <a href="../topics/linear-algebra">linear algebra topic</a>, and a study order is the <a href="../pathways/linear-algebra-first-course">linear algebra first course</a>. A <a href="determinant-geometric-meaning">determinant</a> tells you whether the columns of $S$ give a positive area scale. For this diagonal $S$ the determinant is $2$, which matches the product of the eigenvalues.</p>
 
 <h2>Sources and further reading</h2>
 <ul>
@@ -365,39 +373,45 @@
 </section>
 <section class="faq-item" id="which-calculator">
 <h3>Which calculator on this site knows a custom inner product?</h3>
-<p>None of them. The <a href="../calculators/vector-ops.html">vector operations calculator</a> and the <a href="../calculators/gram-schmidt.html">Gram Schmidt calculator</a> both use the ordinary dot product. You can still type the matrix $S$ into the <a href="../calculators/eigenvalue-2x2.html">2 by 2 eigenvalue calculator</a> and check that its eigenvalues are positive, which is the test that $\mathbf{x}^{\mathsf T} S\mathbf{y}$ is an inner product.</p>
+<p>None of them. The <a href="../calculators/vector-ops">vector operations calculator</a> and the <a href="../calculators/gram-schmidt">Gram Schmidt calculator</a> both use the ordinary dot product. You can still type the matrix $S$ into the <a href="../calculators/eigenvalue-2x2">2 by 2 eigenvalue calculator</a> and check that its eigenvalues are positive, which is the test that $\mathbf{x}^{\mathsf T} S\mathbf{y}$ is an inner product.</p>
 </section>
 
 <h2>Related reading</h2>
 <div class="card-grid" aria-label="Related reading at end">
 <article class="card">
 <img class="card-thumb" src="../images/diagonalization-brass-key-notebook.webp" width="1280" height="720" alt="A brass key resting on an open notebook with blank pages" loading="lazy" decoding="async">
-<h3><a href="diagonalization.html">Diagonalization explained</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="diagonalization">Diagonalization explained</a></h3>
 <p>A real symmetric matrix has an eigenbasis that is orthonormal for the dot product.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/basis-dimension-light-strands.webp" width="1280" height="720" alt="Glowing purple and cyan light strands curving through darkness" loading="lazy" decoding="async">
-<h3><a href="basis-and-dimension.html">Basis and dimension explained</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="basis-and-dimension">Basis and dimension explained</a></h3>
 <p>A basis is independent and spanning. An inner product is extra structure on top of that.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/vector-space-glowing-cube.webp" width="1280" height="720" alt="A glowing wireframe cube floating above an open palm in darkness" loading="lazy" decoding="async">
-<h3><a href="what-is-a-vector-space.html">What is a vector space?</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="what-is-a-vector-space">What is a vector space?</a></h3>
 <p>The addition and scaling rules that an inner product assumes are already in place.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/linear-independence-whiteboard.webp" width="1280" height="720" alt="Three people seen from behind studying a large whiteboard covered in abstract arrows and circles in a bright office" loading="lazy" decoding="async">
-<h3><a href="linear-independence-explained.html">Linear independence explained</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="linear-independence-explained">Linear independence explained</a></h3>
 <p>Independence does not mention a product. Orthogonal sets are a special kind of independent set.</p>
 </article>
 </div>
 <ul>
-<li><a href="../topics/linear-algebra.html">Linear algebra topic map</a> and the <a href="../pathways/linear-algebra-first-course.html">linear algebra first course</a></li>
+<li><a href="../topics/linear-algebra">Linear algebra topic map</a> and the <a href="../pathways/linear-algebra-first-course">linear algebra first course</a></li>
 <li><a href="../glossary/#inner-product">Glossary: inner product</a>, <a href="./">all explainers</a>, and the <a href="../sources/">sources</a> page</li>
 </ul>
 </div>
 </article>
 </div>
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/explainers/basis-and-dimension"><img src="/images/basis-dimension-light-strands.webp" width="320" height="180" alt="Glowing purple and cyan light strands curving through darkness" loading="lazy" decoding="async"><span>Basis and Dimension of a Vector Space Explained, Higher Math Guide</span></a><a class="rr23c" href="/explainers/change-of-basis"><img src="/images/change-of-basis-two-maps.webp" width="320" height="180" alt="Two printed copies of the same coloured map at different angles on a table" loading="lazy" decoding="async"><span>Change of Basis Explained, Higher Math Guide</span></a><a class="rr23c" href="/explainers/determinant-geometric-meaning"><img src="/images/determinant-geometric-meaning-desk.webp" width="320" height="180" alt="An open blank notebook, a calculator, a pen and a small potted plant on a wooden desk in warm light" loading="lazy" decoding="async"><span>What Does a Determinant Mean Geometrically? Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -491,7 +505,7 @@
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LU Decomposition Calculator with Steps, Higher Math Guide</title>
 <meta name="description" content="LU decomposition calculator with steps. Exact L and U factors, optional row exchanges, and forward and back substitution for A x = b.">
-<link rel="canonical" href="https://highermathguide.com/calculators/lu-decomposition.html">
+<link rel="canonical" href="https://highermathguide.com/calculators/lu-decomposition">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="LU Decomposition Calculator with Steps, Higher Math Guide">
 <meta property="og:description" content="LU decomposition calculator with steps. Exact L and U factors, optional row exchanges, and forward and back substitution for A x = b.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://highermathguide.com/calculators/lu-decomposition.html">
+<meta property="og:url" content="https://highermathguide.com/calculators/lu-decomposition">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/calculators.webp">
 <meta property="og:image:width" content="1280">
@@ -28,10 +28,10 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://highermathguide.com/calculators/lu-decomposition.html#webpage",
+      "@id": "https://highermathguide.com/calculators/lu-decomposition#webpage",
       "name": "LU Decomposition Calculator",
       "description": "LU decomposition calculator with steps. Exact L and U factors, optional row exchanges, and forward and back substitution for A x = b.",
-      "url": "https://highermathguide.com/calculators/lu-decomposition.html",
+      "url": "https://highermathguide.com/calculators/lu-decomposition",
       "isPartOf": {
         "@type": "WebSite",
         "name": "Higher Math Guide",
@@ -39,21 +39,21 @@
         "publisher": { "@id": "https://highermathguide.com/#organization" }
       },
       "publisher": { "@id": "https://highermathguide.com/#organization" },
-      "breadcrumb": { "@id": "https://highermathguide.com/calculators/lu-decomposition.html#breadcrumb" }
+      "breadcrumb": { "@id": "https://highermathguide.com/calculators/lu-decomposition#breadcrumb" }
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://highermathguide.com/calculators/lu-decomposition.html#breadcrumb",
+      "@id": "https://highermathguide.com/calculators/lu-decomposition#breadcrumb",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://highermathguide.com/" },
         { "@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://highermathguide.com/calculators/" },
-        { "@type": "ListItem", "position": 3, "name": "LU decomposition calculator", "item": "https://highermathguide.com/calculators/lu-decomposition.html" }
+        { "@type": "ListItem", "position": 3, "name": "LU decomposition calculator", "item": "https://highermathguide.com/calculators/lu-decomposition" }
       ]
     },
     {
       "@type": "FAQPage",
-      "@id": "https://highermathguide.com/calculators/lu-decomposition.html#faq",
-      "url": "https://highermathguide.com/calculators/lu-decomposition.html",
+      "@id": "https://highermathguide.com/calculators/lu-decomposition#faq",
+      "url": "https://highermathguide.com/calculators/lu-decomposition",
       "mainEntity": [
         {
           "@type": "Question",
@@ -114,9 +114,9 @@
     },
     {
       "@type": "WebApplication",
-      "@id": "https://highermathguide.com/calculators/lu-decomposition.html#app",
+      "@id": "https://highermathguide.com/calculators/lu-decomposition#app",
       "name": "LU Decomposition Calculator",
-      "url": "https://highermathguide.com/calculators/lu-decomposition.html",
+      "url": "https://highermathguide.com/calculators/lu-decomposition",
       "description": "LU decomposition calculator with steps. Exact L and U factors, optional row exchanges, and forward and back substitution for A x = b.",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Any",
@@ -140,7 +140,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -161,30 +160,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -229,7 +233,7 @@
 </figure>
 <div class="article-body">
 <p>This page is an LU decomposition calculator with steps, the factorization also called an LU factorization. It writes a square matrix as A = L U, or as P A = L U when a row exchange is required. L is lower triangular with ones on the diagonal. U is upper triangular. Each entry below the diagonal of L is a multiplier from elimination, and U is the matrix those steps leave behind. Entries can be integers, decimals, or fractions such as 3/4. The arithmetic stays exact.</p>
-<p>Reduced row echelon form keeps going: it clears above the pivots and scales each pivot to 1. LU factorization stops at U and saves the multipliers. That is why the factors solve A x = b without an inverse. Forward substitution solves L y = b, or L y = P b if rows moved, and back substitution solves U x = y. Building the inverse repeats elimination several times and throws the factors away. The <a href="rref.html">reduced row echelon form calculator</a> is the tool when you want the cleared matrix and the free variables. The <a href="matrix-3x3.html">3 by 3 matrix calculator</a> is the tool when you want the determinant and the inverse.</p>
+<p>Reduced row echelon form keeps going: it clears above the pivots and scales each pivot to 1. LU factorization stops at U and saves the multipliers. That is why the factors solve A x = b without an inverse. Forward substitution solves L y = b, or L y = P b if rows moved, and back substitution solves U x = y. Building the inverse repeats elimination several times and throws the factors away. The <a href="rref">reduced row echelon form calculator</a> is the tool when you want the cleared matrix and the free variables. The <a href="matrix-3x3">3 by 3 matrix calculator</a> is the tool when you want the determinant and the inverse.</p>
 <p>The box opens on a 3 by 3 matrix whose factors need no row exchange. The right hand side (4, −2, 7) has solution (1, 1, 1). Mark "Solve A x = b" to see the substitution. The same writeup is printed below. A zero on the diagonal that a lower entry could replace is the "Needs a row exchange" button. A repeated row is the singular example, and the page refuses it.</p>
 </div>
 
@@ -330,22 +334,31 @@ Solution: x₁ = 1, x₂ = 1, x₃ = 1.
 Check passed. A times x equals b.</pre>
 
 <h2>Common mistakes</h2>
-<p>The first mistake is multiplying U L and expecting A. The product that rebuilds A is L U. Matrix multiplication is not commutative, which you can see on a 2 by 2 pair with the <a href="matrix-2x2.html">2 by 2 matrix calculator</a>.</p>
+<p>The first mistake is multiplying U L and expecting A. The product that rebuilds A is L U. Matrix multiplication is not commutative, which you can see on a 2 by 2 pair with the <a href="matrix-2x2">2 by 2 matrix calculator</a>.</p>
 <p>The second mistake is dropping the sign of a multiplier. The multiplier is (the entry being cleared) divided by the pivot. It is negative when those two numbers have opposite signs. Subtracting a negative multiplier is the same as adding the absolute value. The steps say "plus" in that case so the arithmetic on the row is the arithmetic you would write by hand.</p>
 <p>The third mistake is solving with the original b after a row exchange. If P moved row 1 and row 2, the right hand side has to move the same way before forward substitution. The page does that when partial pivoting is on and the solve box is checked.</p>
-<p>The fourth mistake is forcing a factorization of a singular matrix. Rows (1, 2) and (2, 4) are dependent. After the first elimination the second pivot is zero and nothing below it can replace it. There is no inverse, and the <a href="matrix-3x3.html">determinant calculator</a> would report zero for a 3 by 3 matrix in the same situation. This page reports the column and stops.</p>
-<div class="callout pitfall"><strong>Pitfall.</strong> LU is not QR. L and U come from elimination. Q and R come from the <a href="gram-schmidt.html">Gram Schmidt calculator</a>, and Q has orthonormal columns. A symmetric positive definite matrix has a further splitting into a transpose pair, often called Cholesky. This page does not look for that symmetry, and it will not take a square root of a pivot.</div>
+<p>The fourth mistake is forcing a factorization of a singular matrix. Rows (1, 2) and (2, 4) are dependent. After the first elimination the second pivot is zero and nothing below it can replace it. There is no inverse, and the <a href="matrix-3x3">determinant calculator</a> would report zero for a 3 by 3 matrix in the same situation. This page reports the column and stops.</p>
+<div class="callout pitfall"><strong>Pitfall.</strong> LU is not QR. L and U come from elimination. Q and R come from the <a href="gram-schmidt">Gram Schmidt calculator</a>, and Q has orthonormal columns. A symmetric positive definite matrix has a further splitting into a transpose pair, often called Cholesky. This page does not look for that symmetry, and it will not take a square root of a pivot.</div>
 
+<!-- method-notes-start -->
+<h2 id="derivation">Derivation</h2>
+<p>Elimination subtracts a multiple of a pivot row from the rows below it, to create zeros under the pivot. The multiplier that clears column $j$ in row $i$ is stored in $L$. The matrix that remains, with zeros below the pivots, is $U$. With no row exchanges, $A=LU$, and $L$ has ones on its diagonal. A zero pivot stops that version. Partial pivoting swaps in a larger pivot, records a permutation matrix $P$, and then $LU=PA$. To solve $Ax=b$, permute $b$ the same way, solve $Ly=Pb$ by forward substitution, and solve $Ux=y$ by back substitution.</p>
+<h2 id="assumptions">Assumptions</h2>
+<p>The matrix is square and the entries are exact rationals. Partial pivoting runs only when that option is on. The solve step uses the permuted right hand side when rows were exchanged. $L$ and $U$ are a record of elimination. They are not the orthogonal factors from Gram Schmidt.</p>
+<h2 id="failure-cases">Failure cases</h2>
+<p>A zero pivot with pivoting turned off stops the factorization. Not every square matrix has an $LU$ factorization without row exchanges. Solving with the original $b$ after a swap, if you ignore $P$, answers a different system. A singular matrix has no unique solution for every $b$, even when some of the elimination story can still be written down.</p>
+<p>This derivation, these assumptions, and these failure cases were added on 6 December 2026. The sources for this method are the ones already listed on this page.</p>
+<!-- method-notes-end -->
 <h2>Related reading</h2>
-<p>Elimination is the engine of the <a href="../topics/linear-algebra.html">linear algebra</a> pillar. The <a href="../pathways/linear-algebra-first-course.html">linear algebra first course</a> puts matrices before eigenvalues. Glossary lines for <a href="../glossary/#matrix">matrix</a>, <a href="../glossary/#linear-map">linear map</a>, and <a href="../glossary/#determinant">determinant</a> name what a zero pivot means: the linear map is not invertible, so the determinant is zero.</p>
-<p>If the assignment is the cleared matrix rather than the factors, stay on the <a href="rref.html">RREF calculator</a>. If the assignment is an inverse of a 3 by 3 matrix by cofactors, use the <a href="matrix-3x3.html">3 by 3 matrix calculator</a>. The two answers are related, because the inverse can be built from elimination, but the pages show different steps on purpose.</p>
+<p>Elimination is the engine of the <a href="../topics/linear-algebra">linear algebra</a> pillar. The <a href="../pathways/linear-algebra-first-course">linear algebra first course</a> puts matrices before eigenvalues. Glossary lines for <a href="../glossary/#matrix">matrix</a>, <a href="../glossary/#linear-map">linear map</a>, and <a href="../glossary/#determinant">determinant</a> name what a zero pivot means: the linear map is not invertible, so the determinant is zero.</p>
+<p>If the assignment is the cleared matrix rather than the factors, stay on the <a href="rref">RREF calculator</a>. If the assignment is an inverse of a 3 by 3 matrix by cofactors, use the <a href="matrix-3x3">3 by 3 matrix calculator</a>. The two answers are related, because the inverse can be built from elimination, but the pages show different steps on purpose.</p>
 <div class="callout warning"><strong>Disclaimer.</strong> Educational estimate only. This page is not a computer algebra system and not a proof. See the <a href="../disclaimer/">site disclaimer</a> and the <a href="../faq/#calculators">FAQ on calculators versus understanding</a>.</div>
 </div>
 
 <h2>Sources</h2>
 <ul class="source-list">
 <li>Gilbert Strang, <em>Introduction to Linear Algebra</em>, fifth edition, Wellesley Cambridge Press, 2016. Elimination, inverses, and the factorization A = L U are Lecture 4 of his 18.06 course. <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-4-factorization-into-a-lu/" rel="noopener">MIT OpenCourseWare 18.06, Lecture 4</a>, and the book notes at <a href="https://math.mit.edu/~gs/linearalgebra/" rel="noopener">math.mit.edu/~gs/linearalgebra</a>.</li>
-<li>The orthogonal factorization is a different lecture. Strang treats Q and R in Lecture 17, which is the source list on the <a href="gram-schmidt.html">Gram Schmidt calculator</a>.</li>
+<li>The orthogonal factorization is a different lecture. Strang treats Q and R in Lecture 17, which is the source list on the <a href="gram-schmidt">Gram Schmidt calculator</a>.</li>
 </ul>
 <p>Last reviewed: 26 October 2026.</p>
 
@@ -379,15 +392,17 @@ Check passed. A times x equals b.</pre>
 <a class="btn" href="../contact/">Suggest a topic or tool</a>
 </div>
 <div class="related"><h2>Related tools and explainers</h2><ul>
-<li><a href="rref.html">Reduced row echelon form calculator</a></li>
-<li><a href="matrix-3x3.html">3 by 3 matrix calculator</a></li>
-<li><a href="matrix-2x2.html">2 by 2 matrix calculator</a></li>
-<li><a href="gram-schmidt.html">Gram Schmidt calculator</a></li>
-<li><a href="../topics/linear-algebra.html">Linear algebra</a></li>
+<li><a href="rref">Reduced row echelon form calculator</a></li>
+<li><a href="matrix-3x3">3 by 3 matrix calculator</a></li>
+<li><a href="matrix-2x2">2 by 2 matrix calculator</a></li>
+<li><a href="gram-schmidt">Gram Schmidt calculator</a></li>
+<li><a href="../topics/linear-algebra">Linear algebra</a></li>
 </ul></div>
 </article>
 </div>
 
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/calculators/gram-schmidt"><img src="/images/calculators.webp" width="320" height="180" alt="A calculator and handwritten orthogonal vectors on a wooden desk." loading="lazy" decoding="async"><span>Gram Schmidt Calculator with Steps, Higher Math Guide</span></a><a class="rr23c" href="/calculators/matrix-3x3"><img src="/images/calculators.webp" width="320" height="180" alt="A calculator on a wooden desk beside handwritten arithmetic." loading="lazy" decoding="async"><span>3 by 3 Matrix Calculator with Steps, Higher Math Guide</span></a><a class="rr23c" href="/calculators/rref"><img src="/images/calculators.webp" width="320" height="180" alt="A notebook of rows and a calculator on a wooden desk." loading="lazy" decoding="async"><span>RREF Calculator with Steps, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -482,7 +497,7 @@ Check passed. A times x equals b.</pre>
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

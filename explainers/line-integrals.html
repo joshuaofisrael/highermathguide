@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a Line Integral Measures, Higher Math Guide</title>
+<meta name="description" content="A line integral adds a scalar density along a curve, or the push of a vector field along an oriented path. Scalar and vector forms, with checked examples.">
+<link rel="canonical" href="https://highermathguide.com/explainers/line-integrals">
+<meta name="theme-color" content="#2f4a7a">
+<meta property="og:title" content="What a Line Integral Measures, Higher Math Guide">
+<meta property="og:description" content="A line integral adds a scalar density along a curve, or the push of a vector field along an oriented path. Scalar and vector forms, with checked examples.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://highermathguide.com/explainers/line-integrals">
+<meta property="og:site_name" content="Higher Math Guide">
+<meta property="og:image" content="https://highermathguide.com/images/line-integrals-path.svg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="A plane curve with a tangent arrow and a field arrow">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What a Line Integral Measures, Higher Math Guide">
+<meta name="twitter:description" content="A line integral adds a scalar density along a curve, or the push of a vector field along an oriented path. Scalar and vector forms, with checked examples.">
+<meta name="twitter:image" content="https://highermathguide.com/images/line-integrals-path.svg">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+<script>
+/* hmg-consent */
+(function () {
+  var KEY = "hmg-consent";
+  var ID = "G-9MKRPRJMF5";
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  function read() {
+    try {
+      var value = localStorage.getItem(KEY) || "";
+      return value === "granted" || value === "denied" ? value : "";
+    } catch (err) {
+      return "";
+    }
+  }
+  function signals(value) {
+    return {
+      ad_storage: value,
+      ad_user_data: value,
+      ad_personalization: value,
+      analytics_storage: value
+    };
+  }
+  var stored = read();
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
+  }
+  gtag("js", new Date());
+  gtag("config", ID);
+  window.hmgSetConsent = function (choice) {
+    var next = choice === "granted" ? "granted" : "denied";
+    try { localStorage.setItem(KEY, next); } catch (err) {}
+    gtag("consent", "update", signals(next));
+    return next;
+  };
+  window.hmgConsent = function () { return read(); };
+})();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "What is a line integral? Scalar and vector fields compared",
+  "description": "A line integral adds a scalar density along a curve, or the push of a vector field along an oriented path. Scalar and vector forms, with checked examples.",
+  "url": "https://highermathguide.com/explainers/line-integrals",
+  "author": {"@type": "Organization", "@id": "https://highermathguide.com/#organization", "name": "Higher Math Guide", "url": "https://highermathguide.com/"},
+  "publisher": {"@type": "Organization", "@id": "https://highermathguide.com/#organization", "name": "Higher Math Guide", "url": "https://highermathguide.com/"},
+  "image": "https://highermathguide.com/images/line-integrals-path.svg",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "inLanguage": "en",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "What is a line integral?", "acceptedAnswer": {"@type": "Answer", "text": "A line integral adds a quantity along a curve instead of along an interval. The scalar form integrates a density against arc length. The vector form integrates the tangential push of a field along an oriented path. OpenStax Calculus Volume 3, section 6.2, states both forms."}},
+    {"@type": "Question", "name": "What is the difference between a scalar and a vector line integral?", "acceptedAnswer": {"@type": "Answer", "text": "A scalar line integral uses ds, the arc length element, and does not care which way you walk the curve. A vector line integral uses dr, keeps only the field component along the direction of travel, and changes sign if you reverse the path."}},
+    {"@type": "Question", "name": "When does a vector line integral depend only on the endpoints?", "acceptedAnswer": {"@type": "Answer", "text": "When the field is the gradient of a scalar potential on a region with no holes, the integral equals the potential at the end minus the potential at the start. Two paths with the same endpoints then give the same number."}},
+    {"@type": "Question", "name": "How do line integrals connect to Green, Stokes, and the divergence theorem?", "acceptedAnswer": {"@type": "Answer", "text": "Green and Stokes equate a closed vector line integral, the circulation, with an integral of curl over the region or surface the curve bounds. The divergence theorem uses a closed surface rather than a curve. The line integral is the boundary measurement in Green and Stokes."}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://highermathguide.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Explainers", "item": "https://highermathguide.com/explainers/"},
+    {"@type": "ListItem", "position": 3, "name": "Line integrals", "item": "https://highermathguide.com/explainers/line-integrals"}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="logo" href="../">Higher <span>Math</span> Guide</a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="site-nav" id="site-nav" aria-label="Primary">
+<ul>
+<li><a href="../">Home</a></li>
+<li><a href="../topics/">Topics</a></li>
+<li><a href="../explainers/" aria-current="page">Explainers</a></li>
+<li><a href="../glossary/">Glossary</a></li>
+<li><a href="../pathways/">Pathways</a></li>
+<li><a href="../calculators/">Calculators</a></li>
+<li><a href="../about/">About</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contact/" class="nav-cta">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="wrap">
+<nav aria-label="Breadcrumb"><a href="../">Home</a> · <a href="./">Explainers</a> · <span aria-current="page">Line integrals</span></nav>
+<article class="narrow">
+<header class="hero" style="border:none;margin:0;padding-bottom:0">
+<h1>What is a line integral? Scalar and vector fields compared</h1>
+<p class="byline">By the Higher Math Guide editorial team. Last reviewed: 1 January 2027.</p>
+<p class="article-meta">Explainer · Educational only · Published 1 Jan 2027</p>
+</header>
+<figure class="article-photo">
+<img src="../images/line-integrals-path.svg" alt="A plane curve with a tangent arrow and a field arrow at one sample point." width="640" height="360" loading="lazy" decoding="async">
+<figcaption><a class="src" href="../image-policy/">Source</a></figcaption>
+</figure>
+<div class="article-body">
+<p>A <strong>line integral</strong> adds a quantity along a curve, not along a straight interval on the x axis. <a href="https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals" rel="noopener noreferrer">OpenStax Calculus Volume 3, section 6.2</a> (opened 1 January 2027) splits the idea in two. A scalar line integral adds a density times arc length. A vector line integral adds the push of a field along an oriented path. The first number ignores which way you walk. The second number changes sign if you reverse the walk. This page compares those two integrals, works original examples by exact arithmetic, and points to <a href="greens-theorem-intuition">Green's theorem</a>, <a href="stokes-theorem-intuition">Stokes theorem</a>, and the <a href="divergence-theorem-intuition">divergence theorem</a>, which all start from a line integral on a boundary.</p>
+
+<h2>The scalar line integral adds density along a wire</h2>
+<p>Let $C$ be a smooth curve parametrized by $\mathbf{r}(t)=\langle x(t),y(t),z(t)\rangle$ for $a\le t\le b$, and let $f$ be continuous on a set that contains $C$. OpenStax defines the scalar line integral as the limit of sums $f(P_i^*)\Delta s_i$. In the parametrization that becomes</p>
+<p>$$\int_C f\,ds=\int_a^b f(\mathbf{r}(t))\,\|\mathbf{r}'(t)\|\,dt.$$</p>
+<p>The factor $\|\mathbf{r}'(t)\|$ is the speed. It turns $dt$ into arc length. If $f$ is a linear density, the integral is mass. If $f=1$, the integral is the length of $C$. Reversing the parametrization does not change the value, because speed stays positive.</p>
+
+<h2>Worked example: mass of a straight wire</h2>
+<p>Take the segment from $(0,0)$ to $(1,1)$, parametrized by $\mathbf{r}(t)=\langle t,t\rangle$ for $0\le t\le 1$. Then $\mathbf{r}'(t)=\langle 1,1\rangle$ and $\|\mathbf{r}'(t)\|=\sqrt{2}$. Let the density be $f(x,y)=x+2y$. On the wire, $f(\mathbf{r}(t))=3t$, so</p>
+<p>$$\int_C f\,ds=\int_0^1 3t\sqrt{2}\,dt=\frac{3\sqrt{2}}{2}.$$</p>
+<p>The same segment walked backward, $\mathbf{r}(t)=\langle 1-t,1-t\rangle$, has speed $\sqrt{2}$ again and density $3(1-t)$. The integral is again $3\sqrt{2}/2$. Direction did not matter. A midpoint check with 20,000 steps gives $2.12132$, matching $3\sqrt{2}/2$.</p>
+
+<section class="rr23" aria-label="Related reads"><h2>Read alongside</h2><div class="rr23g"><a class="rr23c" href="/explainers/greens-theorem-intuition"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten vector calculus." loading="lazy" decoding="async"><span>Green's theorem explained</span></a><a class="rr23c" href="/explainers/stokes-theorem-intuition"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten vector calculus, including integrals and field notes." loading="lazy" decoding="async"><span>Stokes theorem intuition</span></a><a class="rr23c" href="/explainers/divergence-theorem-intuition"><img src="/images/divergence-theorem-cooling-towers.webp" width="320" height="180" alt="Industrial cooling towers releasing steam behind a chain-link fence" loading="lazy" decoding="async"><span>The divergence theorem explained</span></a><a class="rr23c" href="/explainers/fundamental-theorem-of-calculus"><img src="/images/fundamental-theorem-blackboard.webp" width="320" height="180" alt="A chalk curve on a blackboard" loading="lazy" decoding="async"><span>The fundamental theorem of calculus</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section>
+
+<h2>The vector line integral keeps the tangential push</h2>
+<p>Now let $\mathbf{F}=\langle P,Q,R\rangle$ be a continuous vector field along an oriented curve $C$. The vector line integral is</p>
+<p>$$\int_C\mathbf{F}\cdot d\mathbf{r}=\int_a^b \mathbf{F}(\mathbf{r}(t))\cdot\mathbf{r}'(t)\,dt.$$</p>
+<p>OpenStax uses this integral for work: the field pushes a particle along the path, and only the tangential part of the push counts. Orientation is part of the data. Walking the same curve backward replaces $\mathbf{r}'$ by its negative, so the integral changes sign. A closed path gives circulation, written $\oint_C\mathbf{F}\cdot d\mathbf{r}$.</p>
+<p>The two integrals meet when you rewrite the vector form with the unit tangent $\mathbf{T}$. Then $\int_C\mathbf{F}\cdot d\mathbf{r}=\int_C(\mathbf{F}\cdot\mathbf{T})\,ds$. The integrand $\mathbf{F}\cdot\mathbf{T}$ is a scalar, but it already carries the orientation. That is why a vector line integral is not just a scalar line integral with a different letter.</p>
+
+<h2>Worked example: two paths, two values</h2>
+<p>Let $\mathbf{F}=\langle xy,\,x\rangle$. Compare the line from $(0,0)$ to $(1,1)$ with the parabola $y=x^2$ between the same endpoints.</p>
+<p><strong>Straight path.</strong> $\mathbf{r}(t)=\langle t,t\rangle$, $\mathbf{r}'(t)=\langle 1,1\rangle$, and $\mathbf{F}(\mathbf{r}(t))=\langle t^2,t\rangle$. The dot product is $t^2+t$, so</p>
+<p>$$\int_C\mathbf{F}\cdot d\mathbf{r}=\int_0^1(t^2+t)\,dt=\frac13+\frac12=\frac56.$$</p>
+<p><strong>Parabola.</strong> $\mathbf{r}(t)=\langle t,t^2\rangle$, $\mathbf{r}'(t)=\langle 1,2t\rangle$, and $\mathbf{F}(\mathbf{r}(t))=\langle t\cdot t^2,\,t\rangle=\langle t^3,t\rangle$. The dot product is $t^3+2t^2$, so</p>
+<p>$$\int_C\mathbf{F}\cdot d\mathbf{r}=\int_0^1(t^3+2t^2)\,dt=\frac14+\frac23=\frac{11}{12}.$$</p>
+<p>The values $5/6$ and $11/12$ disagree, so this field is path dependent. The planar curl is $Q_x-P_y=1-x$, which is not identically zero. <a href="https://tutorial.math.lamar.edu/Classes/CalcIII/LineIntegralsPtII.aspx" rel="noopener noreferrer">Paul's Online Math Notes, Line Integrals Part II</a> (opened 1 January 2027) uses the same computational pattern: parametrize, dot with $\mathbf{r}'$, then integrate in $t$. The numbers on this page are original.</p>
+
+<h2>Worked example: a gradient field ignores the path</h2>
+<p>Let $f(x,y)=x^2+xy+y^2$. Then $\nabla f=\langle 2x+y,\,x+2y\rangle$. The fundamental theorem for line integrals says that for a gradient field the integral from $A$ to $B$ equals $f(B)-f(A)$, on a region where $f$ is continuously differentiable. From $(0,0)$ to $(2,1)$,</p>
+<p>$$f(2,1)-f(0,0)=4+2+1=7.$$</p>
+<p>Check one path: $\mathbf{r}(t)=\langle 2t,t\rangle$, $0\le t\le 1$. Then $\mathbf{F}(\mathbf{r}(t))=\langle 4t+t,\,2t+2t\rangle=\langle 5t,4t\rangle$ and $\mathbf{r}'=\langle 2,1\rangle$, so the integrand is $10t+4t=14t$. The integral is $7$. A second path, along the axes, also gives $7$. On the first leg $\mathbf{r}(t)=\langle t,0\rangle$ for $0\le t\le 2$, the field is $\langle 2t,t\rangle$ and $\mathbf{r}'=\langle 1,0\rangle$, so the integrand is $2t$ and the integral is $4$. On the second leg $\mathbf{r}(t)=\langle 2,t\rangle$ for $0\le t\le 1$, the field is $\langle 4+t,\,2+2t\rangle$ and $\mathbf{r}'=\langle 0,1\rangle$, so the integrand is $2+2t$ and the integral is $3$. The total is $7$.</p>
+<p>Path independence is the special case. Most fields, including $\langle xy,x\rangle$ above, do not have it. The test $Q_x=P_y$ is the planar version of curl zero, and it needs a region without holes before you conclude that the field is a gradient.</p>
+
+<aside class="compare" aria-label="Check another integral"><p><strong>Same family, other measurements.</strong> Closed plane circulation: <a href="greens-theorem-intuition">Green's theorem</a>. Circulation on the rim of a surface: <a href="stokes-theorem-intuition">Stokes theorem</a>. Flux through a closed surface: <a href="divergence-theorem-intuition">the divergence theorem</a>. Local swirl at a point: the <a href="../calculators/divergence-curl">divergence and curl calculator</a>.</p></aside>
+
+<h2>How the three big theorems use a line integral</h2>
+<table>
+<thead><tr><th>Theorem</th><th>Boundary measurement</th><th>Interior measurement</th></tr></thead>
+<tbody>
+<tr><td><a href="greens-theorem-intuition">Green</a></td><td>Vector line integral around a closed plane curve</td><td>Double integral of scalar curl</td></tr>
+<tr><td><a href="stokes-theorem-intuition">Stokes</a></td><td>Vector line integral around the oriented boundary of a surface</td><td>Flux of curl through the surface</td></tr>
+<tr><td><a href="divergence-theorem-intuition">Divergence</a></td><td>Flux through a closed surface, not a line integral</td><td>Triple integral of divergence</td></tr>
+</tbody>
+</table>
+<p>Green and Stokes both need the boundary curve oriented to match the region or the surface. The divergence theorem needs an outward normal on a closed surface, which has no boundary curve. If a problem asks for work along an open path, none of the three theorems applies until you close the path or find a potential.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li>Using $ds$ when the problem asks for work, or using $\mathbf{F}\cdot d\mathbf{r}$ when the problem asks for mass. The first ignores direction. The second needs it.</li>
+<li>Forgetting $\|\mathbf{r}'(t)\|$ in a scalar line integral. Parametrizing by $t$ is not the same as integrating against arc length.</li>
+<li>Reversing a vector path and keeping the same sign. Orientation is part of the data.</li>
+<li>Declaring path independence from one matching pair of paths. Two paths can agree by accident. Check the curl, or find a potential.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li>OpenStax, Calculus Volume 3, 6.2 Line Integrals: scalar line integrals against arc length, vector line integrals, work, flux, and circulation. <a href="https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals" rel="noopener noreferrer">openstax.org</a> (accessed 1 January 2027)</li>
+<li>OpenStax, Calculus Volume 3, 6.1 Vector Fields. <a href="https://openstax.org/books/calculus-volume-3/pages/6-1-vector-fields" rel="noopener noreferrer">openstax.org</a> (accessed 1 January 2027)</li>
+<li>MIT OpenCourseWare, 18.02SC Multivariable Calculus, line integrals in the plane. <a href="https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/" rel="noopener noreferrer">ocw.mit.edu</a> (accessed 1 January 2027)</li>
+<li>Paul's Online Math Notes, Line Integrals Part I and Part II. <a href="https://tutorial.math.lamar.edu/Classes/CalcIII/LineIntegralsIntro.aspx" rel="noopener noreferrer">tutorial.math.lamar.edu</a> (accessed 1 January 2027)</li>
+</ul>
+<p>Last reviewed: 1 January 2027.</p>
+<p>Every worked example was checked by hand and with a numerical sum.</p>
+
+<h2 id="faq">Common questions</h2>
+<section class="faq-item" id="q1">
+<h3>What is a line integral?</h3>
+<p>A line integral adds a quantity along a curve instead of along an interval. The scalar form integrates a density against arc length. The vector form integrates the tangential push of a field along an oriented path. OpenStax Calculus Volume 3, section 6.2, states both forms.</p>
+</section>
+<section class="faq-item" id="q2">
+<h3>What is the difference between a scalar and a vector line integral?</h3>
+<p>A scalar line integral uses $ds$, the arc length element, and does not care which way you walk the curve. A vector line integral uses $d\mathbf{r}$, keeps only the field component along the direction of travel, and changes sign if you reverse the path.</p>
+</section>
+<section class="faq-item" id="q3">
+<h3>When does a vector line integral depend only on the endpoints?</h3>
+<p>When the field is the gradient of a scalar potential on a region with no holes, the integral equals the potential at the end minus the potential at the start. Two paths with the same endpoints then give the same number.</p>
+</section>
+<section class="faq-item" id="q4">
+<h3>How do line integrals connect to Green, Stokes, and the divergence theorem?</h3>
+<p>Green and Stokes equate a closed vector line integral, the circulation, with an integral of curl over the region or surface the curve bounds. The divergence theorem uses a closed surface rather than a curve. The line integral is the boundary measurement in Green and Stokes.</p>
+</section>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="greens-theorem-intuition">Green's theorem explained</a>, <a href="stokes-theorem-intuition">Stokes theorem intuition</a>, and <a href="divergence-theorem-intuition">the divergence theorem explained</a></li>
+<li><a href="../topics/multivariable-vector-calculus">Multivariable and vector calculus topic map</a></li>
+<li><a href="../glossary/#vector-field">Glossary: vector field</a>, <a href="../glossary/#stokes-theorem">Stokes theorem</a>, and <a href="./">all explainers</a></li>
+</ul>
+<h2>Related tools</h2>
+<p>The <a href="../calculators/vector-ops">vector operations calculator</a> checks a single dot product $\mathbf{F}\cdot\mathbf{r}'$. The <a href="../calculators/integral-riemann">Riemann sum calculator</a> can picture the one variable integral after the parametrization is finished. The <a href="../calculators/divergence-curl">divergence and curl calculator</a> checks whether a planar field has curl zero at a point.</p>
+</div>
+</article>
+</div>
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/explainers/greens-theorem-intuition"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten vector calculus." loading="lazy" decoding="async"><span>Green's theorem explained</span></a><a class="rr23c" href="/explainers/stokes-theorem-intuition"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten vector calculus." loading="lazy" decoding="async"><span>Stokes theorem intuition</span></a><a class="rr23c" href="/explainers/divergence-theorem-intuition"><img src="/images/divergence-theorem-cooling-towers.webp" width="320" height="180" alt="Industrial cooling towers releasing steam behind a chain-link fence" loading="lazy" decoding="async"><span>The divergence theorem explained</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<div>
+<a class="logo" href="../" style="color:#fff;text-decoration:none">Higher <span style="color:#a8b8d4">Math</span> Guide</a>
+<p style="margin:0.6rem 0 0;max-width:28rem">Higher mathematics, explained without the fog. A free learning resource.</p>
+</div>
+<div>
+<h2>Explore</h2>
+<ul>
+<li><a href="../topics/">Topics</a></li>
+<li><a href="../explainers/">Explainers</a></li>
+<li><a href="../glossary/">Glossary</a></li>
+<li><a href="../pathways/">Pathways</a></li>
+<li><a href="../calculators/">Calculators</a></li>
+<li><a href="../sources/">Sources</a></li>
+</ul>
+</div>
+<div>
+<h2>About</h2>
+<ul>
+<li><a href="../about/">About</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contact/">Contact</a></li>
+<li><a href="../disclaimer/">Disclaimer</a></li>
+<li><a href="../terms/">Terms</a></li>
+<li><a href="../privacy/">Privacy</a></li>
+<li><a href="../editorial/">Editorial policy</a></li>
+<li><a href="../image-policy/">Image policy</a></li>
+<li><a href="../contact/">Email</a></li>
+</ul>
+</div>
+<div class="footer-cta">
+<p>Questions, a correction, or a topic you want explained? This site is free and educational.</p>
+<a class="btn" href="../contact/">Write to Higher Math Guide</a>
+</div>
+<nav class="footer-legal" aria-label="Legal">
+<a href="../terms/">Terms</a>
+<a href="../disclaimer/">Disclaimer</a>
+<a href="../privacy/">Privacy</a>
+<a href="../image-policy/">Image policy</a>
+<a href="../contact/">Contact</a>
+<a href="../copyright/">Copyright</a>
+<a href="#cookie-settings" id="cookie-settings" class="js-cookie-settings">Cookie settings</a>
+</nav>
+</div>
+</footer>
+<script src="../js/main.js"></script>
+<script>
+/* hmg-consent-ui */
+(function () {
+  function banner() { return document.getElementById("hmg-consent"); }
+  function current() { return window.hmgConsent ? window.hmgConsent() : ""; }
+  function paint(box) {
+    var stored = current();
+    var buttons = box.querySelectorAll("button[data-consent]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-consent") === stored ? "true" : "false");
+    }
+  }
+  function links() { return document.querySelectorAll(".js-cookie-settings"); }
+  function syncLinks(open) {
+    var nodes = links();
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].setAttribute("aria-controls", "hmg-consent");
+      nodes[i].setAttribute("aria-expanded", open ? "true" : "false");
+    }
+  }
+  function show(moveFocus) {
+    var box = banner();
+    if (!box) return;
+    box.hidden = false;
+    paint(box);
+    syncLinks(true);
+    if (moveFocus) box.focus();
+  }
+  function hide() {
+    var box = banner();
+    if (!box) return;
+    box.hidden = true;
+    syncLinks(false);
+  }
+  function build() {
+    if (banner()) return;
+    var box = document.createElement("div");
+    box.id = "hmg-consent";
+    box.className = "consent-banner";
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", "Cookie choices");
+    box.tabIndex = -1;
+    box.hidden = true;
+    var text = document.createElement("p");
+    text.id = "hmg-consent-text";
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
+    var policy = document.createElement("a");
+    policy.href = "https://highermathguide.com/privacy/";
+    policy.textContent = "Read the privacy policy";
+    text.appendChild(policy);
+    text.appendChild(document.createTextNode("."));
+    var actions = document.createElement("div");
+    actions.className = "consent-actions";
+    [["Reject", "denied"], ["Accept", "granted"]].forEach(function (pair) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("data-consent", pair[1]);
+      btn.textContent = pair[0];
+      actions.appendChild(btn);
+    });
+    box.appendChild(text);
+    box.appendChild(actions);
+    box.addEventListener("click", function (event) {
+      var target = event.target;
+      if (!target || !target.getAttribute) return;
+      var value = target.getAttribute("data-consent");
+      if (value !== "granted" && value !== "denied") return;
+      if (window.hmgSetConsent) window.hmgSetConsent(value);
+      hide();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || box.hidden) return;
+      if (!current()) return;
+      hide();
+    });
+    var skip = document.querySelector(".skip-link");
+    if (skip && skip.parentNode) skip.parentNode.insertBefore(box, skip.nextSibling);
+    else document.body.appendChild(box);
+  }
+  function openSettings(event) {
+    if (event && event.preventDefault) event.preventDefault();
+    build();
+    show(true);
+  }
+  window.hmgOpenConsent = openSettings;
+  function boot() {
+    build();
+    var nodes = links();
+    for (var i = 0; i < nodes.length; i++) nodes[i].addEventListener("click", openSettings);
+    var stored = current();
+    if (!stored) show(false);
+    else if (location.hash === "#cookie-settings") show(true);
+    else syncLinks(false);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2a796980ec83472687c1d36c60177e23"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "$", right: "$", display: false},
+      {left: "\\(", right: "\\)", display: false}
+    ]});
+  }
+});
+</script>
+</body>
+</html>

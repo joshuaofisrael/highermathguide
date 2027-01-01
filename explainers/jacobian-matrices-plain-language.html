@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jacobian Matrices in Plain Language, Higher Math Guide</title>
 <meta name="description" content="A plain language tour of Jacobian matrices, local linear maps, area scaling, and how several variables change together at a point.">
-<link rel="canonical" href="https://highermathguide.com/explainers/jacobian-matrices-plain-language.html">
+<link rel="canonical" href="https://highermathguide.com/explainers/jacobian-matrices-plain-language">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="Jacobian Matrices in Plain Language, Higher Math Guide">
 <meta property="og:description" content="A plain language tour of Jacobian matrices, local linear maps, area scaling, and how several variables change together at a point.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/jacobian-matrices-plain-language.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/jacobian-matrices-plain-language">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/hero-chalkboard.webp">
 <meta property="og:image:width" content="1280">
@@ -34,7 +34,7 @@
       "@type": "Article",
       "headline": "Jacobian Matrices in Plain Language",
       "description": "A plain language tour of Jacobian matrices, local linear maps, area scaling, and how several variables change together at a point.",
-      "url": "https://highermathguide.com/explainers/jacobian-matrices-plain-language.html",
+      "url": "https://highermathguide.com/explainers/jacobian-matrices-plain-language",
       "author": {
         "@type": "Organization",
         "@id": "https://highermathguide.com/#organization",
@@ -64,7 +64,7 @@
     },
     {
       "@type": "FAQPage",
-      "url": "https://highermathguide.com/explainers/jacobian-matrices-plain-language.html",
+      "url": "https://highermathguide.com/explainers/jacobian-matrices-plain-language",
       "publisher": {
         "@type": "Organization",
         "@id": "https://highermathguide.com/#organization",
@@ -126,7 +126,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/explainers/jacobian-matrices-plain-language.html#breadcrumb",
+  "@id": "https://highermathguide.com/explainers/jacobian-matrices-plain-language#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -144,7 +144,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "Jacobian matrices in plain language",
-      "item": "https://highermathguide.com/explainers/jacobian-matrices-plain-language.html"
+      "item": "https://highermathguide.com/explainers/jacobian-matrices-plain-language"
     }
   ]
 }
@@ -154,7 +154,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -175,30 +174,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -239,7 +243,7 @@
 <p>A derivative in one variable is a single number, the best linear multiplier near a point. When a map sends several inputs to several outputs, the best linear multiplier is a matrix. That matrix is the <a href="../glossary/#jacobian">Jacobian</a>. It is not a new kind of derivative. It is the derivative, written so that every first <a href="../glossary/#partial-derivative">partial derivative</a> has a seat.</p>
 <p>If you already like the sentence $f(x)\approx f(a)+f'(a)(x-a)$, the multivariable cousin is</p>
 <p>$$\mathbf{f}(\mathbf{a}+\mathbf{h})\approx \mathbf{f}(\mathbf{a})+D\mathbf{f}(\mathbf{a})\,\mathbf{h}.$$</p>
-<p>Here $D\mathbf{f}(\mathbf{a})$ is the Jacobian matrix at $\mathbf{a}$, and $\mathbf{h}$ is a small input step. Matrix times vector is the <a href="../glossary/#linear-map">linear map</a>. The error, meaning the true output minus this prediction, should shrink faster than the length of $\mathbf{h}$ as $\mathbf{h}$ shrinks to $\mathbf{0}$. That is the same demand as in one variable, told on <a href="what-a-derivative-measures.html">what a derivative actually measures</a>. If that sentence still feels empty, repair it there and come back. The geometry of the matrix itself lives on <a href="../topics/linear-algebra.html">linear algebra</a> and in <a href="eigenvalues-plain-language.html">eigenvalues in plain language</a>. The calculus setting is the <a href="../topics/multivariable-vector-calculus.html">multivariable pillar</a>. The study order this site uses is the <a href="../pathways/linear-algebra-first-course.html">linear algebra first course</a>, then this page.</p>
+<p>Here $D\mathbf{f}(\mathbf{a})$ is the Jacobian matrix at $\mathbf{a}$, and $\mathbf{h}$ is a small input step. Matrix times vector is the <a href="../glossary/#linear-map">linear map</a>. The error, meaning the true output minus this prediction, should shrink faster than the length of $\mathbf{h}$ as $\mathbf{h}$ shrinks to $\mathbf{0}$. That is the same demand as in one variable, told on <a href="what-a-derivative-measures">what a derivative actually measures</a>. If that sentence still feels empty, repair it there and come back. The geometry of the matrix itself lives on <a href="../topics/linear-algebra">linear algebra</a> and in <a href="eigenvalues-plain-language">eigenvalues in plain language</a>. The calculus setting is the <a href="../topics/multivariable-vector-calculus">multivariable pillar</a>. The study order this site uses is the <a href="../pathways/linear-algebra-first-course">linear algebra first course</a>, then this page.</p>
 
 <h2>How the entries are arranged</h2>
 <p>Write $\mathbf{f}(x,y)=(u(x,y),v(x,y))$ as a map from the plane to the plane. The Jacobian is</p>
@@ -262,7 +266,7 @@
 <h2>What the determinant is saying</h2>
 <p>For a map from $\mathbb{R}^n$ to $\mathbb{R}^n$, $\det D\mathbf{f}(\mathbf{a})$ is the signed volume scaling of the best linear approximation at $\mathbf{a}$. Positive means orientation is kept. Negative means it is flipped. Zero means some direction is crushed, so that linear map is not invertible. Area in the plane is the $n=2$ case of the same sentence. The polar factor $r$ and the factor $4(x^2+y^2)$ above are both this number.</p>
 <p>The inverse function theorem, in undergraduate language, says that if $D\mathbf{f}(\mathbf{a})$ is invertible, then $\mathbf{f}$ itself is invertible on small neighborhoods of $\mathbf{a}$ and of $\mathbf{f}(\mathbf{a})$, and the derivative of the local inverse is the inverse matrix of $D\mathbf{f}(\mathbf{a})$. You do not need the full proof to use the slogan. A nonzero Jacobian determinant is a green light for a local inverse. A zero determinant is a place to slow down. It is not an automatic disaster at every nearby point. In the example above, the determinant vanishes only at the origin. Nearby, $4(x^2+y^2)$ is positive and a local inverse exists.</p>
-<p>Eigenvalues of the Jacobian, when you compute them, are stretch factors of that linear approximation along special directions. They describe $D\mathbf{f}(\mathbf{a})$, not the full nonlinear map. A large eigenvalue says the approximation stretches hard in one direction. It does not say what $\mathbf{f}$ does on the other side of the domain. Read <a href="eigenvalues-plain-language.html">eigenvalues in plain language</a> if "stretch factor" is the foggy half of that sentence.</p>
+<p>Eigenvalues of the Jacobian, when you compute them, are stretch factors of that linear approximation along special directions. They describe $D\mathbf{f}(\mathbf{a})$, not the full nonlinear map. A large eigenvalue says the approximation stretches hard in one direction. It does not say what $\mathbf{f}$ does on the other side of the domain. Read <a href="eigenvalues-plain-language">eigenvalues in plain language</a> if "stretch factor" is the foggy half of that sentence.</p>
 
 <h2>The chain rule is matrix multiplication</h2>
 <p>If you compose maps, you multiply Jacobians, in the order that the chain rule already uses in one variable. A small case is enough to see it. Let $\mathbf{g}(t)=(t,t^2)$, a curve, and let $f(x,y)=x^2+y$, a scalar. The composition is $f(\mathbf{g}(t))=t^2+t^2=2t^2$, whose ordinary derivative is $4t$.</p>
@@ -270,7 +274,7 @@
 
 <h2>Maps that change dimension</h2>
 <p>If $\mathbf{f}:\mathbb{R}^n\to\mathbb{R}^m$, the Jacobian is an $m$ by $n$ matrix. It is still the derivative. It often cannot be square, so it has no single determinant. Rank becomes the useful word. Full rank means the linear approximation hits a subspace of the largest possible dimension. For a scalar function, $m=1$, the Jacobian is a single row, the gradient, and the linear approximation is the tangent line or tangent plane story.</p>
-<p>For a curve $\mathbf{r}(t)$ in space, $n=1$, the Jacobian is a single column $\mathbf{r}'(t)$, the velocity. Nothing here conflicts. The definition specializes cleanly. A surface parametrization $\mathbf{r}(u,v)$ has a $3$ by $2$ Jacobian. Its two columns are $\mathbf{r}_u$ and $\mathbf{r}_v$, and their cross product is the normal that shows up in a surface integral. That cross product is the bridge to <a href="stokes-theorem-intuition.html">Stokes theorem intuition</a>. You do not need Stokes theorem to compute a Jacobian. You do need the columns when a flux integral asks for $d\mathbf{S}$.</p>
+<p>For a curve $\mathbf{r}(t)$ in space, $n=1$, the Jacobian is a single column $\mathbf{r}'(t)$, the velocity. Nothing here conflicts. The definition specializes cleanly. A surface parametrization $\mathbf{r}(u,v)$ has a $3$ by $2$ Jacobian. Its two columns are $\mathbf{r}_u$ and $\mathbf{r}_v$, and their cross product is the normal that shows up in a surface integral. That cross product is the bridge to <a href="stokes-theorem-intuition">Stokes theorem intuition</a>. You do not need Stokes theorem to compute a Jacobian. You do need the columns when a flux integral asks for $d\mathbf{S}$.</p>
 
 <h2>Change of variables in integrals</h2>
 <p>When you rewrite a double or triple integral in new coordinates, you push a region through a map $\mathbf{g}$. Little squares or little boxes in the parameter domain become little parallelograms in space. Their volumes differ by $|\det D\mathbf{g}|$. That factor is the Jacobian determinant, taken in absolute value because the usual integral uses unsigned volume. Forgetting it is the most common computational error after a substitution looks correct on the integrand alone.</p>
@@ -288,14 +292,14 @@
 </ol>
 
 <h2>Practice on the matrix tools</h2>
-<p>Compute every partial by hand before you trust a calculator. The <a href="../calculators/jacobian.html">Jacobian matrix calculator</a> differentiates a short formula in x, y, and z and writes the determinant. The matrix tools still audit a numeric matrix you already wrote down.</p>
-<div class="callout"><strong>Try it.</strong> On the <a href="../calculators/jacobian.html">Jacobian matrix calculator</a>, the map (x^2 − y^2, 2xy) at (1, 0) should print determinant 4. Then on the <a href="../calculators/matrix-2x2.html">2 by 2 matrix calculator</a>, enter that same Jacobian: $a=2$, $b=0$, $c=0$, $d=2$. The determinant should be $4$, and the inverse should be $(1/2)$ times the identity. Then open the <a href="../calculators/eigenvalue-2x2.html">2 by 2 eigenvalue calculator</a> on the same four numbers. Both eigenvalues should be $2$, matching a pure stretch by $2$. For a single partial, hold $y$ fixed at $0$ so $u(x,0)=x^2$, and check the slope at $x=1$ on the <a href="../calculators/numerical-derivative.html">numerical derivative calculator</a>. You should see about $2$, which is the first entry of the first row. The calculator never saw $y$. You held it fixed.</div>
-<p>A cross product of two columns, when the Jacobian is $3$ by $2$, belongs on the <a href="../calculators/vector-ops.html">vector operations calculator</a>. Swap the order of the cross product and the normal flips. That is an orientation choice, not a new derivative.</p>
+<p>Compute every partial by hand before you trust a calculator. The <a href="../calculators/jacobian">Jacobian matrix calculator</a> differentiates a short formula in x, y, and z and writes the determinant. The matrix tools still audit a numeric matrix you already wrote down.</p>
+<div class="callout"><strong>Try it.</strong> On the <a href="../calculators/jacobian">Jacobian matrix calculator</a>, the map (x^2 − y^2, 2xy) at (1, 0) should print determinant 4. Then on the <a href="../calculators/matrix-2x2">2 by 2 matrix calculator</a>, enter that same Jacobian: $a=2$, $b=0$, $c=0$, $d=2$. The determinant should be $4$, and the inverse should be $(1/2)$ times the identity. Then open the <a href="../calculators/eigenvalue-2x2">2 by 2 eigenvalue calculator</a> on the same four numbers. Both eigenvalues should be $2$, matching a pure stretch by $2$. For a single partial, hold $y$ fixed at $0$ so $u(x,0)=x^2$, and check the slope at $x=1$ on the <a href="../calculators/numerical-derivative">numerical derivative calculator</a>. You should see about $2$, which is the first entry of the first row. The calculator never saw $y$. You held it fixed.</div>
+<p>A cross product of two columns, when the Jacobian is $3$ by $2$, belongs on the <a href="../calculators/vector-ops">vector operations calculator</a>. Swap the order of the cross product and the normal flips. That is an orientation choice, not a new derivative.</p>
 <div class="cta-panel">
 <p>After you have written a 2 by 2 Jacobian by hand, compare it with the symbolic calculator, then check its determinant and its stretch factors.</p>
-<a class="btn" href="../calculators/jacobian.html">Open the Jacobian matrix calculator</a>
+<a class="btn" href="../calculators/jacobian">Open the Jacobian matrix calculator</a>
 </div>
-<p>Two gradient rows side by side are the Jacobian of a pair $(f,g)$. They are parallel exactly when that determinant is zero, which is the tangency condition on <a href="lagrange-multipliers-intuition.html">Lagrange multipliers intuition</a>. The multiplier page assumes you can already read a gradient. This page is the place those rows become a matrix.</p>
+<p>Two gradient rows side by side are the Jacobian of a pair $(f,g)$. They are parallel exactly when that determinant is zero, which is the tangency condition on <a href="lagrange-multipliers-intuition">Lagrange multipliers intuition</a>. The multiplier page assumes you can already read a gradient. This page is the place those rows become a matrix.</p>
 
 <h2>Citations and further reading</h2>
 <ul class="source-list">
@@ -326,21 +330,21 @@
 </section>
 <section class="faq-item" id="which-tool">
 <h2>Which calculator should I use with this page?</h2>
-<p>Start with the <a href="../calculators/jacobian.html">Jacobian matrix calculator</a> when the formula is still symbolic. Then use the <a href="../calculators/matrix-2x2.html">2 by 2 matrix calculator</a> for the determinant or the inverse of a matrix you already evaluated, and the <a href="../calculators/eigenvalue-2x2.html">2 by 2 eigenvalue calculator</a> for the stretch factors of the linear approximation. The <a href="../calculators/numerical-derivative.html">numerical derivative calculator</a> can check one partial at a time, on a slice where every other variable is held fixed.</p>
+<p>Start with the <a href="../calculators/jacobian">Jacobian matrix calculator</a> when the formula is still symbolic. Then use the <a href="../calculators/matrix-2x2">2 by 2 matrix calculator</a> for the determinant or the inverse of a matrix you already evaluated, and the <a href="../calculators/eigenvalue-2x2">2 by 2 eigenvalue calculator</a> for the stretch factors of the linear approximation. The <a href="../calculators/numerical-derivative">numerical derivative calculator</a> can check one partial at a time, on a slice where every other variable is held fixed.</p>
 </section>
 
 <div class="related"><h2>Related</h2><ul>
-<li><a href="../calculators/jacobian.html">Jacobian matrix calculator</a></li>
-<li><a href="../calculators/matrix-2x2.html">2 by 2 matrix calculator</a></li>
-<li><a href="../calculators/eigenvalue-2x2.html">2 by 2 eigenvalue calculator</a></li>
-<li><a href="../calculators/numerical-derivative.html">Numerical derivative calculator</a></li>
-<li><a href="eigenvalues-plain-language.html">Eigenvalues in plain language</a></li>
-<li><a href="what-a-derivative-measures.html">What a derivative actually measures</a></li>
-<li><a href="lagrange-multipliers-intuition.html">Lagrange multipliers intuition</a></li>
-<li><a href="stokes-theorem-intuition.html">Stokes theorem intuition</a></li>
-<li><a href="../topics/linear-algebra.html">Linear algebra</a></li>
-<li><a href="../topics/multivariable-vector-calculus.html">Multivariable and vector calculus</a></li>
-<li><a href="../pathways/linear-algebra-first-course.html">Linear algebra first course</a></li>
+<li><a href="../calculators/jacobian">Jacobian matrix calculator</a></li>
+<li><a href="../calculators/matrix-2x2">2 by 2 matrix calculator</a></li>
+<li><a href="../calculators/eigenvalue-2x2">2 by 2 eigenvalue calculator</a></li>
+<li><a href="../calculators/numerical-derivative">Numerical derivative calculator</a></li>
+<li><a href="eigenvalues-plain-language">Eigenvalues in plain language</a></li>
+<li><a href="what-a-derivative-measures">What a derivative actually measures</a></li>
+<li><a href="lagrange-multipliers-intuition">Lagrange multipliers intuition</a></li>
+<li><a href="stokes-theorem-intuition">Stokes theorem intuition</a></li>
+<li><a href="../topics/linear-algebra">Linear algebra</a></li>
+<li><a href="../topics/multivariable-vector-calculus">Multivariable and vector calculus</a></li>
+<li><a href="../pathways/linear-algebra-first-course">Linear algebra first course</a></li>
 <li><a href="./">Explainer study library</a></li>
 <li><a href="../glossary/#jacobian">Glossary: Jacobian</a></li>
 <li><a href="../glossary/#linear-map">Glossary: linear map</a></li>
@@ -351,6 +355,8 @@
 </article>
 </div>
 
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/explainers/eigenvalues-plain-language"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard with handwritten matrices and linear algebra notes." loading="lazy" decoding="async"><span>Eigenvalues in Plain Language, Higher Math Guide</span></a><a class="rr23c" href="/explainers/lagrange-multipliers-intuition"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten equations and curves for constrained optimization." loading="lazy" decoding="async"><span>Lagrange Multipliers Intuition, Higher Math Guide</span></a><a class="rr23c" href="/explainers/stokes-theorem-intuition"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten vector calculus, including integrals and field notes." loading="lazy" decoding="async"><span>Stokes Theorem Intuition, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -444,7 +450,7 @@
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

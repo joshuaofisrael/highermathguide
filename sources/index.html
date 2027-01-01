@@ -68,7 +68,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -89,30 +88,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -142,6 +146,10 @@
 <h1>Sources</h1>
 <p class="lede">Outbound references used across explainers and topic pages. Prefer primary or openly licensed materials when studying. This site’s prose is original; citations are for further reading.</p>
 </header>
+<figure class="article-figure">
+<img src="../images/glossary.webp" srcset="../images/glossary-800.webp 800w, ../images/glossary.webp 1280w" sizes="(max-width: 760px) 100vw, 720px" width="1280" height="720" alt="An open mathematics textbook, notes, and coffee on a study desk." class="crop-2" loading="lazy" decoding="async">
+<figcaption>The book on the desk is the point of this page. A citation should land on a section you can open, not on a slogan. <a class="src" href="../image-policy/">Source</a></figcaption>
+</figure>
 <div class="article-body">
 <h2>Open courseware and texts</h2>
 <ul class="source-list">
@@ -158,6 +166,40 @@
 <li><a href="https://tutorial.math.lamar.edu/" rel="noopener">Paul’s Online Math Notes</a></li>
 <li><a href="https://www.khanacademy.org/math" rel="noopener">Khan Academy Mathematics</a></li>
 </ul>
+<h2>Sections named on the calculator pages</h2>
+<p>Every calculator page states a derivation, the assumptions, and the failure cases. Where a method has a name, the page cites a section below. These links were checked on 6 December 2026.</p>
+<ul class="source-list">
+<li><a href="https://openstax.org/books/intermediate-algebra-2e/pages/9-3-solve-quadratic-equations-using-the-quadratic-formula" rel="noopener">OpenStax Intermediate Algebra, second edition, the quadratic formula</a></li>
+<li><a href="https://openstax.org/books/college-algebra-2e/pages/9-5-counting-principles" rel="noopener">OpenStax College Algebra, second edition, counting principles</a></li>
+<li><a href="https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution" rel="noopener">OpenStax Introductory Statistics, second edition, the binomial distribution</a></li>
+<li><a href="https://openstax.org/books/introductory-statistics-2e/pages/6-1-the-standard-normal-distribution" rel="noopener">OpenStax Introductory Statistics, second edition, the standard normal distribution</a></li>
+<li><a href="https://openstax.org/books/introductory-statistics-2e/pages/6-2-using-the-normal-distribution" rel="noopener">OpenStax Introductory Statistics, second edition, using the normal distribution</a></li>
+<li><a href="https://openstax.org/books/calculus-volume-1/pages/2-2-the-limit-of-a-function" rel="noopener">OpenStax Calculus Volume 1, the limit of a function</a></li>
+<li><a href="https://openstax.org/books/calculus-volume-1/pages/2-5-the-precise-definition-of-a-limit" rel="noopener">OpenStax Calculus Volume 1, the precise definition of a limit</a></li>
+<li><a href="https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative" rel="noopener">OpenStax Calculus Volume 1, defining the derivative</a></li>
+<li><a href="https://openstax.org/books/calculus-volume-1/pages/5-1-approximating-areas" rel="noopener">OpenStax Calculus Volume 1, approximating areas</a></li>
+<li><a href="https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral" rel="noopener">OpenStax Calculus Volume 1, the definite integral</a></li>
+<li><a href="https://openstax.org/books/calculus-volume-2/pages/3-4-partial-fractions" rel="noopener">OpenStax Calculus Volume 2, partial fractions</a></li>
+<li><a href="https://openstax.org/books/calculus-volume-2/pages/5-1-sequences" rel="noopener">OpenStax Calculus Volume 2, sequences</a></li>
+<li><a href="https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series" rel="noopener">OpenStax Calculus Volume 2, infinite series</a></li>
+<li><a href="https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series" rel="noopener">OpenStax Calculus Volume 2, Taylor and Maclaurin series</a></li>
+<li><a href="https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product" rel="noopener">OpenStax Calculus Volume 3, the dot product</a></li>
+<li><a href="https://openstax.org/books/calculus-volume-3/pages/2-4-the-cross-product" rel="noopener">OpenStax Calculus Volume 3, the cross product</a></li>
+<li><a href="https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient" rel="noopener">OpenStax Calculus Volume 3, directional derivatives and the gradient</a></li>
+<li><a href="https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl" rel="noopener">OpenStax Calculus Volume 3, divergence and curl</a></li>
+<li><a href="https://tutorial.math.lamar.edu/Classes/CalcI/DefnOfLimit.aspx" rel="noopener">Paul Dawkins, Online Math Notes, the definition of the limit</a></li>
+<li><a href="https://tutorial.math.lamar.edu/Classes/CalcI/DefnOfDerivative.aspx" rel="noopener">Paul Dawkins, Online Math Notes, the definition of the derivative</a></li>
+<li><a href="https://tutorial.math.lamar.edu/Classes/CalcII/TaylorSeries.aspx" rel="noopener">Paul Dawkins, Online Math Notes, Taylor series</a></li>
+<li><a href="https://tutorial.math.lamar.edu/Classes/CalcII/PartialFractions.aspx" rel="noopener">Paul Dawkins, Online Math Notes, partial fractions</a></li>
+<li><a href="https://tutorial.math.lamar.edu/Classes/CalcIII/DirectionalDeriv.aspx" rel="noopener">Paul Dawkins, Online Math Notes, directional derivatives</a></li>
+<li><a href="https://tutorial.math.lamar.edu/Classes/CalcIII/CurlDivergence.aspx" rel="noopener">Paul Dawkins, Online Math Notes, curl and divergence</a></li>
+<li><a href="https://tutorial.math.lamar.edu/Classes/DE/IntroSecondOrder.aspx" rel="noopener">Paul Dawkins, Online Math Notes, introduction to second order equations</a></li>
+<li><a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" rel="noopener">MIT OpenCourseWare 18.06</a></li>
+<li><a href="https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/" rel="noopener">MIT OpenCourseWare 18.03</a></li>
+<li><a href="https://hefferon.net/linearalgebra/" rel="noopener">Jim Hefferon, Linear Algebra</a></li>
+<li><a href="https://math.mit.edu/~gs/linearalgebra/" rel="noopener">Gilbert Strang, linear algebra notes</a></li>
+</ul>
+<p>The normal calculator also names Abramowitz and Stegun, Handbook of Mathematical Functions, formula 7.1.26, for the error function approximation already described on that page. No separate web address for that handbook was added here.</p>
 <h2>Analysis and deeper reading</h2>
 <ul class="source-list">
 <li>Abbott, <em>Understanding Analysis</em> (Springer). <a href="https://link.springer.com/book/10.1007/978-1-4939-2712-8" rel="noopener">Springer</a></li>
@@ -167,28 +209,36 @@
 <ul class="source-list">
 <li><a href="https://www.3blue1brown.com/" rel="noopener">3Blue1Brown</a>, Essence of calculus and linear algebra</li>
 </ul>
-<p>The <a href="../calculators/gram-schmidt.html">Gram Schmidt calculator</a> and the <a href="../calculators/lu-decomposition.html">LU decomposition calculator</a> cite Strang and MIT 18.06. The <a href="../calculators/jacobian.html">Jacobian matrix calculator</a> cites OpenStax Calculus Volume 3, MIT 18.02SC, and the same linear algebra notes.</p>
-<p>The <a href="../explainers/inner-product-spaces.html">inner product spaces</a> explainer cites Hefferon, Treil, and the MIT 18.06 notes on positive definite matrices and complex inner products. Checked 20 November 2026.</p>
+<p>The <a href="../calculators/gram-schmidt">Gram Schmidt calculator</a> and the <a href="../calculators/lu-decomposition">LU decomposition calculator</a> cite Strang and MIT 18.06. The <a href="../calculators/jacobian">Jacobian matrix calculator</a> cites OpenStax Calculus Volume 3, MIT 18.02SC, and the same linear algebra notes.</p>
+<p>The <a href="../explainers/inner-product-spaces">inner product spaces</a> explainer cites Hefferon, Treil, and the MIT 18.06 notes on positive definite matrices and complex inner products. Checked 20 November 2026.</p>
 <h2>Proof assistants</h2>
 <ul class="source-list">
 <li><a href="https://lean-lang.org/doc/reference/latest/" rel="noopener">Lean language reference</a>, including the overview and the kernel section of elaboration and compilation. The kernel checks proof terms. Tactics build those terms. Checked 21 November 2026.</li>
 <li><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Even.html" rel="noopener">mathlib, squares and even elements</a>. Even a means there exists an r with a = r + r. The theorem Even.add assumes commutative addition. Checked 21 November 2026.</li>
 <li><a href="https://axiommath.ai/research/the-enormous-theorem-formalized/" rel="noopener">Axiom, Formalizing the Enormous Theorem, 26 October 2026</a>. Cited as Axiom's claim that it formalized the classification of finite simple groups in Lean, including Axiom's figure of approximately 43.1 million lines and Axiom's split between a human reading of the statement and Lean's check of the deductions. This site has not rerun that development.</li>
 </ul>
-<p>The <a href="../explainers/computer-checked-proofs.html">computer checked proofs</a> explainer uses these three. Checked 21 November 2026.</p>
+<p>The <a href="../explainers/computer-checked-proofs">computer checked proofs</a> explainer uses these three. Checked 21 November 2026.</p>
 <p>Last reviewed: 21 November 2026.</p>
 <h2>Explainers that cite these sources</h2>
 <ul class="source-list">
-<li><a href="../explainers/implicit-differentiation-intuition.html">Implicit differentiation intuition</a></li>
-<li><a href="../explainers/jacobian-matrices-plain-language.html">Jacobian matrices in plain language</a></li>
-<li><a href="../explainers/convergence-tests-series.html">Convergence tests for series</a></li>
-<li><a href="../explainers/lagrange-multipliers-intuition.html">Lagrange multipliers intuition</a></li>
-<li><a href="../explainers/stokes-theorem-intuition.html">Stokes theorem intuition</a></li>
-<li><a href="../explainers/partial-fractions-intuition.html">Partial fractions intuition</a></li>
-<li><a href="../explainers/inner-product-spaces.html">Inner product spaces</a></li>
-<li><a href="../explainers/computer-checked-proofs.html">What a computer checked proof actually proves</a></li>
+<li><a href="../explainers/implicit-differentiation-intuition">Implicit differentiation intuition</a></li>
+<li><a href="../explainers/jacobian-matrices-plain-language">Jacobian matrices in plain language</a></li>
+<li><a href="../explainers/convergence-tests-series">Convergence tests for series</a></li>
+<li><a href="../explainers/lagrange-multipliers-intuition">Lagrange multipliers intuition</a></li>
+<li><a href="../explainers/stokes-theorem-intuition">Stokes theorem intuition</a></li>
+<li><a href="../explainers/partial-fractions-intuition">Partial fractions intuition</a></li>
+<li><a href="../explainers/inner-product-spaces">Inner product spaces</a></li>
+<li><a href="../explainers/computer-checked-proofs">What a computer checked proof actually proves</a></li>
 <li><a href="../explainers/">All explainers</a></li>
 </ul>
+
+<h2>How to use this list</h2>
+<p>OpenStax Calculus is a free textbook in three volumes, and the links above go to the book, not to a store. Volume 1 is the single variable course through applications. Section 4.7 is applied optimization, including the garden with 100 feet of wire. Section 4.8 is L'Hôpital's rule. Sections 6.2 and 6.3 are volumes by slicing, disks, washers, and shells. Volume 2 continues into techniques of integration. Section 3.1 is integration by parts. Volume 3 is several variables. Section 4.3 is partial derivatives, including the limit definition and Theorem 4.5 on mixed partials. When one of our pages depends on a particular statement, it links the section. Use that section link, not this index, when you want the book's wording.</p>
+<p>MIT OpenCourseWare is the lecture and problem set layer around the same ideas. The five course pages already listed are the ones this site points at: 18.01SC single variable calculus from fall 2010, 18.02SC multivariable calculus from fall 2010, 18.06 linear algebra from spring 2010, 18.03 differential equations from spring 2010, and 18.100A real analysis from fall 2020. Use them when you want a full assignment, not a single worked limit. The notes there belong to those courses. They are not our prose.</p>
+<p>Hefferon, Treil, and the 18.06 materials are the linear algebra references the longer algebra explainers cite. If a page names a theorem number in Hefferon, that number belongs to the edition linked from that page. Another printing can move it. Paul's Online Math Notes are the computational backup: more integrals in a homework style, after you have the hypothesis from OpenStax. They are not a replacement for that hypothesis.</p>
+<p>OpenIntro Statistics is the data book for the probability pillar. The visual series from 3Blue1Brown is listed because some readers get the picture before the sentence. It is not a citation for a theorem's hypotheses. Abbott, Understanding Analysis, is the deeper book for the proofs pillar. We link the publisher page. We do not copy its exercises.</p>
+<p>The proof assistant links are used by one explainer, the page on computer checked proofs, and that page says what it did not rerun. If you are not on that page, you do not need those three links.</p>
+<p>To check a sentence you do not trust, open the explainer's source link and find the definition, not the exercises. Compare the hypothesis. Then differentiate our example yourself. If both match, the sentence is in good shape. If the hypothesis is missing on our page, that is a correction, and the <a href="../contact/">contact form</a> is how to send it. The <a href="../editorial/">editorial policy</a> says what happens to that note.</p>
 <p>See also the <a href="../disclaimer/">disclaimer</a>, <a href="../about/">About</a>, and <a href="../contact/">contact form</a>.</p>
 </div>
 </div>
@@ -286,7 +336,7 @@
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

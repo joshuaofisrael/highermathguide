@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What Does a Determinant Mean Geometrically? Higher Math Guide</title>
 <meta name="description" content="The determinant measures how a matrix scales area and volume: worked 2 by 2 examples, what the sign means, why zero means no inverse, and the link to Jacobians.">
-<link rel="canonical" href="https://highermathguide.com/explainers/determinant-geometric-meaning.html">
+<link rel="canonical" href="https://highermathguide.com/explainers/determinant-geometric-meaning">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="What Does a Determinant Mean Geometrically? Higher Math Guide">
 <meta property="og:description" content="The determinant measures how a matrix scales area and volume: worked 2 by 2 examples, what the sign means, why zero means no inverse, and the link to Jacobians.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/determinant-geometric-meaning.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/determinant-geometric-meaning">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/determinant-geometric-meaning-desk.webp">
 <meta property="og:image:width" content="1280">
@@ -31,7 +31,7 @@
   "@type": "Article",
   "headline": "What does a determinant mean geometrically?",
   "description": "The determinant measures how a matrix scales area and volume: worked 2 by 2 examples, what the sign means, why zero means no inverse, and the link to Jacobians.",
-  "url": "https://highermathguide.com/explainers/determinant-geometric-meaning.html",
+  "url": "https://highermathguide.com/explainers/determinant-geometric-meaning",
   "author": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -63,7 +63,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "url": "https://highermathguide.com/explainers/determinant-geometric-meaning.html",
+  "url": "https://highermathguide.com/explainers/determinant-geometric-meaning",
   "publisher": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -114,7 +114,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/explainers/determinant-geometric-meaning.html#breadcrumb",
+  "@id": "https://highermathguide.com/explainers/determinant-geometric-meaning#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -132,7 +132,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "What does a determinant mean geometrically?",
-      "item": "https://highermathguide.com/explainers/determinant-geometric-meaning.html"
+      "item": "https://highermathguide.com/explainers/determinant-geometric-meaning"
     }
   ]
 }
@@ -142,7 +142,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -163,30 +162,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -219,7 +223,7 @@
 </header>
 <figure class="article-photo">
 <img src="../images/determinant-geometric-meaning-desk.webp" alt="An open blank notebook, a calculator, a pen and a small potted plant on a wooden desk in warm light" width="1280" height="720" loading="lazy" decoding="async">
-<figcaption>Illustrative AI generated photo <a class="src" href="../image-policy/">Source</a></figcaption>
+<figcaption><a class="src" href="../image-policy/">Source</a></figcaption>
 </figure>
 <div class="article-body">
 
@@ -283,8 +287,8 @@ The two answers agree. Every square of area $1$ in the plane is sent to a parall
 <p>The same picture explains why determinants multiply. Doing $B$ and then $A$ scales volume by $|\det B|$ and then by $|\det A|$, and the combined map is $AB$. The book uses exactly this argument to show $|\det(AB)| = |\det A|\,|\det B|$. The MIT 18.06 lecture on properties of determinants builds the subject from the same short list of rules.</p>
 
 <h2>Where this shows up next</h2>
-<p>The volume scaling idea is what makes the Jacobian determinant work. Interactive Linear Algebra calls the determinant and volume link a crucial ingredient in the change of variables formula in multivariable calculus: near a point, a smooth map acts like its Jacobian matrix, so it scales tiny areas by the absolute value of the Jacobian determinant. See <a href="jacobian-matrices-plain-language.html">Jacobian matrices in plain language</a>.</p>
-<p>Eigenvalues use the zero case. Solving $\det(A-\lambda I)=0$ asks for the values of $\lambda$ that make $A-\lambda I$ flatten space, so that some nonzero vector is sent to zero. That vector is an eigenvector. Read <a href="eigenvalues-plain-language.html">eigenvalues in plain language</a> with this picture in mind.</p>
+<p>The volume scaling idea is what makes the Jacobian determinant work. Interactive Linear Algebra calls the determinant and volume link a crucial ingredient in the change of variables formula in multivariable calculus: near a point, a smooth map acts like its Jacobian matrix, so it scales tiny areas by the absolute value of the Jacobian determinant. See <a href="jacobian-matrices-plain-language">Jacobian matrices in plain language</a>.</p>
+<p>Eigenvalues use the zero case. Solving $\det(A-\lambda I)=0$ asks for the values of $\lambda$ that make $A-\lambda I$ flatten space, so that some nonzero vector is sent to zero. That vector is an eigenvector. Read <a href="eigenvalues-plain-language">eigenvalues in plain language</a> with this picture in mind.</p>
 
 <h2>Checkpoints</h2>
 <ol>
@@ -305,17 +309,17 @@ The two answers agree. Every square of area $1$ in the plane is sent to a parall
 
 <h2>Related reading</h2>
 <ul>
-<li><a href="../topics/linear-algebra.html">Linear algebra topic map</a>, which has a short determinant section and a study order</li>
-<li><a href="../pathways/linear-algebra-first-course.html">Linear algebra first course pathway</a></li>
-<li><a href="eigenvalues-plain-language.html">Eigenvalues in plain language</a></li>
-<li><a href="change-of-basis.html">Change of basis explained</a>, where a nonzero determinant is exactly why the change of basis matrix has an inverse</li>
-<li><a href="jacobian-matrices-plain-language.html">Jacobian matrices in plain language</a></li>
-<li><a href="row-reduction-rref-intuition.html">Row reduction (RREF) intuition</a></li>
+<li><a href="../topics/linear-algebra">Linear algebra topic map</a>, which has a short determinant section and a study order</li>
+<li><a href="../pathways/linear-algebra-first-course">Linear algebra first course pathway</a></li>
+<li><a href="eigenvalues-plain-language">Eigenvalues in plain language</a></li>
+<li><a href="change-of-basis">Change of basis explained</a>, where a nonzero determinant is exactly why the change of basis matrix has an inverse</li>
+<li><a href="jacobian-matrices-plain-language">Jacobian matrices in plain language</a></li>
+<li><a href="row-reduction-rref-intuition">Row reduction (RREF) intuition</a></li>
 <li><a href="../glossary/#determinant">Glossary: determinant</a>, <a href="./">all explainers</a> and the <a href="../sources/">sources</a> page</li>
 </ul>
 
 <h2>Related tools</h2>
-<p>The <a href="../calculators/matrix-2x2.html">2 by 2 matrix calculator</a> and the <a href="../calculators/matrix-3x3.html">3 by 3 matrix calculator</a> compute determinants, so you can check the worked examples above. Predict the sign and size first, then type the entries. The <a href="../calculators/jacobian.html">Jacobian calculator</a> is the next step when the map is not linear.</p>
+<p>The <a href="../calculators/matrix-2x2">2 by 2 matrix calculator</a> and the <a href="../calculators/matrix-3x3">3 by 3 matrix calculator</a> compute determinants, so you can check the worked examples above. Predict the sign and size first, then type the entries. The <a href="../calculators/jacobian">Jacobian calculator</a> is the next step when the map is not linear.</p>
 
 <h2>Sources</h2>
 <ul>
@@ -347,6 +351,8 @@ The two answers agree. Every square of area $1$ in the plane is sent to a parall
 </div>
 </article>
 </div>
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/explainers/change-of-basis"><img src="/images/change-of-basis-two-maps.webp" width="320" height="180" alt="Two printed copies of the same coloured map at different angles on a table" loading="lazy" decoding="async"><span>Change of Basis Explained, Higher Math Guide</span></a><a class="rr23c" href="/explainers/eigenvalues-plain-language"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard with handwritten matrices and linear algebra notes." loading="lazy" decoding="async"><span>Eigenvalues in Plain Language, Higher Math Guide</span></a><a class="rr23c" href="/explainers/jacobian-matrices-plain-language"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten matrices used to introduce the Jacobian." loading="lazy" decoding="async"><span>Jacobian Matrices in Plain Language, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -440,7 +446,7 @@ The two answers agree. Every square of area $1$ in the plane is sent to a parall
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

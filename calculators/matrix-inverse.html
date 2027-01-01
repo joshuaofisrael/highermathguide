@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrix Inverse Calculator with Steps, Higher Math Guide</title>
+<meta name="description" content="Matrix inverse calculator with steps. Determinant and adjugate for 2 by 2 and 3 by 3 matrices, with exact fractions.">
+<link rel="canonical" href="https://highermathguide.com/calculators/matrix-inverse">
+<meta name="theme-color" content="#2f4a7a">
+<meta property="og:title" content="Matrix Inverse Calculator with Steps, Higher Math Guide">
+<meta property="og:description" content="Matrix inverse calculator with steps. Determinant and adjugate for 2 by 2 and 3 by 3 matrices, with exact fractions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://highermathguide.com/calculators/matrix-inverse">
+<meta property="og:site_name" content="Higher Math Guide">
+<meta property="og:image" content="https://highermathguide.com/images/calculators.webp">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="A calculator on a wooden desk beside handwritten arithmetic.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Matrix Inverse Calculator with Steps, Higher Math Guide">
+<meta name="twitter:description" content="Matrix inverse calculator with steps. Determinant and adjugate for 2 by 2 and 3 by 3 matrices, with exact fractions.">
+<meta name="twitter:image" content="https://highermathguide.com/images/calculators.webp">
+<meta name="twitter:image:alt" content="A calculator on a wooden desk beside handwritten arithmetic.">
+<link rel="stylesheet" href="../css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://highermathguide.com/calculators/matrix-inverse#webpage",
+      "name": "Matrix Inverse Calculator",
+      "description": "Matrix inverse calculator with steps. Determinant and adjugate for 2 by 2 and 3 by 3 matrices, with exact fractions.",
+      "url": "https://highermathguide.com/calculators/matrix-inverse",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Higher Math Guide",
+        "url": "https://highermathguide.com/",
+        "publisher": {
+          "@id": "https://highermathguide.com/#organization"
+        }
+      },
+      "publisher": {
+        "@id": "https://highermathguide.com/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://highermathguide.com/calculators/matrix-inverse#faq",
+      "url": "https://highermathguide.com/calculators/matrix-inverse",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does a matrix inverse calculator with steps show?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It finds A inverse for a 2 by 2 or a 3 by 3 matrix. The page computes the determinant, builds the adjugate, and divides when the determinant is not zero. Each step is written with exact fractions, and the product of A with A inverse is checked against the identity."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you find the inverse of a 2 by 2 matrix?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Write A as [[a, b], [c, d]]. The determinant is ad minus bc. If that number is not zero, A inverse is 1 over the determinant times [[d, minus b], [minus c, a]]. Each of those four entries is divided by the determinant."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you find the inverse of a 3 by 3 matrix?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Compute the determinant by cofactor expansion. Form the matrix of minors, apply the sign pattern to get the cofactor matrix, and transpose that matrix to get the adjugate. If the determinant is not zero, divide the adjugate by the determinant. That quotient is A inverse."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a determinant of zero mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A determinant of zero means the matrix is singular. The columns are linearly dependent, so the linear map collapses volume and cannot be undone. No inverse exists."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the adjugate of a matrix?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A cofactor is one signed minor. The cofactor matrix lists those signed minors. The adjugate is the transpose of the cofactor matrix, not the transpose of A. Divide the adjugate by the determinant to get A inverse."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I check that an inverse is correct?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply the original matrix by the proposed inverse. The product should be the identity: ones on the diagonal and zeros in every other entry. This page does that multiplication with the same exact fractions."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://highermathguide.com/#organization",
+      "name": "Higher Math Guide",
+      "url": "https://highermathguide.com/",
+      "brand": {
+        "@type": "Brand",
+        "@id": "https://highermathguide.com/#site",
+        "name": "Higher Math Guide"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://highermathguide.com/calculators/matrix-inverse#app",
+      "name": "Matrix Inverse Calculator",
+      "url": "https://highermathguide.com/calculators/matrix-inverse",
+      "description": "Matrix inverse calculator with steps. Determinant and adjugate for 2 by 2 and 3 by 3 matrices, with exact fractions.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Organization",
+        "@id": "https://highermathguide.com/#organization",
+        "name": "Higher Math Guide",
+        "url": "https://highermathguide.com/"
+      },
+      "publisher": {
+        "@id": "https://highermathguide.com/#organization"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://highermathguide.com/calculators/matrix-inverse#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://highermathguide.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculators",
+      "item": "https://highermathguide.com/calculators/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Matrix inverse calculator",
+      "item": "https://highermathguide.com/calculators/matrix-inverse"
+    }
+  ]
+}
+</script>
+<script>
+/* hmg-consent */
+(function () {
+  var KEY = "hmg-consent";
+  var ID = "G-9MKRPRJMF5";
+  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  function read() {
+    try {
+      var value = localStorage.getItem(KEY) || "";
+      return value === "granted" || value === "denied" ? value : "";
+    } catch (err) {
+      return "";
+    }
+  }
+  function signals(value) {
+    return {
+      ad_storage: value,
+      ad_user_data: value,
+      ad_personalization: value,
+      analytics_storage: value
+    };
+  }
+  var stored = read();
+  var defaults = signals("denied");
+  if (!stored) defaults.wait_for_update = 500;
+  gtag("consent", "default", defaults);
+  function loadGa() {
+    if (document.getElementById("hmg-gtag")) return;
+    var tag = document.createElement("script");
+    tag.id = "hmg-gtag";
+    tag.async = true;
+    tag.src = SRC;
+    document.head.appendChild(tag);
+    gtag("js", new Date());
+    gtag("config", ID);
+  }
+  window.hmgSetConsent = function (choice) {
+    var next = choice === "granted" ? "granted" : "denied";
+    try { localStorage.setItem(KEY, next); } catch (err) {}
+    gtag("consent", "update", signals(next));
+    if (next === "granted") loadGa();
+    return next;
+  };
+  window.hmgConsent = function () { return read(); };
+  if (stored === "granted") window.hmgSetConsent("granted");
+})();
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="logo" href="../">Higher <span>Math</span> Guide</a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="site-nav" id="site-nav" aria-label="Primary">
+<ul>
+<li><a href="../">Home</a></li>
+<li><a href="../topics/">Topics</a></li>
+<li><a href="../explainers/">Explainers</a></li>
+<li><a href="../glossary/">Glossary</a></li>
+<li><a href="../pathways/">Pathways</a></li>
+<li><a href="../calculators/" aria-current="page">Calculators</a></li>
+<li><a href="../about/">About</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contact/" class="nav-cta">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+
+<div class="wrap">
+<article class="narrow">
+<nav class="article-meta" aria-label="Breadcrumb">
+<a href="../">Home</a>
+ · <a href="../calculators/">Calculators</a>
+ · <span aria-current="page">Matrix inverse calculator</span>
+</nav>
+<header class="hero" style="border:none;margin:0;padding-bottom:0.5rem">
+<p class="section-kicker">Exact fractions</p>
+<h1>Matrix inverse calculator</h1>
+<p class="byline">By the Higher Math Guide editorial team. Last reviewed: 31 December 2026.</p>
+<p class="article-meta">Calculator · Runs offline in your browser · Educational only · Updated 31 Dec 2026</p>
+</header>
+<p class="edu-note">Educational tool; results are estimates for learning, verify with your textbook or instructor.</p>
+<figure class="page-banner is-slim">
+<img src="../images/calculators.webp" srcset="../images/calculators-800.webp 800w, ../images/calculators.webp 1280w" sizes="(max-width: 760px) 100vw, 720px" width="1280" height="720" alt="A calculator on a wooden desk beside handwritten arithmetic." class="crop-5" loading="lazy" decoding="async">
+<figcaption>A calculator on a wooden desk, kept beside the inverse arithmetic. <a class="src" href="../image-policy/">Source</a></figcaption>
+</figure>
+<div class="article-body">
+<p>This page is a matrix inverse calculator with steps. It finds A inverse for a square matrix of size 2 by 2 or 3 by 3. Each entry can be an integer, a decimal, or a simple fraction such as 3/4. The arithmetic stays exact: every result is a reduced fraction. An inverse exists when the determinant is not zero. The determinant is the signed volume scale of the linear map. If that number is zero, the matrix is singular and no matrix undoes it.</p>
+<p>For a 2 by 2 matrix the determinant is ad minus bc. Swap the diagonal entries, change the signs of the other two, and divide by the determinant. For a 3 by 3 matrix the same idea uses the adjugate. Build the matrix of minors, apply the cofactor signs, and transpose that cofactor matrix. The adjugate divided by the determinant is A inverse. The page then multiplies A by A inverse and checks for the identity.</p>
+<p>The boxes open on the 2 by 2 matrix [[1, 2], [3, 4]]. The determinant is −2 and A inverse is [[−2, 1], [3/2, −1/2]]. The same writeup is printed below, so you can read it with scripts turned off. For products of two 2 by 2 matrices, use the <a href="matrix-2x2">2 by 2 matrix calculator</a>. For a dedicated 3 by 3 determinant page, use the <a href="matrix-3x3">3 by 3 matrix calculator</a>. To row reduce a matrix and solve a linear system, use the <a href="rref">reduced row echelon form calculator</a>.</p>
+<p>The volume meaning of the determinant is on <a href="../explainers/determinant-geometric-meaning">what a determinant means geometrically</a>. The course map is <a href="../topics/linear-algebra">linear algebra</a>.</p>
+</div>
+
+<form class="calc-panel wide" id="inv-form" style="margin:1.5rem 0;max-width:40rem" autocomplete="off">
+<div class="field-row">
+<label for="inv-size">Size
+<select id="inv-size">
+<option value="2" selected>2 by 2</option>
+<option value="3">3 by 3</option>
+</select>
+</label>
+</div>
+<div class="matrix-block">
+<h3>Matrix A</h3>
+<div class="calc-grid cols-2" id="inv-grid"></div>
+</div>
+<p class="calc-hint">Integers, decimals, and fractions such as 3/4 or −2/5. A decimal is read as an exact fraction of a power of ten, so 0.5 is 1/2.</p>
+<div class="calc-actions">
+<button type="submit" class="btn" id="inv-compute">Compute</button>
+<button type="button" class="btn btn-secondary" id="inv-clear">Clear</button>
+</div>
+<p class="calc-error" id="inv-error" role="alert"></p>
+<div class="calc-result" id="inv-result" role="status" aria-live="polite">
+<div class="amount" id="inv-amount"></div>
+<div class="detail steps" id="inv-detail"></div>
+</div>
+</form>
+
+<div class="article-body">
+<h2>What A inverse is</h2>
+<p>A inverse is the matrix that undoes A. The product of A with A inverse is the identity: ones on the diagonal and zeros everywhere else. Only a square matrix can have an inverse, and only when that square matrix has full rank. The determinant test is the same fact in one number. A nonzero determinant means the columns are linearly independent, the map does not flatten space, and one matrix brings every output back to its input.</p>
+<p>The formula used here is A inverse equals 1 over the determinant times the adjugate. For a 2 by 2 matrix the adjugate is the swapped and signed array [[d, minus b], [minus c, a]]. For a 3 by 3 matrix you first compute nine minors. Each minor is the determinant of the 2 by 2 block left after deleting one row and one column. The cofactor attaches a plus or a minus from the checkerboard of signs. Transposing the cofactor matrix gives the adjugate. That transpose is of the cofactor matrix, not of A.</p>
+<p>Elimination is a second route to the same inverse: row reduce the block [A I] until the left side is the identity, and the right side is A inverse. This page uses the determinant and adjugate route so the steps match a typical homework writeup. If the assignment is the cleared matrix and the free variables rather than A inverse, stay on the reduced row echelon form calculator.</p>
+<p>Type 1/3 when you mean one third. The decimal 0.333 is 333/1000, which is not 1/3. Dropping a cofactor sign, transposing A instead of the cofactor matrix, and dividing before you transpose are the usual places a hand calculation goes wrong.</p>
+
+<h2>A fully worked example</h2>
+<p>Let A have rows (1, 2) and (3, 4). That is the matrix already filled in above. The determinant is −2, so the matrix is invertible. A inverse has rows (−2, 1) and (3/2, −1/2). The product with A is the identity. The steps below are written in the page, so you can read them with scripts turned off.</p>
+<pre id="worked-static" style="white-space:pre-wrap;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:1rem;font-size:0.92rem;line-height:1.5;margin:1rem 0">This is a 2 by 2 inverse.
+A is
+Row 1: 1, 2
+Row 2: 3, 4
+
+Write A as [[a₁₁, a₁₂], [a₂₁, a₂₂]], so a = 1, b = 2, c = 3, d = 4.
+The determinant of a 2 by 2 matrix is ad minus bc.
+ad = (1)(4) = 4.
+bc = (2)(3) = 6.
+det(A) = 4 − 6 = −2.
+
+A inverse is (1/det(A)) times [[d, −b], [−c, a]].
+d = 4.
+−b = −2.
+−c = −3.
+a = 1.
+The swapped and signed matrix is [[4, −2], [−3, 1]].
+Each of those four entries is divided by det(A) = −2.
+A inverse row 1, column 1 = 4 / −2 = −2.
+A inverse row 1, column 2 = −2 / −2 = 1.
+A inverse row 2, column 1 = −3 / −2 = 3/2.
+A inverse row 2, column 2 = 1 / −2 = −1/2.
+A inverse is
+Row 1: −2, 1
+Row 2: 3/2, −1/2
+
+Check: A times A inverse. Each entry is a row of A dotted with a column of A inverse.
+Row 1, column 1: (1)(−2) + (2)(3/2) = 1.
+Row 1, column 2: (1)(1) + (2)(−1/2) = 0.
+Row 2, column 1: (3)(−2) + (4)(3/2) = 0.
+Row 2, column 2: (3)(1) + (4)(−1/2) = 1.
+
+Row 1: 1, 0
+Row 2: 0, 1
+The product is the identity.
+</pre>
+
+<h2>Common mistakes</h2>
+<p>The first mistake is dividing by a determinant of zero. If ad minus bc is 0, stop. There is no inverse, and a fraction with denominator 0 is not a matrix. Rows (1, 2) and (2, 4) are the usual 2 by 2 example: the second row is twice the first.</p>
+<p>The second mistake, on a 2 by 2 matrix, is swapping the wrong pair. Swap a and d. Change the signs of b and c. Leaving the signs alone, or swapping b and c instead, produces a matrix whose product with A is not the identity.</p>
+<p>The third mistake, on a 3 by 3 matrix, is forgetting to transpose. The inverse uses the adjugate, which is the transpose of the cofactor matrix. Dividing the cofactor matrix itself by the determinant usually fails the identity check, even when every minor was correct.</p>
+<p>The fourth mistake is rounding too early. An entry such as 3/2 should stay 3/2. A decimal 1.5 is fine as an input, because the page reads 1.5 as 3/2, but a rounded intermediate can make the identity check miss by a little and hide a real error.</p>
+
+<h2>Related reading</h2>
+<p>Determinants and linear maps live on the <a href="../topics/linear-algebra">linear algebra</a> pillar and in the glossary entries for <a href="../glossary/#determinant">determinant</a> and <a href="../glossary/#matrix">matrix</a>. A study order is the <a href="../pathways/linear-algebra-first-course">linear algebra first course</a> pathway.</p>
+<p>The geometric reading of a zero determinant is on <a href="../explainers/determinant-geometric-meaning">what a determinant means geometrically</a>. The shorter 2 by 2 toolkit is the <a href="matrix-2x2">2 by 2 matrix calculator</a>. Cofactor expansion written for one size only is the <a href="matrix-3x3">3 by 3 matrix calculator</a>. If the assignment is elimination rather than the adjugate, use the <a href="rref">reduced row echelon form calculator</a>.</p>
+<div class="callout warning"><strong>Disclaimer.</strong> Educational estimate only. This page is not a computer algebra system and not a proof. See the <a href="../disclaimer/">site disclaimer</a> and the <a href="../faq/#calculators">FAQ on calculators versus understanding</a>.</div>
+</div>
+
+<h2>Sources</h2>
+<ul class="source-list">
+<li>Gilbert Strang, <em>Introduction to Linear Algebra</em>, fifth edition, Wellesley Cambridge Press, 2016. Matrix multiplication and inverses are Lecture 3 of his 18.06 course. <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-3-multiplication-and-inverse-matrices/" rel="noopener">MIT OpenCourseWare 18.06, Lecture 3</a>, and the book notes at <a href="https://math.mit.edu/~gs/linearalgebra/" rel="noopener">math.mit.edu/~gs/linearalgebra</a>.</li>
+<li>OpenStax, <em>College Algebra 2e</em>, section 7.7, solving systems with inverses, including the 2 by 2 formula from the determinant. <a href="https://openstax.org/books/college-algebra-2e/pages/7-7-solving-systems-with-inverses" rel="noopener">openstax.org</a>.</li>
+</ul>
+<p>Last reviewed: 31 December 2026.</p>
+
+<h2>Common questions</h2>
+<section class="faq-item" id="steps">
+<h2>What does a matrix inverse calculator with steps show?</h2>
+<p>It finds A inverse for a 2 by 2 or a 3 by 3 matrix. The page computes the determinant, builds the adjugate, and divides when the determinant is not zero. Each step is written with exact fractions, and the product of A with A inverse is checked against the identity.</p>
+</section>
+<section class="faq-item" id="two">
+<h2>How do you find the inverse of a 2 by 2 matrix?</h2>
+<p>Write A as [[a, b], [c, d]]. The determinant is ad minus bc. If that number is not zero, A inverse is 1 over the determinant times [[d, minus b], [minus c, a]]. Each of those four entries is divided by the determinant.</p>
+</section>
+<section class="faq-item" id="three">
+<h2>How do you find the inverse of a 3 by 3 matrix?</h2>
+<p>Compute the determinant by cofactor expansion. Form the matrix of minors, apply the sign pattern to get the cofactor matrix, and transpose that matrix to get the adjugate. If the determinant is not zero, divide the adjugate by the determinant. That quotient is A inverse.</p>
+</section>
+<section class="faq-item" id="singular">
+<h2>What does a determinant of zero mean?</h2>
+<p>A determinant of zero means the matrix is singular. The columns are linearly dependent, so the linear map collapses volume and cannot be undone. No inverse exists.</p>
+</section>
+<section class="faq-item" id="adjugate">
+<h2>What is the adjugate of a matrix?</h2>
+<p>A cofactor is one signed minor. The cofactor matrix lists those signed minors. The adjugate is the transpose of the cofactor matrix, not the transpose of A. Divide the adjugate by the determinant to get A inverse.</p>
+</section>
+<section class="faq-item" id="check">
+<h2>How do I check that an inverse is correct?</h2>
+<p>Multiply the original matrix by the proposed inverse. The product should be the identity: ones on the diagonal and zeros in every other entry. This page does that multiplication with the same exact fractions.</p>
+</section>
+<div class="cta-panel">
+<p>Want a tool that matches a new explainer, or a check that a page and a calculator disagree? Write a short note.</p>
+<a class="btn" href="../contact/">Suggest a topic or tool</a>
+</div>
+<div class="related"><h2>Related tools and explainers</h2><ul>
+<li><a href="matrix-2x2">2 by 2 matrix calculator</a></li>
+<li><a href="matrix-3x3">3 by 3 matrix calculator</a></li>
+<li><a href="rref">Reduced row echelon form calculator</a></li>
+<li><a href="../topics/linear-algebra">Linear algebra</a></li>
+<li><a href="../explainers/determinant-geometric-meaning">What a determinant means geometrically</a></li>
+</ul></div>
+</article>
+</div>
+
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<div>
+<a class="logo" href="../" style="color:#fff;text-decoration:none">Higher <span style="color:#a8b8d4">Math</span> Guide</a>
+<p style="margin:0.6rem 0 0;max-width:28rem">Higher mathematics, explained without the fog. A free learning resource.</p>
+</div>
+<div>
+<h2>Explore</h2>
+<ul>
+<li><a href="../topics/">Topics</a></li>
+<li><a href="../explainers/">Explainers</a></li>
+<li><a href="../glossary/">Glossary</a></li>
+<li><a href="../pathways/">Pathways</a></li>
+<li><a href="../calculators/">Calculators</a></li>
+<li><a href="../sources/">Sources</a></li>
+</ul>
+</div>
+<div>
+<h2>About</h2>
+<ul>
+<li><a href="../about/">About</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contact/">Contact</a></li>
+<li><a href="../disclaimer/">Disclaimer</a></li>
+<li><a href="../terms/">Terms</a></li>
+<li><a href="../privacy/">Privacy</a></li>
+<li><a href="../editorial/">Editorial policy</a></li>
+<li><a href="../image-policy/">Image policy</a></li>
+<li><a href="../contact/">Email</a></li>
+</ul>
+</div>
+<div class="footer-cta">
+<p>Questions, a correction, or a topic you want explained? This site is free and educational.</p>
+<a class="btn" href="../contact/">Write to Higher Math Guide</a>
+</div>
+<nav class="footer-legal" aria-label="Legal">
+<a href="../terms/">Terms</a>
+<a href="../disclaimer/">Disclaimer</a>
+<a href="../privacy/">Privacy</a>
+<a href="../image-policy/">Image policy</a>
+<a href="../contact/">Contact</a>
+<a href="../copyright/">Copyright</a>
+<a href="#cookie-settings" id="cookie-settings" class="js-cookie-settings">Cookie settings</a>
+</nav>
+</div>
+</footer>
+<script src="../js/main.js"></script>
+<script src="../js/matrix3-exact.js"></script>
+<script src="../js/matrix-inverse.js"></script>
+<script>
+/* hmg-consent-ui */
+(function () {
+  function banner() { return document.getElementById("hmg-consent"); }
+  function current() { return window.hmgConsent ? window.hmgConsent() : ""; }
+  function paint(box) {
+    var stored = current();
+    var buttons = box.querySelectorAll("button[data-consent]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-consent") === stored ? "true" : "false");
+    }
+  }
+  function links() { return document.querySelectorAll(".js-cookie-settings"); }
+  function syncLinks(open) {
+    var nodes = links();
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].setAttribute("aria-controls", "hmg-consent");
+      nodes[i].setAttribute("aria-expanded", open ? "true" : "false");
+    }
+  }
+  function show(moveFocus) {
+    var box = banner();
+    if (!box) return;
+    box.hidden = false;
+    paint(box);
+    syncLinks(true);
+    if (moveFocus) box.focus();
+  }
+  function hide() {
+    var box = banner();
+    if (!box) return;
+    box.hidden = true;
+    syncLinks(false);
+  }
+  function build() {
+    if (banner()) return;
+    var box = document.createElement("div");
+    box.id = "hmg-consent";
+    box.className = "consent-banner";
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", "Cookie choices");
+    box.tabIndex = -1;
+    box.hidden = true;
+    var text = document.createElement("p");
+    text.id = "hmg-consent-text";
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    var policy = document.createElement("a");
+    policy.href = "https://highermathguide.com/privacy/";
+    policy.textContent = "Read the privacy policy";
+    text.appendChild(policy);
+    text.appendChild(document.createTextNode("."));
+    var actions = document.createElement("div");
+    actions.className = "consent-actions";
+    [["Reject", "denied"], ["Accept", "granted"]].forEach(function (pair) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("data-consent", pair[1]);
+      btn.textContent = pair[0];
+      actions.appendChild(btn);
+    });
+    box.appendChild(text);
+    box.appendChild(actions);
+    box.addEventListener("click", function (event) {
+      var target = event.target;
+      if (!target || !target.getAttribute) return;
+      var value = target.getAttribute("data-consent");
+      if (value !== "granted" && value !== "denied") return;
+      if (window.hmgSetConsent) window.hmgSetConsent(value);
+      hide();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || box.hidden) return;
+      if (!current()) return;
+      hide();
+    });
+    var skip = document.querySelector(".skip-link");
+    if (skip && skip.parentNode) skip.parentNode.insertBefore(box, skip.nextSibling);
+    else document.body.appendChild(box);
+  }
+  function openSettings(event) {
+    if (event && event.preventDefault) event.preventDefault();
+    build();
+    show(true);
+  }
+  window.hmgOpenConsent = openSettings;
+  function boot() {
+    build();
+    var nodes = links();
+    for (var i = 0; i < nodes.length; i++) nodes[i].addEventListener("click", openSettings);
+    var stored = current();
+    if (!stored) show(false);
+    else if (location.hash === "#cookie-settings") show(true);
+    else syncLinks(false);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2a796980ec83472687c1d36c60177e23"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

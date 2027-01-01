@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>When Does A = PDP^-1 Exist? Diagonalization Explained</title>
 <meta name="description" content="Diagonalization explained: when A = PDP^-1 exists, a worked 2 by 2 and 3 by 3 example checked by exact arithmetic, plus the eigenvalue calculators.">
-<link rel="canonical" href="https://highermathguide.com/explainers/diagonalization.html">
+<link rel="canonical" href="https://highermathguide.com/explainers/diagonalization">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="When Does A = PDP^-1 Exist? Diagonalization Explained">
 <meta property="og:description" content="Diagonalization explained: when A = PDP^-1 exists, a worked 2 by 2 and 3 by 3 example checked by exact arithmetic, plus the eigenvalue calculators.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/diagonalization.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/diagonalization">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/diagonalization-brass-key-notebook.webp">
 <meta property="og:image:width" content="1280">
@@ -31,7 +31,7 @@
   "@type": "Article",
   "headline": "When does A = PDP^-1 exist? Diagonalization explained",
   "description": "Diagonalization explained: when A = PDP^-1 exists, a worked 2 by 2 and 3 by 3 example checked by exact arithmetic, plus the eigenvalue calculators.",
-  "url": "https://highermathguide.com/explainers/diagonalization.html",
+  "url": "https://highermathguide.com/explainers/diagonalization",
   "author": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -63,7 +63,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "url": "https://highermathguide.com/explainers/diagonalization.html",
+  "url": "https://highermathguide.com/explainers/diagonalization",
   "publisher": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -114,7 +114,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/explainers/diagonalization.html#breadcrumb",
+  "@id": "https://highermathguide.com/explainers/diagonalization#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -132,13 +132,13 @@
       "@type": "ListItem",
       "position": 3,
       "name": "Linear algebra",
-      "item": "https://highermathguide.com/topics/linear-algebra.html"
+      "item": "https://highermathguide.com/topics/linear-algebra"
     },
     {
       "@type": "ListItem",
       "position": 4,
       "name": "Diagonalization",
-      "item": "https://highermathguide.com/explainers/diagonalization.html"
+      "item": "https://highermathguide.com/explainers/diagonalization"
     }
   ]
 }
@@ -148,7 +148,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -169,30 +168,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -225,15 +229,15 @@
 </header>
 <figure class="article-photo">
 <img src="../images/diagonalization-brass-key-notebook.webp" alt="A brass key resting on an open notebook with blank pages" width="1280" height="720" loading="lazy" decoding="async">
-<figcaption>Illustrative AI generated photo <a class="src" href="../image-policy/">Source</a></figcaption>
+<figcaption><a class="src" href="../image-policy/">Source</a></figcaption>
 </figure>
 <div class="article-body">
-<p><strong>Diagonalization</strong> is the statement that a square matrix $A$ can be written $A = PDP^{-1}$ for an invertible matrix $P$ and a diagonal matrix $D$. In plain language: there is a <a href="basis-and-dimension.html">basis</a> of <a href="eigenvalues-plain-language.html">eigenvectors</a> in which the linear map just scales each basis direction by its own number, with no mixing between directions. This page states when that factorization exists, builds it from eigenvectors and eigenvalues, and checks a 2 by 2 example and a 3 by 3 example by exact arithmetic. The geometry of the stretch factors lives on the <a href="eigenvalues-plain-language.html">eigenvalues in plain language</a> page. The coordinate change that makes the map look diagonal is the same $P$ studied in <a href="change-of-basis.html">change of basis explained</a>.</p>
+<p><strong>Diagonalization</strong> is the statement that a square matrix $A$ can be written $A = PDP^{-1}$ for an invertible matrix $P$ and a diagonal matrix $D$. In plain language: there is a <a href="basis-and-dimension">basis</a> of <a href="eigenvalues-plain-language">eigenvectors</a> in which the linear map just scales each basis direction by its own number, with no mixing between directions. This page states when that factorization exists, builds it from eigenvectors and eigenvalues, and checks a 2 by 2 example and a 3 by 3 example by exact arithmetic. The geometry of the stretch factors lives on the <a href="eigenvalues-plain-language">eigenvalues in plain language</a> page. The coordinate change that makes the map look diagonal is the same $P$ studied in <a href="change-of-basis">change of basis explained</a>.</p>
 
 <nav class="article-meta" aria-label="Breadcrumb">
 <a href="../">Home</a>
  · <a href="./">Explainers</a>
- · <a href="../topics/linear-algebra.html">Linear algebra</a>
+ · <a href="../topics/linear-algebra">Linear algebra</a>
  · <span aria-current="page">Diagonalization</span>
 </nav>
 
@@ -245,41 +249,45 @@
 <p>An $n$ by $n$ matrix $A$ is diagonalizable when there exist an invertible $P$ and a diagonal $D$ with $A = PDP^{-1}$. Equivalently, $A$ has a basis of eigenvectors.</p></div>
 
 <h2>When the factorization exists</h2>
-<p>You need $n$ <a href="linear-independence-explained.html">linearly independent</a> eigenvectors. That is the whole test. Distinct eigenvalues always produce independent eigenvectors, so an $n$ by $n$ matrix with $n$ distinct eigenvalues is always diagonalizable. A repeated eigenvalue is the danger case: algebraic multiplicity counts how many times the root appears in the characteristic polynomial, while geometric multiplicity counts how many independent eigenvectors that root actually gives. If any eigenspace is too small, you cannot fill $P$, and $A = PDP^{-1}$ does not exist over that field.</p>
-<p>A classic failure is the Jordan block $J = \begin{pmatrix}3 &amp; 1\\0 &amp; 3\end{pmatrix}$. Its only eigenvalue is $3$, with algebraic multiplicity $2$, but every eigenvector is a multiple of $(1,0)$. One independent direction is not enough to build a 2 by 2 invertible $P$ of eigenvectors. The <a href="eigenvalues-plain-language.html">eigenvalues explainer</a> works that example in detail. Symmetric real matrices always succeed: they always have an orthonormal eigenbasis, so $P^{-1}$ is just $P^{\mathsf T}$. That orthogonal shortcut is the same one the <a href="gram-schmidt-process.html">Gram Schmidt process</a> prepares you for. Both use the ordinary dot product. A weighted product can move which pairs are perpendicular, which is the subject of <a href="inner-product-spaces.html">inner product spaces</a>.</p>
+<p>You need $n$ <a href="linear-independence-explained">linearly independent</a> eigenvectors. That is the whole test. Distinct eigenvalues always produce independent eigenvectors, so an $n$ by $n$ matrix with $n$ distinct eigenvalues is always diagonalizable. A repeated eigenvalue is the danger case: algebraic multiplicity counts how many times the root appears in the characteristic polynomial, while geometric multiplicity counts how many independent eigenvectors that root actually gives. If any eigenspace is too small, you cannot fill $P$, and $A = PDP^{-1}$ does not exist over that field.</p>
+<p>A classic failure is the Jordan block $J = \begin{pmatrix}3 &amp; 1\\0 &amp; 3\end{pmatrix}$. Its only eigenvalue is $3$, with algebraic multiplicity $2$, but every eigenvector is a multiple of $(1,0)$. One independent direction is not enough to build a 2 by 2 invertible $P$ of eigenvectors. The <a href="eigenvalues-plain-language">eigenvalues explainer</a> works that example in detail. Symmetric real matrices always succeed: they always have an orthonormal eigenbasis, so $P^{-1}$ is just $P^{\mathsf T}$. That orthogonal shortcut is the same one the <a href="gram-schmidt-process">Gram Schmidt process</a> prepares you for. Both use the ordinary dot product. A weighted product can move which pairs are perpendicular, which is the subject of <a href="inner-product-spaces">inner product spaces</a>.</p>
 
 <div class="card-grid" aria-label="Related reading">
 <article class="card">
 <img class="card-thumb" src="../images/hero-chalkboard.webp" width="1280" height="720" alt="A chalkboard with handwritten matrices and linear algebra notes" loading="lazy" decoding="async">
-<h3><a href="eigenvalues-plain-language.html">Eigenvalues in plain language</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="eigenvalues-plain-language">Eigenvalues in plain language</a></h3>
 <p>Invariant lines, the stretch factor $\lambda$, repeated roots, and complex pairs.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/change-of-basis-two-maps.webp" width="1280" height="720" alt="Two printed copies of the same coloured map at different angles on a table" loading="lazy" decoding="async">
-<h3><a href="change-of-basis.html">Change of basis explained</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="change-of-basis">Change of basis explained</a></h3>
 <p>The matrix $P$ that converts coordinates, and why $P^{-1}AP$ rewrites a map.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/linear-independence-whiteboard.webp" width="1280" height="720" alt="Vectors sketched on a whiteboard" loading="lazy" decoding="async">
-<h3><a href="linear-independence-explained.html">Linear independence explained</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="linear-independence-explained">Linear independence explained</a></h3>
 <p>The pivot test that decides whether your eigenvectors can fill $P$.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/determinant-geometric-meaning-desk.webp" width="1280" height="720" alt="A desk with papers arranged for a geometry calculation" loading="lazy" decoding="async">
-<h3><a href="determinant-geometric-meaning.html">What a determinant means</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="determinant-geometric-meaning">What a determinant means</a></h3>
 <p>Why a nonzero determinant says $P$ has an inverse, and zero says it does not.</p>
 </article>
 </div>
 
 <h2>Worked example 1: a 2 by 2 factorization</h2>
-<p>Let $A = \begin{pmatrix}4 &amp; 1\\2 &amp; 3\end{pmatrix}$. The trace is $7$ and the <a href="determinant-geometric-meaning.html">determinant</a> is $10$, so the characteristic polynomial is $\lambda^2 - 7\lambda + 10 = (\lambda-5)(\lambda-2)$. The eigenvalues are $5$ and $2$. The <a href="../calculators/eigenvalue-2x2.html">2 by 2 eigenvalue calculator</a> reports those same two roots from the same trace and determinant.</p>
+<p>Let $A = \begin{pmatrix}4 &amp; 1\\2 &amp; 3\end{pmatrix}$. The trace is $7$ and the <a href="determinant-geometric-meaning">determinant</a> is $10$, so the characteristic polynomial is $\lambda^2 - 7\lambda + 10 = (\lambda-5)(\lambda-2)$. The eigenvalues are $5$ and $2$. The <a href="../calculators/eigenvalue-2x2">2 by 2 eigenvalue calculator</a> reports those same two roots from the same trace and determinant.</p>
 <p>For $\lambda = 5$, solve $(A-5I)\mathbf{v} = \mathbf{0}$:</p>
 <p>$$A-5I = \begin{pmatrix}-1 &amp; 1\\2 &amp; -2\end{pmatrix}.$$</p>
 <p>The rows are multiples, so the system is $-v_1 + v_2 = 0$. One eigenvector is $\mathbf{v}_1 = \begin{pmatrix}1\\1\end{pmatrix}$. Check: $A\begin{pmatrix}1\\1\end{pmatrix} = \begin{pmatrix}5\\5\end{pmatrix} = 5\begin{pmatrix}1\\1\end{pmatrix}$.</p>
 <p>For $\lambda = 2$, the same work on $A-2I = \begin{pmatrix}2 &amp; 1\\2 &amp; 1\end{pmatrix}$ gives the line spanned by $\mathbf{v}_2 = \begin{pmatrix}1\\-2\end{pmatrix}$. Check: $A\begin{pmatrix}1\\-2\end{pmatrix} = \begin{pmatrix}2\\-4\end{pmatrix} = 2\begin{pmatrix}1\\-2\end{pmatrix}$.</p>
 <p>Build $P$ with those eigenvectors as columns, and $D$ with the matching eigenvalues on the diagonal:</p>
 <p>$$P = \begin{pmatrix}1 &amp; 1\\1 &amp; -2\end{pmatrix},\qquad D = \begin{pmatrix}5 &amp; 0\\0 &amp; 2\end{pmatrix}.$$</p>
-<p>The determinant of $P$ is $1(-2) - 1(1) = -3$, nonzero, so $P$ is invertible. Using the 2 by 2 inverse formula, $P^{-1} = -\dfrac{1}{3}\begin{pmatrix}-2 &amp; -1\\-1 &amp; 1\end{pmatrix} = \begin{pmatrix}\tfrac{2}{3} &amp; \tfrac{1}{3}\\\tfrac{1}{3} &amp; -\tfrac{1}{3}\end{pmatrix}$. The <a href="../calculators/matrix-2x2.html">2 by 2 matrix calculator</a> will match this inverse once you type in $P$.</p>
+<p>The determinant of $P$ is $1(-2) - 1(1) = -3$, nonzero, so $P$ is invertible. Using the 2 by 2 inverse formula, $P^{-1} = -\dfrac{1}{3}\begin{pmatrix}-2 &amp; -1\\-1 &amp; 1\end{pmatrix} = \begin{pmatrix}\tfrac{2}{3} &amp; \tfrac{1}{3}\\\tfrac{1}{3} &amp; -\tfrac{1}{3}\end{pmatrix}$. The <a href="../calculators/matrix-2x2">2 by 2 matrix calculator</a> will match this inverse once you type in $P$.</p>
 <div class="callout"><strong>Direct check: $AP = PD$.</strong>
 <p>$AP = \begin{pmatrix}4 &amp; 1\\2 &amp; 3\end{pmatrix}\begin{pmatrix}1 &amp; 1\\1 &amp; -2\end{pmatrix} = \begin{pmatrix}5 &amp; 2\\5 &amp; -4\end{pmatrix}$.</p>
 <p>$PD = \begin{pmatrix}1 &amp; 1\\1 &amp; -2\end{pmatrix}\begin{pmatrix}5 &amp; 0\\0 &amp; 2\end{pmatrix} = \begin{pmatrix}5 &amp; 2\\5 &amp; -4\end{pmatrix}$.</p>
@@ -289,7 +297,7 @@
 
 <aside class="callout" aria-label="Check another matrix">
 <strong>Check another matrix.</strong>
-<p>Swap the entries and try $A = \begin{pmatrix}2 &amp; 1\\1 &amp; 2\end{pmatrix}$ on the <a href="../calculators/eigenvalue-2x2.html">2 by 2 eigenvalue calculator</a>, or step up to a 3 by 3 on the <a href="../calculators/eigenvalue-3x3.html">3 by 3 eigenvalue calculator</a>. Predict the eigenvalues from the characteristic polynomial first, then compare. For the coordinate change that makes a map diagonal, keep <a href="change-of-basis.html">change of basis explained</a> open beside this page.</p>
+<p>Swap the entries and try $A = \begin{pmatrix}2 &amp; 1\\1 &amp; 2\end{pmatrix}$ on the <a href="../calculators/eigenvalue-2x2">2 by 2 eigenvalue calculator</a>, or step up to a 3 by 3 on the <a href="../calculators/eigenvalue-3x3">3 by 3 eigenvalue calculator</a>. Predict the eigenvalues from the characteristic polynomial first, then compare. For the coordinate change that makes a map diagonal, keep <a href="change-of-basis">change of basis explained</a> open beside this page.</p>
 </aside>
 
 <h2>Worked example 2: a 3 by 3 factorization</h2>
@@ -299,7 +307,7 @@
 <p>$$P = \begin{pmatrix}1 &amp; 1 &amp; 1\\1 &amp; -1 &amp; 1\\1 &amp; 0 &amp; -2\end{pmatrix},\qquad D = \begin{pmatrix}5 &amp; 0 &amp; 0\\0 &amp; 2 &amp; 0\\0 &amp; 0 &amp; 2\end{pmatrix}.$$</p>
 <p>Expanding $\det P$ along the middle of the second column, or by the usual 3 by 3 formula,</p>
 <p>$$\det P = 1\bigl((-1)(-2)-1\cdot 0\bigr) - 1\bigl(1\cdot(-2)-1\cdot 1\bigr) + 1\bigl(1\cdot 0-(-1)\cdot 1\bigr) = 2 - (-3) + 1 = 6.$$</p>
-<p>Nonzero, so $P$ is invertible. The <a href="../calculators/matrix-3x3.html">3 by 3 matrix calculator</a> will match this determinant. The <a href="../calculators/eigenvalue-3x3.html">3 by 3 eigenvalue calculator</a> should report eigenvalues $5$, $2$, and $2$ from the characteristic polynomial of $A$.</p>
+<p>Nonzero, so $P$ is invertible. The <a href="../calculators/matrix-3x3">3 by 3 matrix calculator</a> will match this determinant. The <a href="../calculators/eigenvalue-3x3">3 by 3 eigenvalue calculator</a> should report eigenvalues $5$, $2$, and $2$ from the characteristic polynomial of $A$.</p>
 <div class="callout"><strong>Direct check: $AP = PD$.</strong>
 <p>The three columns of $AP$ are $A\mathbf{v}_1$, $A\mathbf{v}_2$, and $A\mathbf{v}_3$, already computed above as $5\mathbf{v}_1$, $2\mathbf{v}_2$, and $2\mathbf{v}_3$. Those are exactly the three columns of $PD$. Written out:</p>
 <p>$$AP = PD = \begin{pmatrix}5 &amp; 2 &amp; 2\\5 &amp; -2 &amp; 2\\5 &amp; 0 &amp; -4\end{pmatrix}.$$</p>
@@ -322,18 +330,18 @@
 <li><strong>Writing eigenvalues as columns of $P$.</strong> The columns of $P$ are eigenvectors. The eigenvalues sit on the diagonal of $D$, in matching order.</li>
 <li><strong>Mixing the order of $P$ and $D$.</strong> Column $i$ of $P$ must match diagonal entry $i$ of $D$. Swap the order and $AP = PD$ fails immediately.</li>
 <li><strong>Assuming a repeated eigenvalue is enough.</strong> Algebraic multiplicity counts roots. Geometric multiplicity counts independent eigenvectors. You need the second number to fill $P$.</li>
-<li><strong>Computing $P^{-1}AP$ with a non eigenbasis and expecting a diagonal.</strong> Any invertible $P$ gives a similar matrix $P^{-1}AP$, as <a href="change-of-basis.html">change of basis</a> shows. That similar matrix is diagonal only when the columns of $P$ are eigenvectors.</li>
+<li><strong>Computing $P^{-1}AP$ with a non eigenbasis and expecting a diagonal.</strong> Any invertible $P$ gives a similar matrix $P^{-1}AP$, as <a href="change-of-basis">change of basis</a> shows. That similar matrix is diagonal only when the columns of $P$ are eigenvectors.</li>
 </ul>
 
 <h2>Related tools</h2>
-<p>The <a href="../calculators/eigenvalue-2x2.html">2 by 2 eigenvalue calculator</a> checks the roots used in worked example 1. The <a href="../calculators/eigenvalue-3x3.html">3 by 3 eigenvalue calculator</a> expands the characteristic polynomial for worked example 2. The <a href="../calculators/matrix-2x2.html">2 by 2 matrix calculator</a> and <a href="../calculators/matrix-3x3.html">3 by 3 matrix calculator</a> find $\det P$ and $P^{-1}$. The <a href="../calculators/rref.html">RREF calculator</a> solves $(A-\lambda I)\mathbf{v} = \mathbf{0}$ when the null space is harder to see by hand. None of these tools assemble $P$ and $D$ for you.</p>
+<p>The <a href="../calculators/eigenvalue-2x2">2 by 2 eigenvalue calculator</a> checks the roots used in worked example 1. The <a href="../calculators/eigenvalue-3x3">3 by 3 eigenvalue calculator</a> expands the characteristic polynomial for worked example 2. The <a href="../calculators/matrix-2x2">2 by 2 matrix calculator</a> and <a href="../calculators/matrix-3x3">3 by 3 matrix calculator</a> find $\det P$ and $P^{-1}$. The <a href="../calculators/rref">RREF calculator</a> solves $(A-\lambda I)\mathbf{v} = \mathbf{0}$ when the null space is harder to see by hand. None of these tools assemble $P$ and $D$ for you.</p>
 <div class="cta-panel">
 <p>Find the eigenvalues first, then build $P$ from eigenvectors and check $AP = PD$ by hand.</p>
-<a class="btn" href="../calculators/eigenvalue-2x2.html">Open the 2 by 2 eigenvalue calculator</a>
+<a class="btn" href="../calculators/eigenvalue-2x2">Open the 2 by 2 eigenvalue calculator</a>
 </div>
 
 <h2>Where this fits</h2>
-<p>This explainer sits in the linear algebra cluster after <a href="eigenvalues-plain-language.html">eigenvalues in plain language</a> and <a href="change-of-basis.html">change of basis explained</a>, beside <a href="rank-nullity-theorem.html">the rank nullity theorem</a> and <a href="linear-independence-explained.html">linear independence</a>. The wider map is the <a href="../topics/linear-algebra.html">linear algebra topic</a>, and a study order is the <a href="../pathways/linear-algebra-first-course.html">linear algebra first course</a> pathway.</p>
+<p>This explainer sits in the linear algebra cluster after <a href="eigenvalues-plain-language">eigenvalues in plain language</a> and <a href="change-of-basis">change of basis explained</a>, beside <a href="rank-nullity-theorem">the rank nullity theorem</a> and <a href="linear-independence-explained">linear independence</a>. The wider map is the <a href="../topics/linear-algebra">linear algebra topic</a>, and a study order is the <a href="../pathways/linear-algebra-first-course">linear algebra first course</a> pathway.</p>
 
 <h2>Sources and further reading</h2>
 <ul>
@@ -359,39 +367,45 @@
 </section>
 <section class="faq-item" id="which-calculator">
 <h3>Which calculator should I use with this page?</h3>
-<p>Use the <a href="../calculators/eigenvalue-2x2.html">2 by 2 eigenvalue calculator</a> for the quadratic characteristic polynomial on a 2 by 2 matrix, and the <a href="../calculators/eigenvalue-3x3.html">3 by 3 eigenvalue calculator</a> when the matrix is 3 by 3. Use the matching matrix calculator for a determinant or inverse of $P$. Neither eigenvalue tool builds $P$ or $D$ for you; that assembly is yours.</p>
+<p>Use the <a href="../calculators/eigenvalue-2x2">2 by 2 eigenvalue calculator</a> for the quadratic characteristic polynomial on a 2 by 2 matrix, and the <a href="../calculators/eigenvalue-3x3">3 by 3 eigenvalue calculator</a> when the matrix is 3 by 3. Use the matching matrix calculator for a determinant or inverse of $P$. Neither eigenvalue tool builds $P$ or $D$ for you; that assembly is yours.</p>
 </section>
 
 <h2>Related reading</h2>
 <div class="card-grid" aria-label="Related reading at end">
 <article class="card">
 <img class="card-thumb" src="../images/hero-chalkboard.webp" width="1280" height="720" alt="A chalkboard with handwritten matrices and linear algebra notes" loading="lazy" decoding="async">
-<h3><a href="eigenvalues-plain-language.html">Eigenvalues in plain language</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="eigenvalues-plain-language">Eigenvalues in plain language</a></h3>
 <p>The stretch factor picture that diagonalization turns into a factorization.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/change-of-basis-two-maps.webp" width="1280" height="720" alt="Two printed copies of the same coloured map at different angles on a table" loading="lazy" decoding="async">
-<h3><a href="change-of-basis.html">Change of basis explained</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="change-of-basis">Change of basis explained</a></h3>
 <p>Why $P^{-1}AP$ is the same map in new coordinates.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/rank-nullity-lecture-hall.webp" width="1280" height="720" alt="An empty lecture hall with rows of desks" loading="lazy" decoding="async">
-<h3><a href="rank-nullity-theorem.html">The rank nullity theorem</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="rank-nullity-theorem">The rank nullity theorem</a></h3>
 <p>Dimension counting that sits beside eigenspace dimension checks.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/basis-dimension-light-strands.webp" width="1280" height="720" alt="Glowing light strands suggesting coordinate directions" loading="lazy" decoding="async">
-<h3><a href="basis-and-dimension.html">Basis and dimension explained</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="basis-and-dimension">Basis and dimension explained</a></h3>
 <p>Why a basis of eigenvectors is exactly $n$ independent directions.</p>
 </article>
 </div>
 <ul>
-<li><a href="../topics/linear-algebra.html">Linear algebra topic map</a> and <a href="../pathways/linear-algebra-first-course.html">linear algebra first course</a></li>
+<li><a href="../topics/linear-algebra">Linear algebra topic map</a> and <a href="../pathways/linear-algebra-first-course">linear algebra first course</a></li>
 <li><a href="../glossary/#eigenvalue">Glossary: eigenvalue</a>, <a href="../glossary/#eigenvector">eigenvector</a>, <a href="../glossary/#matrix">matrix</a>, <a href="./">all explainers</a> and the <a href="../sources/">sources</a> page</li>
 </ul>
 </div>
 </article>
 </div>
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/explainers/basis-and-dimension"><img src="/images/basis-dimension-light-strands.webp" width="320" height="180" alt="Glowing purple and cyan light strands curving through darkness" loading="lazy" decoding="async"><span>Basis and Dimension of a Vector Space Explained, Higher Math Guide</span></a><a class="rr23c" href="/explainers/change-of-basis"><img src="/images/change-of-basis-two-maps.webp" width="320" height="180" alt="Two printed copies of the same coloured map at different angles on a table" loading="lazy" decoding="async"><span>Change of Basis Explained, Higher Math Guide</span></a><a class="rr23c" href="/explainers/determinant-geometric-meaning"><img src="/images/determinant-geometric-meaning-desk.webp" width="320" height="180" alt="An open blank notebook, a calculator, a pen and a small potted plant on a wooden desk in warm light" loading="lazy" decoding="async"><span>What Does a Determinant Mean Geometrically? Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -485,7 +499,7 @@
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

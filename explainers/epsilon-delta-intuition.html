@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Epsilon Delta Proofs, Step by Step, Higher Math Guide</title>
 <meta name="description" content="A step by step epsilon delta proof method. For every epsilon, choose a delta, then write the argument forward. Linear, quadratic, hole, and jump examples.">
-<link rel="canonical" href="https://highermathguide.com/explainers/epsilon-delta-intuition.html">
+<link rel="canonical" href="https://highermathguide.com/explainers/epsilon-delta-intuition">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="Epsilon Delta Proofs, Step by Step, Higher Math Guide">
 <meta property="og:description" content="A step by step epsilon delta proof method. For every epsilon, choose a delta, then write the argument forward. Linear, quadratic, hole, and jump examples.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/epsilon-delta-intuition.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/epsilon-delta-intuition">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/hero-chalkboard.webp">
 <meta property="og:image:width" content="1280">
@@ -34,7 +34,7 @@
       "@type": "Article",
       "headline": "Epsilon Delta Proofs, Step by Step",
       "description": "A step by step epsilon delta proof method. For every epsilon, choose a delta, then write the argument forward. Linear, quadratic, hole, and jump examples.",
-      "url": "https://highermathguide.com/explainers/epsilon-delta-intuition.html",
+      "url": "https://highermathguide.com/explainers/epsilon-delta-intuition",
       "author": {
         "@type": "Organization",
         "@id": "https://highermathguide.com/#organization",
@@ -64,7 +64,7 @@
     },
     {
       "@type": "FAQPage",
-      "url": "https://highermathguide.com/explainers/epsilon-delta-intuition.html",
+      "url": "https://highermathguide.com/explainers/epsilon-delta-intuition",
       "publisher": {
         "@type": "Organization",
         "@id": "https://highermathguide.com/#organization",
@@ -126,7 +126,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/explainers/epsilon-delta-intuition.html#breadcrumb",
+  "@id": "https://highermathguide.com/explainers/epsilon-delta-intuition#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -144,7 +144,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "Epsilon delta proofs, step by step",
-      "item": "https://highermathguide.com/explainers/epsilon-delta-intuition.html"
+      "item": "https://highermathguide.com/explainers/epsilon-delta-intuition"
     }
   ]
 }
@@ -154,7 +154,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -175,30 +174,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -236,9 +240,9 @@
 <figcaption>The epsilon and delta idea starts as a careful statement, then a picture. <a class="src" href="../image-policy/">Source</a></figcaption>
 </figure>
 <div class="article-body">
-<div class="callout"><strong>Short answer.</strong> The epsilon delta definition says the limit of f at a point a is L when every positive output tolerance epsilon has a positive input window delta so that f(x) is less than epsilon away from L whenever x is less than delta away from a, and x is not a. Search for one numerical window on the <a href="../calculators/epsilon-delta-finder.html">epsilon delta finder</a>. A sample is not a proof.</div>
+<div class="callout"><strong>Short answer.</strong> The epsilon delta definition says the limit of f at a point a is L when every positive output tolerance epsilon has a positive input window delta so that f(x) is less than epsilon away from L whenever x is less than delta away from a, and x is not a. Search for one numerical window on the <a href="../calculators/epsilon-delta-finder">epsilon delta finder</a>. A sample is not a proof.</div>
 <p>The <a href="../glossary/#epsilon-delta">epsilon delta</a> definition looks like a wall of symbols because it packs a negotiation into one sentence. Once you hear the negotiation, the symbols become a checklist rather than a curse. The claim $\lim_{x\to a}f(x)=L$ means this. No matter how tightly someone demands that $f(x)$ stay near $L$, you can answer with a restriction on how close $x$ must be to $a$, excluding $x=a$ itself if needed.</p>
-<p>That last clause is the whole point of a <a href="../glossary/#limit">limit</a>. Nearby values matter. The value at the point is a separate question, which is where <a href="../glossary/#continuity">continuity</a> enters later. This page is a first reading in the <a href="./">explainer library</a> for students who have used limit notation and now need the precise sentence. The wider map is <a href="../topics/calculus-foundations.html">calculus foundations</a>, and the proof habit it belongs to is <a href="../topics/real-analysis-proofs.html">real analysis and proof habits</a>. The study route that treats this definition as a skill, not a slogan, is the <a href="../pathways/intro-to-proofs.html">intro to proofs pathway</a>.</p>
+<p>That last clause is the whole point of a <a href="../glossary/#limit">limit</a>. Nearby values matter. The value at the point is a separate question, which is where <a href="../glossary/#continuity">continuity</a> enters later. This page is a first reading in the <a href="./">explainer library</a> for students who have used limit notation and now need the precise sentence. The wider map is <a href="../topics/calculus-foundations">calculus foundations</a>, and the proof habit it belongs to is <a href="../topics/real-analysis-proofs">real analysis and proof habits</a>. The study route that treats this definition as a skill, not a slogan, is the <a href="../pathways/intro-to-proofs">intro to proofs pathway</a>.</p>
 
 <h2>The claim as a conversation</h2>
 <ul>
@@ -282,7 +286,7 @@
 
 <h2>Continuity is the limit plus the value</h2>
 <p>The limit definition is silent about $f(a)$. Continuity at $a$ is three demands together. The limit exists. The number $f(a)$ exists. Those two numbers are equal. In epsilon delta language you may drop the exclusion $0&lt;|x-a|$, because the point $x=a$ now has to obey the same output tolerance, and it does exactly when $f(a)=L$.</p>
-<p><span class="example-label">Example</span> Let $h(x)=|x|$. Claim continuity at $0$ with value $0$. Then $|h(x)-0|=|x|$. Given $\varepsilon&gt;0$, choose $\delta=\varepsilon$. If $|x|&lt;\delta$, then $|h(x)|&lt;\varepsilon$. This includes $x=0$. So $h$ is continuous at $0$. The same function is not differentiable at $0$. Slopes from the left and from the right are $-1$ and $1$. A <a href="../glossary/#derivative">derivative</a> is a limit of a difference quotient, and that quotient limit fails here even though the function limit for $h$ itself succeeds. Finish that distinction on <a href="what-a-derivative-measures.html">what a derivative actually measures</a>. Epsilon delta is the shared grammar under both claims.</p>
+<p><span class="example-label">Example</span> Let $h(x)=|x|$. Claim continuity at $0$ with value $0$. Then $|h(x)-0|=|x|$. Given $\varepsilon&gt;0$, choose $\delta=\varepsilon$. If $|x|&lt;\delta$, then $|h(x)|&lt;\varepsilon$. This includes $x=0$. So $h$ is continuous at $0$. The same function is not differentiable at $0$. Slopes from the left and from the right are $-1$ and $1$. A <a href="../glossary/#derivative">derivative</a> is a limit of a difference quotient, and that quotient limit fails here even though the function limit for $h$ itself succeeds. Finish that distinction on <a href="what-a-derivative-measures">what a derivative actually measures</a>. Epsilon delta is the shared grammar under both claims.</p>
 <p>A quieter continuity failure is a single lifted point. Let $p(x)=0$ for $x\neq 0$ and $p(0)=1$. The limit at $0$ is $0$, by the same $\delta=\varepsilon$ argument you would use for the constant function $0$ on the punctured line. But $p(0)=1$, so $p$ is not continuous at $0$. The graph is a flat line with one point lifted. Limits ignore that point. Continuity does not.</p>
 
 <h2>A decision framework for a written proof</h2>
@@ -300,8 +304,8 @@
 
 <h2>The same negotiation for sequences</h2>
 <p>A sequence limit replaces the input window with an index. The challenger still names $\varepsilon&gt;0$. You answer with an integer $N$ such that $n&gt;N$ forces $|a_n-L|&lt;\varepsilon$. There is no $\delta$, because the input is already a discrete list. The logic is the same negotiation. Every tolerance gets a reply, and the reply may depend on the tolerance.</p>
-<p>Partial sums are a sequence. An infinite series converges when that sequence of partial sums has a limit in this sense. The page <a href="sequences-series-infinite-sums.html">sequences, series, and infinite sums</a> is about that meaning. It will send you onward to tests when you cannot name the partial sums. Do not treat a series total as a different kind of addition. It is this limit, wearing a summation sign.</p>
-<p>If you cannot name those partial sums, <a href="convergence-tests-series.html">convergence tests for series</a> say which test is allowed to decide, and when the test stays silent. The <a href="../calculators/sequence-series.html">sequence and series calculator</a> adds a finite arithmetic or geometric list. That number is one partial sum. It does not decide the infinite series.</p>
+<p>Partial sums are a sequence. An infinite series converges when that sequence of partial sums has a limit in this sense. The page <a href="sequences-series-infinite-sums">sequences, series, and infinite sums</a> is about that meaning. It will send you onward to tests when you cannot name the partial sums. Do not treat a series total as a different kind of addition. It is this limit, wearing a summation sign.</p>
+<p>If you cannot name those partial sums, <a href="convergence-tests-series">convergence tests for series</a> say which test is allowed to decide, and when the test stays silent. The <a href="../calculators/sequence-series">sequence and series calculator</a> adds a finite arithmetic or geometric list. That number is one partial sum. It does not decide the infinite series.</p>
 
 <h2>How to know you understood</h2>
 <ol>
@@ -320,37 +324,41 @@
 <li>Write the polished proof forward: “Let $\varepsilon&gt;0$. Choose $\delta=\ldots$. Suppose $0&lt;|x-a|&lt;\delta$. Then … hence $|f(x)-L|&lt;\varepsilon$.”</li>
 <li>If a numerical table looks wild as $x$ approaches $a$ from two sides, stop proving and ask whether the two sided limit exists at all.</li>
 </ol>
-<p>This habit transfers to continuity arguments, which add the demand that $f(a)=L$, and to derivatives, which are limits of difference quotients. The <a href="../calculators/numerical-derivative.html">numerical derivative calculator</a> estimates that quotient with a small step, which can suggest a slope and cannot prove it. The same language sits under <a href="what-a-derivative-measures.html">what a derivative actually measures</a>. After you can write a $\delta$ rule, an implicit curve is a later place the chain rule hides a limit. That story is <a href="implicit-differentiation-intuition.html">implicit differentiation intuition</a>. For the wider map, return to <a href="../topics/calculus-foundations.html">calculus foundations</a> and <a href="../topics/real-analysis-proofs.html">real analysis and proof habits</a>.</p>
+<p>This habit transfers to continuity arguments, which add the demand that $f(a)=L$, and to derivatives, which are limits of difference quotients. The <a href="../calculators/numerical-derivative">numerical derivative calculator</a> estimates that quotient with a small step, which can suggest a slope and cannot prove it. The same language sits under <a href="what-a-derivative-measures">what a derivative actually measures</a>. After you can write a $\delta$ rule, an implicit curve is a later place the chain rule hides a limit. That story is <a href="implicit-differentiation-intuition">implicit differentiation intuition</a>. For the wider map, return to <a href="../topics/calculus-foundations">calculus foundations</a> and <a href="../topics/real-analysis-proofs">real analysis and proof habits</a>.</p>
 
 <h2>Try it with the matching tool</h2>
-<p>A numerical table is not a proof. It is still a good way to see the negotiation before you write $\delta$. The matching tool is the <a href="../calculators/epsilon-delta-finder.html">epsilon delta finder</a>. You type $f(x)$, the point $a$, a proposed limit $L$, and a tolerance $\varepsilon$. It searches for a large input window where the sampled outputs stay inside that tolerance, and it draws the horizontal epsilon band and the vertical delta band.</p>
-<div class="callout"><strong>Try it.</strong> Open the <a href="../calculators/epsilon-delta-finder.html">epsilon delta finder</a> on the linear preset, $f(x)=3x+1$ at $a=2$ with $L=7$. For $\varepsilon=0.1$ the search should return a $\delta$ near $0.03333$, which is $\varepsilon/3$. Then load the quadratic preset. A written proof often picks a smaller convenient $\delta$, namely $\min(1,\varepsilon/7)$. The finder is hunting a large window that the samples support. Load the jump preset last. No positive $\delta$ survives, because the two sides do not share a limit.</div>
-<p>The <a href="../calculators/limit-estimator.html">numerical limit estimator</a> is the companion picture. It only asks whether nearby outputs seem to settle. After the picture looks calm, come back and write a $\delta$ rule by hand for the linear or quadratic case. A sampled window is not a proof. A kernel check is a third standard: it certifies a formal statement, and a person still reads the definitions to see whether that statement is the limit they meant. That split is <a href="computer-checked-proofs.html">what a computer checked proof actually proves</a>.</p>
+<p>A numerical table is not a proof. It is still a good way to see the negotiation before you write $\delta$. The matching tool is the <a href="../calculators/epsilon-delta-finder">epsilon delta finder</a>. You type $f(x)$, the point $a$, a proposed limit $L$, and a tolerance $\varepsilon$. It searches for a large input window where the sampled outputs stay inside that tolerance, and it draws the horizontal epsilon band and the vertical delta band.</p>
+<div class="callout"><strong>Try it.</strong> Open the <a href="../calculators/epsilon-delta-finder">epsilon delta finder</a> on the linear preset, $f(x)=3x+1$ at $a=2$ with $L=7$. For $\varepsilon=0.1$ the search should return a $\delta$ near $0.03333$, which is $\varepsilon/3$. Then load the quadratic preset. A written proof often picks a smaller convenient $\delta$, namely $\min(1,\varepsilon/7)$. The finder is hunting a large window that the samples support. Load the jump preset last. No positive $\delta$ survives, because the two sides do not share a limit.</div>
+<p>The <a href="../calculators/limit-estimator">numerical limit estimator</a> is the companion picture. It only asks whether nearby outputs seem to settle. After the picture looks calm, come back and write a $\delta$ rule by hand for the linear or quadratic case. A sampled window is not a proof. A kernel check is a third standard: it certifies a formal statement, and a person still reads the definitions to see whether that statement is the limit they meant. That split is <a href="computer-checked-proofs">what a computer checked proof actually proves</a>.</p>
 <div class="card-grid" aria-label="Related reading">
 <article class="card">
 <img class="card-thumb" src="../images/computer-checked-proofs-office.webp" width="1280" height="720" alt="An empty daylight office with desks, laptops, and whiteboards of diagrams" loading="lazy" decoding="async">
-<h3><a href="computer-checked-proofs.html">What a computer checked proof proves</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="computer-checked-proofs">What a computer checked proof proves</a></h3>
 <p>The definition in the file is the definition the checker uses. The English name is a person's reading.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/hero-chalkboard.webp" width="1280" height="720" alt="A green chalkboard filled with handwritten calculus notes in a quiet study" loading="lazy" decoding="async">
-<h3><a href="quantifiers-and-negation.html">Quantifiers and negation</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="quantifiers-and-negation">Quantifiers and negation</a></h3>
 <p>For every epsilon there exists a delta. The order is the definition.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/lhopitals-rule-desk.webp" width="1280" height="720" alt="Student desk with graph paper, pencil, and scientific calculator" loading="lazy" decoding="async">
-<h3><a href="proof-by-induction.html">Proof by induction</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="proof-by-induction">Proof by induction</a></h3>
 <p>Another argument with a fixed shape, once the statement is written in full.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/contrapositive-vs-contradiction-desk.webp" width="1280" height="720" alt="An open blank grid notebook and a wooden ruler on a desk below an empty whiteboard" loading="lazy" decoding="async">
-<h3><a href="contrapositive-vs-contradiction.html">Contrapositive versus contradiction</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="contrapositive-vs-contradiction">Contrapositive versus contradiction</a></h3>
 <p>What the first line assumes, before any algebra starts.</p>
 </article>
 </div>
 <div class="cta-panel">
 <p>Find a numerical delta for one epsilon, then write the rule a proof would use.</p>
-<a class="btn" href="../calculators/epsilon-delta-finder.html">Open the epsilon delta finder</a>
+<a class="btn" href="../calculators/epsilon-delta-finder">Open the epsilon delta finder</a>
 </div>
 
 <h2>Citations and further reading</h2>
@@ -382,41 +390,45 @@
 </section>
 <section class="faq-item" id="which-tool">
 <h2>Which calculator pairs with this explainer?</h2>
-<p>The <a href="../calculators/epsilon-delta-finder.html">epsilon delta finder</a>. You type $f(x)$, a point, a proposed limit, and epsilon. It searches for a large delta that keeps sampled outputs inside that tolerance. The <a href="../calculators/limit-estimator.html">numerical limit estimator</a> is the earlier picture: it only asks whether nearby values seem to settle. Either tool can support a guess. Write the delta rule by hand. A sampled window is not a proof.</p>
+<p>The <a href="../calculators/epsilon-delta-finder">epsilon delta finder</a>. You type $f(x)$, a point, a proposed limit, and epsilon. It searches for a large delta that keeps sampled outputs inside that tolerance. The <a href="../calculators/limit-estimator">numerical limit estimator</a> is the earlier picture: it only asks whether nearby values seem to settle. Either tool can support a guess. Write the delta rule by hand. A sampled window is not a proof.</p>
 </section>
 
 <div class="card-grid" aria-label="Related reading at end">
 <article class="card">
 <img class="card-thumb" src="../images/computer-checked-proofs-office.webp" width="1280" height="720" alt="An empty daylight office with desks, laptops, and whiteboards of diagrams" loading="lazy" decoding="async">
-<h3><a href="computer-checked-proofs.html">What a computer checked proof proves</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="computer-checked-proofs">What a computer checked proof proves</a></h3>
 <p>A success mark certifies the formal statement. The limit you meant is a reading of the definitions.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/hero-chalkboard.webp" width="1280" height="720" alt="A chalkboard of handwritten derivatives and tangent lines" loading="lazy" decoding="async">
-<h3><a href="what-a-derivative-measures.html">What a derivative measures</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="what-a-derivative-measures">What a derivative measures</a></h3>
 <p>A derivative is a limit of difference quotients, so the epsilon delta habit comes back.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/glossary.webp" width="1280" height="720" alt="An open mathematics book and handwritten notes for learning proofs" loading="lazy" decoding="async">
-<h3><a href="../pathways/intro-to-proofs.html">Intro to proofs</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="../pathways/intro-to-proofs">Intro to proofs</a></h3>
 <p>Write one linear limit in the forward direction, then a continuity sum.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/hero-chalkboard.webp" width="1280" height="720" alt="A chalkboard of careful handwritten mathematics for the analysis and proofs map" loading="lazy" decoding="async">
-<h3><a href="../topics/real-analysis-proofs.html">Real analysis and proof habits</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="../topics/real-analysis-proofs">Real analysis and proof habits</a></h3>
 <p>The topic map that sends you here for the quantifier order.</p>
 </article>
 </div>
 <div class="related"><h2>Related</h2><ul>
-<li><a href="computer-checked-proofs.html">What a computer checked proof actually proves</a></li>
-<li><a href="../calculators/epsilon-delta-finder.html">Epsilon delta finder</a></li>
-<li><a href="../calculators/limit-estimator.html">Numerical limit estimator</a></li>
-<li><a href="what-a-derivative-measures.html">What a derivative actually measures</a></li>
-<li><a href="sequences-series-infinite-sums.html">Sequences, series, and infinite sums</a></li>
-<li><a href="implicit-differentiation-intuition.html">Implicit differentiation intuition</a></li>
-<li><a href="../topics/calculus-foundations.html">Calculus foundations</a></li>
-<li><a href="../topics/real-analysis-proofs.html">Real analysis and proof habits</a></li>
-<li><a href="../pathways/intro-to-proofs.html">Intro to proofs pathway</a></li>
+<li><a href="computer-checked-proofs">What a computer checked proof actually proves</a></li>
+<li><a href="../calculators/epsilon-delta-finder">Epsilon delta finder</a></li>
+<li><a href="../calculators/limit-estimator">Numerical limit estimator</a></li>
+<li><a href="what-a-derivative-measures">What a derivative actually measures</a></li>
+<li><a href="sequences-series-infinite-sums">Sequences, series, and infinite sums</a></li>
+<li><a href="implicit-differentiation-intuition">Implicit differentiation intuition</a></li>
+<li><a href="../topics/calculus-foundations">Calculus foundations</a></li>
+<li><a href="../topics/real-analysis-proofs">Real analysis and proof habits</a></li>
+<li><a href="../pathways/intro-to-proofs">Intro to proofs pathway</a></li>
 <li><a href="./">Explainer study library</a></li>
 <li><a href="../glossary/#epsilon-delta">Glossary: epsilon delta</a></li>
 <li><a href="../glossary/#limit">Glossary: limit</a></li>
@@ -426,6 +438,8 @@
 </article>
 </div>
 
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/explainers/implicit-differentiation-intuition"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard covered with handwritten curves and calculus equations." loading="lazy" decoding="async"><span>Implicit Differentiation Intuition, Higher Math Guide</span></a><a class="rr23c" href="/calculators/epsilon-delta-finder"><img src="/images/calculators.webp" width="320" height="180" alt="A scientific calculator used as a numerical check beside handwritten limits." loading="lazy" decoding="async"><span>Epsilon Delta Finder, Higher Math Guide</span></a><a class="rr23c" href="/explainers/convergence-tests-series"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten series and convergence notes." loading="lazy" decoding="async"><span>Convergence Tests for Series, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -519,7 +533,7 @@
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

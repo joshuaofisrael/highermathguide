@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gram Schmidt Calculator with Steps, Higher Math Guide</title>
-<meta name="description" content="Gram Schmidt calculator with steps for orthogonal vectors, unit vectors, and QR factors. Exact fractions for two to four vectors.">
-<link rel="canonical" href="https://highermathguide.com/calculators/gram-schmidt.html">
+<title>Gram Schmidt Calculator with Steps and the Formula</title>
+<meta name="description" content="Gram Schmidt calculator with steps, plus the formula: each uₖ is vₖ minus its projections. Orthogonal and unit vectors, QR factors, exact fractions.">
+<link rel="canonical" href="https://highermathguide.com/calculators/gram-schmidt">
 <meta name="theme-color" content="#2f4a7a">
-<meta property="og:title" content="Gram Schmidt Calculator with Steps, Higher Math Guide">
-<meta property="og:description" content="Gram Schmidt calculator with steps for orthogonal vectors, unit vectors, and QR factors. Exact fractions for two to four vectors.">
+<meta property="og:title" content="Gram Schmidt Calculator with Steps and the Formula">
+<meta property="og:description" content="Gram Schmidt calculator with steps, plus the formula: each uₖ is vₖ minus its projections. Orthogonal and unit vectors, QR factors, exact fractions.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://highermathguide.com/calculators/gram-schmidt.html">
+<meta property="og:url" content="https://highermathguide.com/calculators/gram-schmidt">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/calculators.webp">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta property="og:image:alt" content="A calculator and handwritten orthogonal vectors on a wooden desk.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Gram Schmidt Calculator with Steps, Higher Math Guide">
-<meta name="twitter:description" content="Gram Schmidt calculator with steps for orthogonal vectors, unit vectors, and QR factors. Exact fractions for two to four vectors.">
+<meta name="twitter:title" content="Gram Schmidt Calculator with Steps and the Formula">
+<meta name="twitter:description" content="Gram Schmidt calculator with steps, plus the formula: each uₖ is vₖ minus its projections. Orthogonal and unit vectors, QR factors, exact fractions.">
 <meta name="twitter:image" content="https://highermathguide.com/images/calculators.webp">
 <meta name="twitter:image:alt" content="A calculator and handwritten orthogonal vectors on a wooden desk.">
 <link rel="stylesheet" href="../css/styles.css">
@@ -28,10 +28,10 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://highermathguide.com/calculators/gram-schmidt.html#webpage",
+      "@id": "https://highermathguide.com/calculators/gram-schmidt#webpage",
       "name": "Gram Schmidt Calculator",
-      "description": "Gram Schmidt calculator with steps for orthogonal vectors, unit vectors, and QR factors. Exact fractions for two to four vectors.",
-      "url": "https://highermathguide.com/calculators/gram-schmidt.html",
+      "description": "Gram Schmidt calculator with steps, plus the formula: each uₖ is vₖ minus its projections. Orthogonal and unit vectors, QR factors, exact fractions.",
+      "url": "https://highermathguide.com/calculators/gram-schmidt",
       "isPartOf": {
         "@type": "WebSite",
         "name": "Higher Math Guide",
@@ -39,21 +39,21 @@
         "publisher": { "@id": "https://highermathguide.com/#organization" }
       },
       "publisher": { "@id": "https://highermathguide.com/#organization" },
-      "breadcrumb": { "@id": "https://highermathguide.com/calculators/gram-schmidt.html#breadcrumb" }
+      "breadcrumb": { "@id": "https://highermathguide.com/calculators/gram-schmidt#breadcrumb" }
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://highermathguide.com/calculators/gram-schmidt.html#breadcrumb",
+      "@id": "https://highermathguide.com/calculators/gram-schmidt#breadcrumb",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://highermathguide.com/" },
         { "@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://highermathguide.com/calculators/" },
-        { "@type": "ListItem", "position": 3, "name": "Gram Schmidt calculator", "item": "https://highermathguide.com/calculators/gram-schmidt.html" }
+        { "@type": "ListItem", "position": 3, "name": "Gram Schmidt calculator", "item": "https://highermathguide.com/calculators/gram-schmidt" }
       ]
     },
     {
       "@type": "FAQPage",
-      "@id": "https://highermathguide.com/calculators/gram-schmidt.html#faq",
-      "url": "https://highermathguide.com/calculators/gram-schmidt.html",
+      "@id": "https://highermathguide.com/calculators/gram-schmidt#faq",
+      "url": "https://highermathguide.com/calculators/gram-schmidt",
       "mainEntity": [
         {
           "@type": "Question",
@@ -114,10 +114,10 @@
     },
     {
       "@type": "WebApplication",
-      "@id": "https://highermathguide.com/calculators/gram-schmidt.html#app",
+      "@id": "https://highermathguide.com/calculators/gram-schmidt#app",
       "name": "Gram Schmidt Calculator",
-      "url": "https://highermathguide.com/calculators/gram-schmidt.html",
-      "description": "Gram Schmidt calculator with steps for orthogonal vectors, unit vectors, and QR factors. Exact fractions for two to four vectors.",
+      "url": "https://highermathguide.com/calculators/gram-schmidt",
+      "description": "Gram Schmidt calculator with steps, plus the formula: each uₖ is vₖ minus its projections. Orthogonal and unit vectors, QR factors, exact fractions.",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Any",
       "browserRequirements": "Requires JavaScript",
@@ -140,7 +140,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -161,30 +160,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -219,8 +223,8 @@
 <header class="hero" style="border:none;margin:0;padding-bottom:0.5rem">
 <p class="section-kicker">Orthonormal bases</p>
 <h1>Gram Schmidt calculator</h1>
-<p class="byline">By the Higher Math Guide editorial team. Last reviewed: 20 November 2026.</p>
-<p class="article-meta">Calculator · Runs offline in your browser · Educational only · Updated 20 Nov 2026</p>
+<p class="byline">By the Higher Math Guide editorial team. Last reviewed: 29 December 2026.</p>
+<p class="article-meta">Calculator · Runs offline in your browser · Educational only · Updated 29 Dec 2026</p>
 </header>
 <p class="edu-note">Educational tool; results are estimates for learning, verify with your textbook or instructor.</p>
 <figure class="page-banner is-slim">
@@ -229,9 +233,13 @@
 </figure>
 <div class="article-body">
 <p>This page is a Gram Schmidt calculator with steps. It takes two, three, or four vectors in dimension 2, 3, or 4 and builds an orthogonal set, then unit vectors, then the QR factors when the vectors are independent. Each entry can be an integer, a decimal, or a fraction such as 3/4. A decimal is an exact fraction of a power of ten, so 0.5 is 1/2. The projections stay exact.</p>
+<h2>The Gram Schmidt formula</h2>
+<p>Start with vectors v₁, v₂, …, vₙ. Keep the first one, then strip from each later vector its projection onto every orthogonal vector you've already built:</p>
+<p style="overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:0.8rem 1rem">u₁ = v₁<br>u₂ = v₂ − ((v₂ · u₁) / (u₁ · u₁)) u₁<br>u₃ = v₃ − ((v₃ · u₁) / (u₁ · u₁)) u₁ − ((v₃ · u₂) / (u₂ · u₂)) u₂<br>uₖ = vₖ − Σ over j &lt; k of ((vₖ · uⱼ) / (uⱼ · uⱼ)) uⱼ<br>eₖ = uₖ / ‖uₖ‖</p>
+<p>The u's are orthogonal and the e's are orthonormal. For the default vectors in the box below that gives u₂ = (1/2, −1/2, 1) and u₃ = (−2/3, 2/3, 2/3). Why the projection coefficient has to be (v · u) / (u · u), with pictures, is in the <a href="../explainers/gram-schmidt-process">Gram Schmidt process explainer</a>.</p>
 <p>The projection of a vector a onto a nonzero vector u is ((a · u) / (u · u)) u. Subtract that piece and the remainder is orthogonal to u. Do this for each new vector, projecting onto the orthogonal vectors already built, not onto the original list. That is the classical Gram Schmidt process. With exact fractions it agrees with the modified process. Decimal software often prefers the modified order because rounding can tilt the classical vectors off orthogonality. This page does not round.</p>
 <p>A zero remainder means the new vector was already in the span of the earlier ones. The set is linearly dependent, that direction has no unit vector, and the page will not invent a QR factorization of the full list. Dividing a nonzero orthogonal vector by its length makes a unit vector. The length is a square root. The page pulls perfect squares out of the root, so a squared length of 2 produces factors of sqrt(2), and a squared length of 25 produces an exact fraction with no radical.</p>
-<p>The box opens on (1, 1, 0), (1, 0, 1), and (0, 1, 1). The same arithmetic is written below, so you can read it with scripts turned off. A single dot product, without the whole process, is the <a href="vector-ops.html">vector operations calculator</a>. Dependence of a list by row reduction is the <a href="rref.html">reduced row echelon form calculator</a>. The map of the course is <a href="../topics/linear-algebra.html">linear algebra</a>.</p>
+<p>The box opens on (1, 1, 0), (1, 0, 1), and (0, 1, 1). The same arithmetic is written below, so you can read it with scripts turned off. A single dot product, without the whole process, is the <a href="vector-ops">vector operations calculator</a>. Dependence of a list by row reduction is the <a href="rref">reduced row echelon form calculator</a>. The map of the course is <a href="../topics/linear-algebra">linear algebra</a>.</p>
 </div>
 
 <form class="calc-panel wide" id="gs-form" style="margin:1.5rem 0;max-width:100%" autocomplete="off">
@@ -276,6 +284,17 @@ Show unit vectors and QR factors
 </div>
 </form>
 
+<section class="hm23-gs" id="worked-3-vector"><!--hm23--><h2>Worked example: three vectors in space</h2>
+<p>Take $\mathbf{v}_1=(1,1,1)$, $\mathbf{v}_2=(1,0,1)$ and $\mathbf{v}_3=(0,1,1)$, in that order. Type them into the calculator above to see the same steps.</p>
+<ol>
+<li><strong>First vector.</strong> $\mathbf{u}_1=\mathbf{v}_1=(1,1,1)$, and $\mathbf{u}_1\cdot\mathbf{u}_1=3$.</li>
+<li><strong>Second vector.</strong> $\mathbf{v}_2\cdot\mathbf{u}_1=1+0+1=2$, so the coefficient is $2/3$. The projection is $\tfrac{2}{3}(1,1,1)=(\tfrac{2}{3},\tfrac{2}{3},\tfrac{2}{3})$. Subtract: $\mathbf{u}_2=(1,0,1)-(\tfrac{2}{3},\tfrac{2}{3},\tfrac{2}{3})=(\tfrac{1}{3},-\tfrac{2}{3},\tfrac{1}{3})$. Check: $\mathbf{u}_2\cdot\mathbf{u}_1=\tfrac{1}{3}-\tfrac{2}{3}+\tfrac{1}{3}=0$.</li>
+<li><strong>Third vector, first projection.</strong> $\mathbf{u}_2\cdot\mathbf{u}_2=\tfrac{1}{9}+\tfrac{4}{9}+\tfrac{1}{9}=\tfrac{2}{3}$. Now $\mathbf{v}_3\cdot\mathbf{u}_1=0+1+1=2$, coefficient $2/3$, projection $(\tfrac{2}{3},\tfrac{2}{3},\tfrac{2}{3})$. Subtracting gives $(-\tfrac{2}{3},\tfrac{1}{3},\tfrac{1}{3})$.</li>
+<li><strong>Third vector, second projection.</strong> $(-\tfrac{2}{3},\tfrac{1}{3},\tfrac{1}{3})\cdot\mathbf{u}_2=-\tfrac{2}{9}-\tfrac{2}{9}+\tfrac{1}{9}=-\tfrac{1}{3}$, and dividing by $\tfrac{2}{3}$ gives coefficient $-\tfrac{1}{2}$. The projection is $-\tfrac{1}{2}(\tfrac{1}{3},-\tfrac{2}{3},\tfrac{1}{3})=(-\tfrac{1}{6},\tfrac{1}{3},-\tfrac{1}{6})$. Subtract: $\mathbf{u}_3=(-\tfrac{2}{3}+\tfrac{1}{6},\ \tfrac{1}{3}-\tfrac{1}{3},\ \tfrac{1}{3}+\tfrac{1}{6})=(-\tfrac{1}{2},0,\tfrac{1}{2})$.</li>
+<li><strong>Check orthogonality.</strong> $\mathbf{u}_3\cdot\mathbf{u}_1=-\tfrac{1}{2}+\tfrac{1}{2}=0$ and $\mathbf{u}_3\cdot\mathbf{u}_2=-\tfrac{1}{6}+\tfrac{1}{6}=0$.</li>
+<li><strong>Unit vectors.</strong> $\|\mathbf{u}_1\|=\sqrt{3}$, $\|\mathbf{u}_2\|=\sqrt{2/3}=\sqrt{6}/3$, $\|\mathbf{u}_3\|=\sqrt{1/2}=\sqrt{2}/2$. So $\mathbf{e}_1=(\tfrac{\sqrt{3}}{3},\tfrac{\sqrt{3}}{3},\tfrac{\sqrt{3}}{3})$, $\mathbf{e}_2=(\tfrac{\sqrt{6}}{6},-\tfrac{\sqrt{6}}{3},\tfrac{\sqrt{6}}{6})$ and $\mathbf{e}_3=(-\tfrac{\sqrt{2}}{2},0,\tfrac{\sqrt{2}}{2})$.</li>
+</ol>
+<p>The common slip is in step 4: project onto $\mathbf{u}_2$, the orthogonal vector you just built, not onto the original $\mathbf{v}_2$. The <a href="../explainers/gram-schmidt-process">Gram Schmidt process explainer</a> shows why, and the default example further down this page works through a different set of three vectors with the QR factors.</p></section>
 <div class="article-body">
 <h2>What the process is doing</h2>
 <p>An orthogonal set is a list of nonzero vectors whose pairwise dot products are zero. An orthonormal set is an orthogonal set in which every vector has length 1. The Gram Schmidt process starts with a list that may be neither, and it builds the orthogonal list one vector at a time. The first vector is copied. Each later vector loses its projections onto the directions already accepted. What survives is perpendicular to all of them.</p>
@@ -325,26 +344,46 @@ Row 2: 0, sqrt(6)/2, sqrt(6)/6
 Row 3: 0, 0, 2 sqrt(3)/3
 Check passed: Q times R rebuilds the input matrix whose columns are v₁ through v₃.</pre>
 
+<h2>Checking the orthonormal basis by hand</h2>
+<p>Normalizing each orthogonal vector is only half the job. The other half is confirming the unit vectors actually form an orthonormal set, which means Qᵀ Q is the identity matrix: every column has length 1, and every pair of distinct columns has dot product 0. For the three unit vectors above, e₁ = (√2/2, √2/2, 0), e₂ = (√6/6, −√6/6, √6/3), and e₃ = (−√3/3, √3/3, √3/3), the six checks are:</p>
+<p style="overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:0.8rem 1rem">e₁ · e₁ = 2(√2/2)² = 2(1/2) = 1<br>e₂ · e₂ = 2(√6/6)² + (√6/3)² = 1/6 + 1/6 + 2/3 = 1<br>e₃ · e₃ = 3(√3/3)² = 3(1/3) = 1<br>e₁ · e₂ = (√2/2)(√6/6) + (√2/2)(−√6/6) + 0 = 0<br>e₁ · e₃ = (√2/2)(−√3/3) + (√2/2)(√3/3) + 0 = 0<br>e₂ · e₃ = (√6/6)(−√3/3) + (−√6/6)(√3/3) + (√6/3)(√3/3) = 0</p>
+<p>Each length comes out to exactly 1, and every cross pair cancels to exactly 0, with no rounding anywhere. That is what it means for the calculator's unit vectors to be orthonormal, not only orthogonal. If a hand check like this one does not come out this cleanly for your own numbers, go back one step. A dot product that is close to 0 but not exactly 0 usually means a fraction was simplified too early, not that the process is approximate.</p>
+
 <h2>Common mistakes</h2>
 <p>The first mistake is projecting onto the original vectors after the first step. For v₃ you must use the orthogonal remainder of v₂, not v₂ itself. Using v₂ leaves a remainder that is not perpendicular to the second direction.</p>
 <p>The second mistake is treating a different order as a wrong answer. Swap v₁ and v₂ and the orthogonal vectors change. The span does not. If a homework key starts with a different vector, reorder the rows before you compare.</p>
 <p>The third mistake is normalizing too early and then rounding. The orthogonal vector (1/2, −1/2, 1) has squared length 3/2. Its unit vector is exact: (sqrt(6)/6, −sqrt(6)/6, sqrt(6)/3). A decimal such as 0.408 can fail a later dot product check even though the algebra was right.</p>
-<p>The fourth mistake is reading a zero remainder as a broken calculator. Zero means dependence. The <a href="../glossary/#linear-independence">linear independence</a> glossary line is the definition that remainder is testing. You can also row reduce the matrix with these vectors as rows on the <a href="rref.html">RREF calculator</a>. A zero row there is the same news.</p>
-<div class="callout pitfall"><strong>Pitfall.</strong> This page uses the ordinary dot product. If your basis is not orthonormal and the inner product is a different formula, these lengths and angles are the wrong ones. The four properties of an inner product, and a weighted example, are on <a href="../explainers/inner-product-spaces.html">inner product spaces</a>. Eigenvectors from the <a href="eigenvalue-3x3.html">3x3 eigenvalue calculator</a> are a different basis. They are not the output of Gram Schmidt unless the matrix was symmetric and you were building an orthonormal eigenbasis by hand.</div>
+<p>The fourth mistake is reading a zero remainder as a broken calculator. Zero means dependence. The <a href="../glossary/#linear-independence">linear independence</a> glossary line is the definition that remainder is testing. You can also row reduce the matrix with these vectors as rows on the <a href="rref">RREF calculator</a>. A zero row there is the same news.</p>
+<div class="callout pitfall"><strong>Pitfall.</strong> This page uses the ordinary dot product. If your basis is not orthonormal and the inner product is a different formula, these lengths and angles are the wrong ones. The four properties of an inner product, and a weighted example, are on <a href="../explainers/inner-product-spaces">inner product spaces</a>. Eigenvectors from the <a href="eigenvalue-3x3">3x3 eigenvalue calculator</a> are a different basis. They are not the output of Gram Schmidt unless the matrix was symmetric and you were building an orthonormal eigenbasis by hand.</div>
+
+<!-- method-notes-start -->
+<h2 id="derivation">Derivation</h2>
+<p>Keep the first vector. For each later vector, subtract its projections onto the vectors already kept. The projection of $v$ onto a nonzero vector $u$ is $(u\cdot v)/(u\cdot u)$ times $u$, using the ordinary dot product. The remainder is orthogonal to each vector already kept. An optional last step divides by the length to produce a unit vector. The nonzero remainders span the same subspace as the original list. The order changes which orthogonal vectors you get, and it does not change that span. A remainder of zero means the new vector was already in the span, so the set is linearly dependent.</p>
+<h2 id="assumptions">Assumptions</h2>
+<p>The inner product is the ordinary dot product. The page accepts two to four vectors and keeps exact fractions. A decimal is a fraction of a power of ten. Unit vectors still contain a square root when the squared length is not a perfect square. That square root is exact. It is not a request to round.</p>
+<h2 id="failure-cases">Failure cases</h2>
+<p>A different inner product makes these lengths and angles the wrong ones. Normalizing before the subtractions, or rounding a square root early, can spoil a later dot product check. A zero remainder is dependence, not a broken run. Swapping the input order and then comparing against a key that used the old order will look like a wrong answer when both answers span the same subspace.</p>
+<p>This derivation, these assumptions, and these failure cases were added on 6 December 2026. The sources for this method are the ones already listed on this page.</p>
+<!-- method-notes-end -->
+
+<aside class="callout" aria-label="Check another factorization">
+<strong>Check another factorization.</strong>
+<p>Gram Schmidt turns a list of vectors into an orthonormal basis and a QR factorization built from projections. The <a href="lu-decomposition">LU decomposition calculator</a> factors the same kind of square matrix a different way, from row elimination rather than from orthogonality, and it does not need the columns to be orthogonal at all. If you only need to confirm a list is linearly independent before you orthonormalize it, run it through the <a href="rref">reduced row echelon form calculator</a> first and look for a free column.</p>
+</aside>
 
 <h2>Related reading</h2>
-<p>For why the process works, three worked examples by hand and what happens with a dependent set, read <a href="../explainers/gram-schmidt-process.html">the Gram Schmidt process explained</a>.</p>
-<p>The surrounding map is the <a href="../topics/linear-algebra.html">linear algebra</a> pillar, and the ordered route is the <a href="../pathways/linear-algebra-first-course.html">linear algebra first course</a>. Glossary lines for <a href="../glossary/#vector">vector</a>, <a href="../glossary/#span">span</a>, <a href="../glossary/#basis">basis</a>, and <a href="../glossary/#linear-independence">linear independence</a> are the words this arithmetic is about. A dot product you already computed can be checked on the <a href="vector-ops.html">vector operations calculator</a>. That page does not run this process.</p>
-<p>Once the columns are orthonormal, a later course multiplies by Q transpose instead of inverting Q, because Q transpose Q is the identity. The factors on the <a href="lu-decomposition.html">LU decomposition calculator</a> are a different splitting, from elimination rather than from orthogonality. Do not mix the two letters.</p>
+<p>For why the process works, three worked examples by hand and what happens with a dependent set, read <a href="../explainers/gram-schmidt-process">the Gram Schmidt process explained</a>.</p>
+<p>The surrounding map is the <a href="../topics/linear-algebra">linear algebra</a> pillar, and the ordered route is the <a href="../pathways/linear-algebra-first-course">linear algebra first course</a>. Glossary lines for <a href="../glossary/#vector">vector</a>, <a href="../glossary/#span">span</a>, <a href="../glossary/#basis">basis</a>, and <a href="../glossary/#linear-independence">linear independence</a> are the words this arithmetic is about. A dot product you already computed can be checked on the <a href="vector-ops">vector operations calculator</a>. That page does not run this process.</p>
+<p>Once the columns are orthonormal, a later course multiplies by Q transpose instead of inverting Q, because Q transpose Q is the identity. The factors on the <a href="lu-decomposition">LU decomposition calculator</a> are a different splitting, from elimination rather than from orthogonality. Do not mix the two letters.</p>
 <div class="callout warning"><strong>Disclaimer.</strong> Educational estimate only. This page is not a computer algebra system and not a proof. See the <a href="../disclaimer/">site disclaimer</a> and the <a href="../faq/#calculators">FAQ on calculators versus understanding</a>.</div>
 </div>
 
 <h2>Sources</h2>
 <ul class="source-list">
 <li>Gilbert Strang, <em>Introduction to Linear Algebra</em>, fifth edition, Wellesley Cambridge Press, 2016. Orthogonal matrices and this process are Lecture 17 of his 18.06 course. <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-17-orthogonal-matrices-and-gram-schmidt/" rel="noopener">MIT OpenCourseWare 18.06, Lecture 17</a>, and the book notes at <a href="https://math.mit.edu/~gs/linearalgebra/" rel="noopener">math.mit.edu/~gs/linearalgebra</a>.</li>
-<li>The same course treats elimination factors separately. If you want L and U rather than Q and R, use the <a href="lu-decomposition.html">LU decomposition calculator</a> and Strang's Lecture 4, linked from that page.</li>
+<li>The same course treats elimination factors separately. If you want L and U rather than Q and R, use the <a href="lu-decomposition">LU decomposition calculator</a> and Strang's Lecture 4, linked from that page.</li>
 </ul>
-<p>Last reviewed: 20 November 2026.</p>
+<p>Last reviewed: 29 December 2026.</p>
 
 <h2>Common questions</h2>
 <section class="faq-item" id="steps">
@@ -376,18 +415,20 @@ Check passed: Q times R rebuilds the input matrix whose columns are v₁ through
 <a class="btn" href="../contact/">Suggest a topic or tool</a>
 </div>
 <div class="related"><h2>Related tools and explainers</h2><ul>
-<li><a href="../explainers/gram-schmidt-process.html">The Gram Schmidt process explained</a></li>
-<li><a href="../topics/linear-algebra.html">Linear algebra</a></li>
-<li><a href="vector-ops.html">Vector operations calculator</a></li>
-<li><a href="lu-decomposition.html">LU decomposition calculator</a></li>
-<li><a href="rref.html">Reduced row echelon form calculator</a></li>
-<li><a href="matrix-3x3.html">3 by 3 matrix calculator</a></li>
-<li><a href="eigenvalue-2x2.html">2 by 2 eigenvalue calculator</a></li>
-<li><a href="eigenvalue-3x3.html">3x3 eigenvalue calculator</a></li>
+<li><a href="../explainers/gram-schmidt-process">The Gram Schmidt process explained</a></li>
+<li><a href="../topics/linear-algebra">Linear algebra</a></li>
+<li><a href="vector-ops">Vector operations calculator</a></li>
+<li><a href="lu-decomposition">LU decomposition calculator</a></li>
+<li><a href="rref">Reduced row echelon form calculator</a></li>
+<li><a href="matrix-3x3">3 by 3 matrix calculator</a></li>
+<li><a href="eigenvalue-2x2">2 by 2 eigenvalue calculator</a></li>
+<li><a href="eigenvalue-3x3">3x3 eigenvalue calculator</a></li>
 </ul></div>
 </article>
 </div>
 
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/calculators/eigenvalue-3x3"><img src="/images/calculators.webp" width="320" height="180" alt="A calculator and pencil beside handwritten matrix arithmetic." loading="lazy" decoding="async"><span>3x3 Eigenvalue Calculator with Steps, Higher Math Guide</span></a><a class="rr23c" href="/calculators/lu-decomposition"><img src="/images/calculators.webp" width="320" height="180" alt="A calculator and a handwritten triangular matrix on a wooden desk." loading="lazy" decoding="async"><span>LU Decomposition Calculator with Steps, Higher Math Guide</span></a><a class="rr23c" href="/calculators/matrix-3x3"><img src="/images/calculators.webp" width="320" height="180" alt="A calculator on a wooden desk beside handwritten arithmetic." loading="lazy" decoding="async"><span>3 by 3 Matrix Calculator with Steps, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -482,7 +523,7 @@ Check passed: Q times R rebuilds the input matrix whose columns are v₁ through
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

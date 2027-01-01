@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Convergence Tests for Series, Higher Math Guide</title>
 <meta name="description" content="Comparison, ratio, and root tests for infinite series explained with partial sums and the cases where each test stays silent.">
-<link rel="canonical" href="https://highermathguide.com/explainers/convergence-tests-series.html">
+<link rel="canonical" href="https://highermathguide.com/explainers/convergence-tests-series">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="Convergence Tests for Series, Higher Math Guide">
 <meta property="og:description" content="Comparison, ratio, and root tests for infinite series explained with partial sums and the cases where each test stays silent.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/convergence-tests-series.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/convergence-tests-series">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/hero-chalkboard.webp">
 <meta property="og:image:width" content="1280">
@@ -34,7 +34,7 @@
       "@type": "Article",
       "headline": "Convergence Tests for Series",
       "description": "Comparison, ratio, and root tests for infinite series explained with partial sums and the cases where each test stays silent.",
-      "url": "https://highermathguide.com/explainers/convergence-tests-series.html",
+      "url": "https://highermathguide.com/explainers/convergence-tests-series",
       "author": {
         "@type": "Organization",
         "@id": "https://highermathguide.com/#organization",
@@ -64,7 +64,7 @@
     },
     {
       "@type": "FAQPage",
-      "url": "https://highermathguide.com/explainers/convergence-tests-series.html",
+      "url": "https://highermathguide.com/explainers/convergence-tests-series",
       "publisher": {
         "@type": "Organization",
         "@id": "https://highermathguide.com/#organization",
@@ -126,7 +126,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/explainers/convergence-tests-series.html#breadcrumb",
+  "@id": "https://highermathguide.com/explainers/convergence-tests-series#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -144,7 +144,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "Convergence tests for series without fog",
-      "item": "https://highermathguide.com/explainers/convergence-tests-series.html"
+      "item": "https://highermathguide.com/explainers/convergence-tests-series"
     }
   ]
 }
@@ -154,7 +154,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -175,30 +174,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -237,7 +241,7 @@
 </figure>
 <div class="article-body">
 <p>An infinite series is not a long plus sign. It is a <a href="../glossary/#sequence">sequence</a> of <a href="../glossary/#partial-sum">partial sums</a>. The series $\sum a_n$ <a href="../glossary/#convergence">converges</a> when $s_N=a_1+\cdots+a_N$ approaches a finite number. It diverges when that sequence of sums does not. Tests exist because you often cannot write $s_N$ in closed form. A good test answers one question only. Do those partial sums settle?</p>
-<p>This page treats three workhorses: the <a href="../glossary/#comparison-test">comparison test</a>, the <a href="../glossary/#ratio-test">ratio test</a>, and the <a href="../glossary/#root-test">root test</a>. They are cousins, not rivals. Comparison borrows a <a href="../glossary/#series">series</a> you already understand. Ratio and root ask whether your terms eventually look geometric. Read this after <a href="sequences-series-infinite-sums.html">sequences, series, and when infinite sums make sense</a>, not instead of it. The topic map is <a href="../topics/calculus-foundations.html">calculus foundations</a>. If you want the habit of writing the hypothesis before the verdict, use <a href="../topics/real-analysis-proofs.html">real analysis and proof habits</a> and the <a href="../pathways/intro-to-proofs.html">intro to proofs</a> pathway. A course shaped order that includes this page is the <a href="../pathways/ap-calc-ab-bridge.html">AP Calculus AB bridge</a>.</p>
+<p>This page treats three workhorses: the <a href="../glossary/#comparison-test">comparison test</a>, the <a href="../glossary/#ratio-test">ratio test</a>, and the <a href="../glossary/#root-test">root test</a>. They are cousins, not rivals. Comparison borrows a <a href="../glossary/#series">series</a> you already understand. Ratio and root ask whether your terms eventually look geometric. Read this after <a href="sequences-series-infinite-sums">sequences, series, and when infinite sums make sense</a>, not instead of it. The topic map is <a href="../topics/calculus-foundations">calculus foundations</a>. If you want the habit of writing the hypothesis before the verdict, use <a href="../topics/real-analysis-proofs">real analysis and proof habits</a> and the <a href="../pathways/intro-to-proofs">intro to proofs</a> pathway. A course shaped order that includes this page is the <a href="../pathways/ap-calc-ab-bridge">AP Calculus AB bridge</a>.</p>
 
 <h2>The term test, which never proves convergence</h2>
 <p>If $a_n$ does not go to $0$, the series diverges. Partial sums cannot settle if each new term stays a fixed distance away from zero. That is the term test, sometimes called the divergence test. It never proves convergence. Terms can go to zero slowly, and the sum can still run off.</p>
@@ -303,14 +307,14 @@
 </ol>
 
 <h2>A finite sum is a picture, not a verdict</h2>
-<p>The <a href="../calculators/sequence-series.html">arithmetic and geometric sequence calculator</a> reports a term $a_n$ and a finite sum $S_n$. It does not test an arbitrary series. Harmonic terms are not an arithmetic or geometric list, so they do not belong in that form. A geometric series does. A Taylor polynomial is another finite object: the <a href="../calculators/taylor-polynomial.html">Taylor polynomial calculator</a> writes the degree-n truncation and a Lagrange bound. The factorial in those denominators is why the ratio test is the natural test for many Taylor tails. The bound is not itself a convergence proof for the infinite series.</p>
+<p>The <a href="../calculators/sequence-series">arithmetic and geometric sequence calculator</a> reports a term $a_n$ and a finite sum $S_n$. It does not test an arbitrary series. Harmonic terms are not an arithmetic or geometric list, so they do not belong in that form. A geometric series does. A Taylor polynomial is another finite object: the <a href="../calculators/taylor-polynomial">Taylor polynomial calculator</a> writes the degree-n truncation and a Lagrange bound. The factorial in those denominators is why the ratio test is the natural test for many Taylor tails. The bound is not itself a convergence proof for the infinite series.</p>
 <div class="callout"><strong>Try it.</strong> Choose a geometric sequence with first term $1$, common ratio $1/2$, and $n=10$. The finite sum is $2-1/512$, which sits just under $2$. The infinite sum, when $|r|&lt;1$, is the first term divided by $1-r$, here $1/(1-1/2)=2$. The calculator is showing the finite sum only. The approach toward $2$ supports the geometric test you already know. It is not a new test, and the same screen cannot tell you that $\sum 1/n^2$ converges. For that, you still owe a comparison or an integral argument from your course.</div>
 <p>Watching $S_n$ level off can support a guess before you pick a test. A large $S_n$ is not divergence, and a calm $S_n$ is not convergence. Partial sums of the harmonic series grow slowly. A short window looks tame and the series still diverges. Trust the hypothesis of the test you invoked, then the verdict.</p>
 <div class="cta-panel">
 <p>Compute a finite geometric sum you can also do by hand. Then say what that number is not: it is not a convergence proof for a series the tool cannot see.</p>
-<a class="btn" href="../calculators/sequence-series.html">Open the sequence and series calculator</a>
+<a class="btn" href="../calculators/sequence-series">Open the sequence and series calculator</a>
 </div>
-<p>If the limit language under "approaches" is the actual gap, read <a href="epsilon-delta-intuition.html">epsilon delta intuition</a> before you stack more tests. The <a href="../calculators/limit-estimator.html">numerical limit estimator</a> can sample a successive ratio such as $n/(n+1)$ and show it nearing $1$. That sample is still not the ratio test. The test is the limit, together with the three way split above. Glossary lines that repay a second look: <a href="../glossary/#series">series</a>, <a href="../glossary/#partial-sum">partial sum</a>, <a href="../glossary/#convergence">convergence</a>.</p>
+<p>If the limit language under "approaches" is the actual gap, read <a href="epsilon-delta-intuition">epsilon delta intuition</a> before you stack more tests. The <a href="../calculators/limit-estimator">numerical limit estimator</a> can sample a successive ratio such as $n/(n+1)$ and show it nearing $1$. That sample is still not the ratio test. The test is the limit, together with the three way split above. Glossary lines that repay a second look: <a href="../glossary/#series">series</a>, <a href="../glossary/#partial-sum">partial sum</a>, <a href="../glossary/#convergence">convergence</a>.</p>
 
 <h2>Citations and further reading</h2>
 <ul class="source-list">
@@ -341,18 +345,18 @@
 </section>
 <section class="faq-item" id="which-tool">
 <h2>Which calculator should I use with this page?</h2>
-<p>The <a href="../calculators/sequence-series.html">arithmetic and geometric sequence calculator</a>. It reports a single term and a finite partial sum. A geometric series with first term $1$ and ratio $1/2$ has finite sums approaching $2$. That picture is not a proof. The tool cannot test the harmonic series, because that series is neither arithmetic nor geometric.</p>
+<p>The <a href="../calculators/sequence-series">arithmetic and geometric sequence calculator</a>. It reports a single term and a finite partial sum. A geometric series with first term $1$ and ratio $1/2$ has finite sums approaching $2$. That picture is not a proof. The tool cannot test the harmonic series, because that series is neither arithmetic nor geometric.</p>
 </section>
 
 <div class="related"><h2>Related</h2><ul>
-<li><a href="../calculators/sequence-series.html">Arithmetic and geometric sequence calculator</a></li>
-<li><a href="../calculators/taylor-polynomial.html">Taylor polynomial calculator</a></li>
-<li><a href="sequences-series-infinite-sums.html">Sequences, series, and when infinite sums make sense</a></li>
-<li><a href="epsilon-delta-intuition.html">Epsilon delta intuition</a></li>
-<li><a href="../topics/calculus-foundations.html">Calculus foundations</a></li>
-<li><a href="../topics/real-analysis-proofs.html">Real analysis and proof habits</a></li>
-<li><a href="../pathways/ap-calc-ab-bridge.html">AP Calculus AB bridge</a></li>
-<li><a href="../pathways/intro-to-proofs.html">Intro to proofs</a></li>
+<li><a href="../calculators/sequence-series">Arithmetic and geometric sequence calculator</a></li>
+<li><a href="../calculators/taylor-polynomial">Taylor polynomial calculator</a></li>
+<li><a href="sequences-series-infinite-sums">Sequences, series, and when infinite sums make sense</a></li>
+<li><a href="epsilon-delta-intuition">Epsilon delta intuition</a></li>
+<li><a href="../topics/calculus-foundations">Calculus foundations</a></li>
+<li><a href="../topics/real-analysis-proofs">Real analysis and proof habits</a></li>
+<li><a href="../pathways/ap-calc-ab-bridge">AP Calculus AB bridge</a></li>
+<li><a href="../pathways/intro-to-proofs">Intro to proofs</a></li>
 <li><a href="./">Explainer study library</a></li>
 <li><a href="../glossary/#comparison-test">Glossary: comparison test</a></li>
 <li><a href="../glossary/#ratio-test">Glossary: ratio test</a></li>
@@ -364,6 +368,8 @@
 </article>
 </div>
 
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/explainers/sequences-series-infinite-sums"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten sums and sequences." loading="lazy" decoding="async"><span>Sequences, Series, and Infinite Sums, Higher Math Guide</span></a><a class="rr23c" href="/explainers/epsilon-delta-intuition"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten limit notation in a quiet study." loading="lazy" decoding="async"><span>Epsilon Delta Proofs, Step by Step, Higher Math Guide</span></a><a class="rr23c" href="/calculators/sequence-series"><img src="/images/calculators.webp" width="320" height="180" alt="A notebook of sums beside a scientific calculator." loading="lazy" decoding="async"><span>Sequence and Series Calculator, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -457,7 +463,7 @@
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bayes Theorem Without the Fog, Higher Math Guide</title>
 <meta name="description" content="Bayes theorem with classroom counts: reverse a conditional, keep the base rate, and see how new evidence updates the probability.">
-<link rel="canonical" href="https://highermathguide.com/explainers/bayes-theorem-without-fog.html">
+<link rel="canonical" href="https://highermathguide.com/explainers/bayes-theorem-without-fog">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="Bayes Theorem Without the Fog, Higher Math Guide">
 <meta property="og:description" content="Bayes theorem with classroom counts: reverse a conditional, keep the base rate, and see how new evidence updates the probability.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/bayes-theorem-without-fog.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/bayes-theorem-without-fog">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/statistics.webp">
 <meta property="og:image:width" content="1280">
@@ -34,7 +34,7 @@
       "@type": "Article",
       "headline": "Bayes Theorem Without the Fog",
       "description": "Bayes theorem with classroom counts: reverse a conditional, keep the base rate, and see how new evidence updates the probability.",
-      "url": "https://highermathguide.com/explainers/bayes-theorem-without-fog.html",
+      "url": "https://highermathguide.com/explainers/bayes-theorem-without-fog",
       "author": {
         "@type": "Organization",
         "@id": "https://highermathguide.com/#organization",
@@ -64,7 +64,7 @@
     },
     {
       "@type": "FAQPage",
-      "url": "https://highermathguide.com/explainers/bayes-theorem-without-fog.html",
+      "url": "https://highermathguide.com/explainers/bayes-theorem-without-fog",
       "publisher": {
         "@type": "Organization",
         "@id": "https://highermathguide.com/#organization",
@@ -126,7 +126,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/explainers/bayes-theorem-without-fog.html#breadcrumb",
+  "@id": "https://highermathguide.com/explainers/bayes-theorem-without-fog#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -144,7 +144,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "Bayes theorem without the fog",
-      "item": "https://highermathguide.com/explainers/bayes-theorem-without-fog.html"
+      "item": "https://highermathguide.com/explainers/bayes-theorem-without-fog"
     }
   ]
 }
@@ -154,7 +154,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -175,30 +174,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -237,7 +241,7 @@
 </figure>
 <div class="article-body">
 <p><a href="../glossary/#bayes-theorem">Bayes theorem</a> is a bookkeeping rule for reversing <a href="../glossary/#conditional-probability">conditional probabilities</a>. If you know how likely the evidence is under a hypothesis, and how common the hypothesis is beforehand, you can update after seeing the evidence. The algebra is short. The discipline is in naming the events clearly, and in refusing to treat $P(H\mid E)$ as if it were $P(E\mid H)$.</p>
-<p>This page is educational. It is not medical, legal, or diagnostic advice. The numbers below are classroom counts, chosen so the arithmetic stays visible. It belongs to the <a href="./">explainer library</a> and to the <a href="../topics/probability-statistics.html">probability and statistics</a> pillar. A <a href="../glossary/#probability">probability</a> here is a number in a model. It is not a promise about a particular person.</p>
+<p>This page is educational. It is not medical, legal, or diagnostic advice. The numbers below are classroom counts, chosen so the arithmetic stays visible. It belongs to the <a href="./">explainer library</a> and to the <a href="../topics/probability-statistics">probability and statistics</a> pillar. A <a href="../glossary/#probability">probability</a> here is a number in a model. It is not a promise about a particular person.</p>
 
 <h2>The formula, then the same formula in words</h2>
 <p>$$P(H\mid E)=\frac{P(E\mid H)\,P(H)}{P(E)}$$</p>
@@ -314,17 +318,17 @@
 </ol>
 
 <h2>Try it with the matching tools</h2>
-<p>The <a href="../calculators/bayes-theorem.html">Bayes theorem calculator</a> takes a prior $P(H)$, a likelihood $P(E\mid H)$, and $P(E\mid \text{not }H)$, then reports the posterior $P(H\mid E)$ with $P(E)$ written out. A second mode uses a population and a head count, so you can see expected true positives and false positives before the fraction. Use it after you can name each input in words. The page multiplies whatever you type. It will not repair a swapped conditional.</p>
-<div class="callout"><strong>Try it.</strong> On the <a href="../calculators/bayes-theorem.html">Bayes theorem calculator</a>, leave the defaults: prior $0.01$, likelihood $0.99$, and $P(E\mid \text{not }H)=0.05$. The posterior should land on $1/6$, about $16.7$ percent, which is the rare hall on this page (about $99$ true positives and about $495$ false positives in $10{,}000$ people). Then set the prior to $0.5$ and watch the posterior move to about $0.952$. The likelihood did not change. The base rate did. You can also switch to count mode with population $10000$ and $100$ people who have $H$.</div>
-<p>If the evidence is a count of successes, the <a href="../calculators/binomial-probability.html">binomial probability calculator</a> answers “$n$ independent trials, success probability $p$, chance of exactly $k$ successes.” That number can be a likelihood $P(E\mid H)$ once you choose a prior. On that page, set $n=10$, $p=0.8$, and read $P(X=8)$. Compare with $p=0.1$. Those two likelihoods are numbers you can drop into the Bayes calculator after you choose a prior on the box. The <a href="../calculators/normal-cdf.html">normal CDF and z score calculator</a> is a continuous cousin: how much mass sits below a cutoff under a normal curve.</p>
-<p>For choosing $k$ items from $n$, or for lining objects up, the <a href="../calculators/combinatorics.html">combinatorics calculator</a> is the counting bench. Bayes theorem still needs you to say which count is the hypothesis and which count is the evidence.</p>
+<p>The <a href="../calculators/bayes-theorem">Bayes theorem calculator</a> takes a prior $P(H)$, a likelihood $P(E\mid H)$, and $P(E\mid \text{not }H)$, then reports the posterior $P(H\mid E)$ with $P(E)$ written out. A second mode uses a population and a head count, so you can see expected true positives and false positives before the fraction. Use it after you can name each input in words. The page multiplies whatever you type. It will not repair a swapped conditional.</p>
+<div class="callout"><strong>Try it.</strong> On the <a href="../calculators/bayes-theorem">Bayes theorem calculator</a>, leave the defaults: prior $0.01$, likelihood $0.99$, and $P(E\mid \text{not }H)=0.05$. The posterior should land on $1/6$, about $16.7$ percent, which is the rare hall on this page (about $99$ true positives and about $495$ false positives in $10{,}000$ people). Then set the prior to $0.5$ and watch the posterior move to about $0.952$. The likelihood did not change. The base rate did. You can also switch to count mode with population $10000$ and $100$ people who have $H$.</div>
+<p>If the evidence is a count of successes, the <a href="../calculators/binomial-probability">binomial probability calculator</a> answers “$n$ independent trials, success probability $p$, chance of exactly $k$ successes.” That number can be a likelihood $P(E\mid H)$ once you choose a prior. On that page, set $n=10$, $p=0.8$, and read $P(X=8)$. Compare with $p=0.1$. Those two likelihoods are numbers you can drop into the Bayes calculator after you choose a prior on the box. The <a href="../calculators/normal-cdf">normal CDF and z score calculator</a> is a continuous cousin: how much mass sits below a cutoff under a normal curve.</p>
+<p>For choosing $k$ items from $n$, or for lining objects up, the <a href="../calculators/combinatorics">combinatorics calculator</a> is the counting bench. Bayes theorem still needs you to say which count is the hypothesis and which count is the evidence.</p>
 <div class="cta-panel">
 <p>Put the prior, the likelihood, and the false positive rate into the calculator, then come back and say the posterior in a sentence.</p>
-<a class="btn" href="../calculators/bayes-theorem.html">Open the Bayes theorem calculator</a>
+<a class="btn" href="../calculators/bayes-theorem">Open the Bayes theorem calculator</a>
 </div>
 
 <h2>Where this sits on the site</h2>
-<p>The surrounding map is the <a href="../topics/probability-statistics.html">probability and statistics</a> pillar. Related glossary terms: <a href="../glossary/#bayes-theorem">Bayes theorem</a>, <a href="../glossary/#conditional-probability">conditional probability</a>, <a href="../glossary/#random-variable">random variable</a>, <a href="../glossary/#expected-value">expected value</a>.</p>
+<p>The surrounding map is the <a href="../topics/probability-statistics">probability and statistics</a> pillar. Related glossary terms: <a href="../glossary/#bayes-theorem">Bayes theorem</a>, <a href="../glossary/#conditional-probability">conditional probability</a>, <a href="../glossary/#random-variable">random variable</a>, <a href="../glossary/#expected-value">expected value</a>.</p>
 
 <h2>Citations and further reading</h2>
 <ul class="source-list">
@@ -355,15 +359,15 @@
 </section>
 <section class="faq-item" id="which-tools">
 <h2>Which calculators pair with this page?</h2>
-<p>The <a href="../calculators/bayes-theorem.html">Bayes theorem calculator</a> updates a prior once you supply a likelihood and the chance of the evidence when the hypothesis is false. The <a href="../calculators/binomial-probability.html">binomial probability calculator</a> is for counts of successes under a fixed trial model. The <a href="../calculators/normal-cdf.html">normal CDF calculator</a> is for a continuous tail. Name the prior, the likelihood, and the posterior before you trust a digit.</p>
+<p>The <a href="../calculators/bayes-theorem">Bayes theorem calculator</a> updates a prior once you supply a likelihood and the chance of the evidence when the hypothesis is false. The <a href="../calculators/binomial-probability">binomial probability calculator</a> is for counts of successes under a fixed trial model. The <a href="../calculators/normal-cdf">normal CDF calculator</a> is for a continuous tail. Name the prior, the likelihood, and the posterior before you trust a digit.</p>
 </section>
 
 <div class="related"><h2>Related</h2><ul>
-<li><a href="../calculators/bayes-theorem.html">Bayes theorem calculator</a></li>
-<li><a href="../calculators/binomial-probability.html">Binomial probability calculator</a></li>
-<li><a href="../calculators/normal-cdf.html">Normal CDF and z score calculator</a></li>
-<li><a href="../calculators/combinatorics.html">Combinatorics calculator</a></li>
-<li><a href="../topics/probability-statistics.html">Probability and statistics topic</a></li>
+<li><a href="../calculators/bayes-theorem">Bayes theorem calculator</a></li>
+<li><a href="../calculators/binomial-probability">Binomial probability calculator</a></li>
+<li><a href="../calculators/normal-cdf">Normal CDF and z score calculator</a></li>
+<li><a href="../calculators/combinatorics">Combinatorics calculator</a></li>
+<li><a href="../topics/probability-statistics">Probability and statistics topic</a></li>
 <li><a href="./">Explainer study library</a></li>
 <li><a href="../glossary/#bayes-theorem">Glossary: Bayes theorem</a></li>
 <li><a href="../glossary/#conditional-probability">Glossary: conditional probability</a></li>
@@ -374,6 +378,8 @@
 </article>
 </div>
 
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/calculators/bayes-theorem"><img src="/images/statistics.webp" width="320" height="180" alt="Probability notes, a bell curve, and a calculator on a wooden desk." loading="lazy" decoding="async"><span>Bayes Theorem Calculator, Higher Math Guide</span></a><a class="rr23c" href="/explainers/central-limit-theorem-intuition"><img src="/images/central-limit-theorem-coins.webp" width="320" height="180" alt="A small pile of blank silver coins scattered on black velvet" loading="lazy" decoding="async"><span>The Central Limit Theorem Explained with Intuition: Higher Math Guide</span></a><a class="rr23c" href="/explainers/divergence-theorem-intuition"><img src="/images/divergence-theorem-cooling-towers.webp" width="320" height="180" alt="Industrial cooling towers releasing steam behind a chain-link fence" loading="lazy" decoding="async"><span>The Divergence Theorem Explained, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -467,7 +473,7 @@
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

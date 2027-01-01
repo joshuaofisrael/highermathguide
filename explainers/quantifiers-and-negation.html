@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quantifiers and Negation Explained, Higher Math Guide</title>
 <meta name="description" content="Universal and existential quantifiers in plain language, why their order matters, how negation flips them, and how that prepares epsilon delta proofs.">
-<link rel="canonical" href="https://highermathguide.com/explainers/quantifiers-and-negation.html">
+<link rel="canonical" href="https://highermathguide.com/explainers/quantifiers-and-negation">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="Quantifiers and Negation Explained, Higher Math Guide">
 <meta property="og:description" content="Universal and existential quantifiers in plain language, why their order matters, how negation flips them, and how that prepares epsilon delta proofs.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/quantifiers-and-negation.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/quantifiers-and-negation">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/hero-chalkboard.webp">
 <meta property="og:image:width" content="1280">
@@ -31,7 +31,7 @@
   "@type": "Article",
   "headline": "Quantifiers and negation explained",
   "description": "Universal and existential quantifiers in plain language, why their order matters, how negation flips them, and how that prepares epsilon delta proofs.",
-  "url": "https://highermathguide.com/explainers/quantifiers-and-negation.html",
+  "url": "https://highermathguide.com/explainers/quantifiers-and-negation",
   "author": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -63,7 +63,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "url": "https://highermathguide.com/explainers/quantifiers-and-negation.html",
+  "url": "https://highermathguide.com/explainers/quantifiers-and-negation",
   "publisher": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -114,7 +114,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/explainers/quantifiers-and-negation.html#breadcrumb",
+  "@id": "https://highermathguide.com/explainers/quantifiers-and-negation#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -132,7 +132,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "Quantifiers and negation explained",
-      "item": "https://highermathguide.com/explainers/quantifiers-and-negation.html"
+      "item": "https://highermathguide.com/explainers/quantifiers-and-negation"
     }
   ]
 }
@@ -142,7 +142,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -163,30 +162,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -219,7 +223,7 @@
 </header>
 <figure class="article-photo">
 <img src="../images/hero-chalkboard.webp" alt="A green chalkboard filled with handwritten calculus notes in a quiet study" width="1280" height="720" loading="lazy" decoding="async">
-<figcaption>Illustrative AI generated photo <a class="src" href="../image-policy/">Source</a></figcaption>
+<figcaption><a class="src" href="../image-policy/">Source</a></figcaption>
 </figure>
 <div class="article-body">
 
@@ -271,7 +275,7 @@ In words: there is a real number \(x\) such that no real \(y\) cubes to it. That
 
 <h2>The link to for every epsilon there exists a delta</h2>
 <p>Once the two quantifiers and their order are clear, the opening line of a limit definition is no longer a spell. Hammack even uses that sentence as a translation exercise: for every positive number \(\varepsilon\) there is a positive number \(\delta\) with a stated implication. The order is the meaning. You are given the tolerance first. Then you are allowed to choose a window, and that window may depend on the tolerance.</p>
-<p>The swapped sentence, "there exists a \(\delta\) such that for every \(\varepsilon\) the implication holds," would demand one window that works for every tolerance at once. That is a different, much stronger claim, and it is not the definition of a limit. The <a href="epsilon-delta-intuition.html">epsilon delta intuition</a> page is where you write the actual limit argument, with linear and other examples. This page only unpacks the two quantifiers that page is negotiating. The <a href="../pathways/intro-to-proofs.html">intro to proofs pathway</a> and the <a href="../topics/real-analysis-proofs.html">real analysis and proofs topic map</a> both treat that order as a habit you name before any algebra.</p>
+<p>The swapped sentence, "there exists a \(\delta\) such that for every \(\varepsilon\) the implication holds," would demand one window that works for every tolerance at once. That is a different, much stronger claim, and it is not the definition of a limit. The <a href="epsilon-delta-intuition">epsilon delta intuition</a> page is where you write the actual limit argument, with linear and other examples. This page only unpacks the two quantifiers that page is negotiating. The <a href="../pathways/intro-to-proofs">intro to proofs pathway</a> and the <a href="../topics/real-analysis-proofs">real analysis and proofs topic map</a> both treat that order as a habit you name before any algebra.</p>
 
 <h2>Checkpoints</h2>
 <ol>
@@ -291,15 +295,15 @@ In words: there is a real number \(x\) such that no real \(y\) cubes to it. That
 
 <h2>Related reading</h2>
 <ul>
-<li><a href="../pathways/intro-to-proofs.html">Intro to proofs pathway</a> for writing practice with these quantifiers inside calculus statements</li>
-<li><a href="../topics/real-analysis-proofs.html">Real analysis and proofs topic map</a></li>
-<li><a href="epsilon-delta-intuition.html">Epsilon delta proofs, step by step</a>, where "for every epsilon there exists a delta" becomes a written argument</li>
-<li><a href="proof-by-induction.html">Proof by induction, explained step by step</a> for another proof template with a fixed structure</li>
+<li><a href="../pathways/intro-to-proofs">Intro to proofs pathway</a> for writing practice with these quantifiers inside calculus statements</li>
+<li><a href="../topics/real-analysis-proofs">Real analysis and proofs topic map</a></li>
+<li><a href="epsilon-delta-intuition">Epsilon delta proofs, step by step</a>, where "for every epsilon there exists a delta" becomes a written argument</li>
+<li><a href="proof-by-induction">Proof by induction, explained step by step</a> for another proof template with a fixed structure</li>
 <li><a href="./">All explainers</a> and the <a href="../sources/">sources</a> page</li>
 </ul>
 
 <h2>Related tools</h2>
-<p>The <a href="../calculators/epsilon-delta-finder.html">epsilon delta finder</a> searches for a window at one tolerance you type, and the <a href="../calculators/limit-estimator.html">numerical limit estimator</a> samples nearby values. Both are scratch pictures. Neither proves a quantified claim, because a proof has to handle every allowed value, not only the ones a table happened to show.</p>
+<p>The <a href="../calculators/epsilon-delta-finder">epsilon delta finder</a> searches for a window at one tolerance you type, and the <a href="../calculators/limit-estimator">numerical limit estimator</a> samples nearby values. Both are scratch pictures. Neither proves a quantified claim, because a proof has to handle every allowed value, not only the ones a table happened to show.</p>
 
 <h2>Sources</h2>
 <ul>
@@ -330,6 +334,8 @@ In words: there is a real number \(x\) such that no real \(y\) cubes to it. That
 </div>
 </article>
 </div>
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/explainers/epsilon-delta-intuition"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten limit notation in a quiet study." loading="lazy" decoding="async"><span>Epsilon Delta Proofs, Step by Step, Higher Math Guide</span></a><a class="rr23c" href="/explainers/proof-by-induction"><img src="/images/lhopitals-rule-desk.webp" width="320" height="180" alt="Student desk with graph paper, pencil, and scientific calculator" loading="lazy" decoding="async"><span>Proof by Induction Explained Step by Step, Higher Math Guide</span></a><a class="rr23c" href="/calculators/epsilon-delta-finder"><img src="/images/calculators.webp" width="320" height="180" alt="A scientific calculator used as a numerical check beside handwritten limits." loading="lazy" decoding="async"><span>Epsilon Delta Finder, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -423,7 +429,7 @@ In words: there is a real number \(x\) such that no real \(y\) cubes to it. That
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

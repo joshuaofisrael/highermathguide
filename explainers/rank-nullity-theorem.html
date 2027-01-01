@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Rank Nullity Theorem Explained: Higher Math Guide</title>
 <meta name="description" content="Rank plus nullity equals the number of columns. What rank and nullity mean, the pivot count proof, three worked examples, the linear map version and common mistakes.">
-<link rel="canonical" href="https://highermathguide.com/explainers/rank-nullity-theorem.html">
+<link rel="canonical" href="https://highermathguide.com/explainers/rank-nullity-theorem">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="The Rank Nullity Theorem Explained: Higher Math Guide">
 <meta property="og:description" content="Rank plus nullity equals the number of columns. What rank and nullity mean, the pivot count proof, three worked examples, the linear map version and common mistakes.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/rank-nullity-theorem.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/rank-nullity-theorem">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/rank-nullity-lecture-hall.webp">
 <meta property="og:image:width" content="1280">
@@ -31,7 +31,7 @@
   "@type": "Article",
   "headline": "The rank nullity theorem explained",
   "description": "Rank plus nullity equals the number of columns. What rank and nullity mean, the pivot count proof, three worked examples, the linear map version and common mistakes.",
-  "url": "https://highermathguide.com/explainers/rank-nullity-theorem.html",
+  "url": "https://highermathguide.com/explainers/rank-nullity-theorem",
   "author": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -63,7 +63,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "url": "https://highermathguide.com/explainers/rank-nullity-theorem.html",
+  "url": "https://highermathguide.com/explainers/rank-nullity-theorem",
   "publisher": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -131,7 +131,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "The rank nullity theorem explained",
-      "item": "https://highermathguide.com/explainers/rank-nullity-theorem.html"
+      "item": "https://highermathguide.com/explainers/rank-nullity-theorem"
     }
   ]
 }
@@ -141,7 +141,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -162,30 +161,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -218,7 +222,7 @@
 </header>
 <figure class="article-photo">
 <img src="../images/rank-nullity-lecture-hall.webp" alt="A darkened lecture hall with silhouetted rows of seats facing a screen showing an abstract network of dots and lines" width="1280" height="720" loading="lazy" decoding="async">
-<figcaption>Illustrative AI generated photo <a class="src" href="../image-policy/">Source</a></figcaption>
+<figcaption><a class="src" href="../image-policy/">Source</a></figcaption>
 </figure>
 <div class="article-body">
 <p>The <strong>rank nullity theorem</strong>, which Interactive Linear Algebra calls simply the rank theorem, says that for any matrix $A$ with $n$ columns,
@@ -243,9 +247,9 @@ The second row is twice the first, so row reduction leaves one nonzero row, $(1,
 <p>Check directly. $A\mathbf{x} = \mathbf{0}$ means $x_1 + 2x_2 + 3x_3 = 0$, with $x_2$ and $x_3$ free. So $x_1 = -2x_2 - 3x_3$, and the null space is spanned by $(-2, 1, 0)$ and $(-3, 0, 1)$. Both vectors satisfy the equation: $-2 + 2 = 0$ and $-3 + 3 = 0$. Two independent vectors means a plane, so the nullity is 2, as predicted.</p>
 
 <h2>Worked example 2: a square matrix that is not invertible</h2>
-<p>Use the three vectors from <a href="linear-independence-explained.html">linear independence explained</a> as columns:
+<p>Use the three vectors from <a href="linear-independence-explained">linear independence explained</a> as columns:
 $$B = \begin{pmatrix} 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 2 \end{pmatrix}.$$
-The third column is the sum of the first two, so there are two pivots and the rank is 2. The theorem gives nullity $3 - 2 = 1$. Indeed, $1 \cdot (1,0,1) + 1 \cdot (0,1,1) - 1 \cdot (1,1,2) = (0,0,0)$, so the null space is the line spanned by $(1, 1, -1)$. Since the nullity is not zero, $\det B = 0$, which matches the <a href="determinant-geometric-meaning.html">determinant explainer</a>: the map flattens space onto a plane.</p>
+The third column is the sum of the first two, so there are two pivots and the rank is 2. The theorem gives nullity $3 - 2 = 1$. Indeed, $1 \cdot (1,0,1) + 1 \cdot (0,1,1) - 1 \cdot (1,1,2) = (0,0,0)$, so the null space is the line spanned by $(1, 1, -1)$. Since the nullity is not zero, $\det B = 0$, which matches the <a href="determinant-geometric-meaning">determinant explainer</a>: the map flattens space onto a plane.</p>
 
 <h2>Worked example 3: a wide matrix, no row reduction needed</h2>
 <p>Suppose $C$ is any $3 \times 5$ matrix. Its column space sits inside three dimensional space, so the rank is at most 3. The theorem then says the nullity is at least $5 - 3 = 2$. Without computing anything, you know that $C\mathbf{x} = \mathbf{0}$ has infinitely many solutions, forming at least a plane of them. This is the kind of qualitative conclusion Interactive Linear Algebra highlights: the theorem says something about a system without solving it.</p>
@@ -281,14 +285,14 @@ For example, let $T$ take a polynomial of degree at most 3 to its derivative. Th
 
 <h2>Related reading</h2>
 <ul>
-<li><a href="linear-independence-explained.html">Linear independence explained</a> and <a href="row-reduction-rref-intuition.html">row reduction (RREF) intuition</a></li>
-<li><a href="determinant-geometric-meaning.html">What a determinant means geometrically</a>, <a href="eigenvalues-plain-language.html">eigenvalues in plain language</a>, and <a href="diagonalization.html">diagonalization explained</a></li>
-<li><a href="../topics/linear-algebra.html">Linear algebra topic map</a> and the <a href="../pathways/linear-algebra-first-course.html">linear algebra first course pathway</a></li>
+<li><a href="linear-independence-explained">Linear independence explained</a> and <a href="row-reduction-rref-intuition">row reduction (RREF) intuition</a></li>
+<li><a href="determinant-geometric-meaning">What a determinant means geometrically</a>, <a href="eigenvalues-plain-language">eigenvalues in plain language</a>, and <a href="diagonalization">diagonalization explained</a></li>
+<li><a href="../topics/linear-algebra">Linear algebra topic map</a> and the <a href="../pathways/linear-algebra-first-course">linear algebra first course pathway</a></li>
 <li><a href="../glossary/#span">Glossary: span</a>, <a href="../glossary/#basis">basis</a>, <a href="../glossary/#linear-map">linear map</a>, <a href="./">all explainers</a> and the <a href="../sources/">sources</a> page</li>
 </ul>
 
 <h2>Related tools</h2>
-<p>The <a href="../calculators/rref.html">RREF calculator</a> shows the pivot columns, so you can read off rank and nullity. Predict both numbers before you press the button.</p>
+<p>The <a href="../calculators/rref">RREF calculator</a> shows the pivot columns, so you can read off rank and nullity. Predict both numbers before you press the button.</p>
 
 <h2>Sources</h2>
 <ul>
@@ -321,6 +325,8 @@ For example, let $T$ take a polynomial of degree at most 3 to its derivative. Th
 </article>
 
 </div>
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/explainers/determinant-geometric-meaning"><img src="/images/determinant-geometric-meaning-desk.webp" width="320" height="180" alt="An open blank notebook, a calculator, a pen and a small potted plant on a wooden desk in warm light" loading="lazy" decoding="async"><span>What Does a Determinant Mean Geometrically? Higher Math Guide</span></a><a class="rr23c" href="/explainers/eigenvalues-plain-language"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard with handwritten matrices and linear algebra notes." loading="lazy" decoding="async"><span>Eigenvalues in Plain Language, Higher Math Guide</span></a><a class="rr23c" href="/explainers/linear-independence-explained"><img src="/images/linear-independence-whiteboard.webp" width="320" height="180" alt="Three people seen from behind studying a large whiteboard covered in abstract arrows and circles in a bright office" loading="lazy" decoding="async"><span>Linear Independence Explained: Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -414,7 +420,7 @@ For example, let $T$ take a polynomial of degree at most 3 to its derivative. Th
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

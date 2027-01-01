@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Divergence and Curl Calculator, Higher Math Guide</title>
 <meta name="description" content="Estimate divergence and curl of a vector field at a point, in the plane or in space, and see the arrows. A browser tool with central differences.">
-<link rel="canonical" href="https://highermathguide.com/calculators/divergence-curl.html">
+<link rel="canonical" href="https://highermathguide.com/calculators/divergence-curl">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="Divergence and Curl Calculator, Higher Math Guide">
 <meta property="og:description" content="Estimate divergence and curl of a vector field at a point, in the plane or in space, and see the arrows. A browser tool with central differences.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://highermathguide.com/calculators/divergence-curl.html">
+<meta property="og:url" content="https://highermathguide.com/calculators/divergence-curl">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/calculators.webp">
 <meta property="og:image:width" content="1280">
@@ -33,10 +33,10 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://highermathguide.com/calculators/divergence-curl.html#webpage",
+      "@id": "https://highermathguide.com/calculators/divergence-curl#webpage",
       "name": "Divergence and Curl Calculator",
       "description": "Estimate divergence and curl of a vector field at a point, in the plane or in space, and see the arrows. A browser tool with central differences.",
-      "url": "https://highermathguide.com/calculators/divergence-curl.html",
+      "url": "https://highermathguide.com/calculators/divergence-curl",
       "isPartOf": {
         "@type": "WebSite",
         "name": "Higher Math Guide",
@@ -51,8 +51,8 @@
     },
     {
       "@type": "FAQPage",
-      "@id": "https://highermathguide.com/calculators/divergence-curl.html#faq",
-      "url": "https://highermathguide.com/calculators/divergence-curl.html",
+      "@id": "https://highermathguide.com/calculators/divergence-curl#faq",
+      "url": "https://highermathguide.com/calculators/divergence-curl",
       "mainEntity": [
         {
           "@type": "Question",
@@ -117,9 +117,9 @@
     },
     {
       "@type": "WebApplication",
-      "@id": "https://highermathguide.com/calculators/divergence-curl.html#app",
+      "@id": "https://highermathguide.com/calculators/divergence-curl#app",
       "name": "Divergence and Curl Calculator",
-      "url": "https://highermathguide.com/calculators/divergence-curl.html",
+      "url": "https://highermathguide.com/calculators/divergence-curl",
       "description": "Estimate divergence and curl of a vector field at a point, in the plane or in space, and see the arrows. A browser tool with central differences.",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Any",
@@ -148,7 +148,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/calculators/divergence-curl.html#breadcrumb",
+  "@id": "https://highermathguide.com/calculators/divergence-curl#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -166,7 +166,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "Divergence and curl calculator",
-      "item": "https://highermathguide.com/calculators/divergence-curl.html"
+      "item": "https://highermathguide.com/calculators/divergence-curl"
     }
   ]
 }
@@ -176,7 +176,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -197,30 +196,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -261,7 +265,7 @@
 <div class="article-body">
 <p>This tool estimates the divergence and the curl of a vector field at one point. You type a field in the plane, $\mathbf{F}=\langle P,Q\rangle$, or a field in space, $\mathbf{F}=\langle P,Q,R\rangle$, plus a point. Each partial derivative is a central difference. The numbers are numerical approximations, not a symbolic derivative.</p>
 <p>In the plane, both answers are numbers. Positive divergence is a source tendency, and negative divergence is a sink tendency. Positive curl is a counterclockwise tendency, and negative curl is a clockwise tendency. In space, the curl is a vector. The page also draws the arrows, either the whole planar field or the horizontal slice through your point.</p>
-<p>This is not a computer algebra system. It does not prove that a partial derivative exists, and it does not evaluate a flux integral or a circulation. For the map of the course, read <a href="../topics/multivariable-vector-calculus.html">multivariable and vector calculus</a>. For the boundary form of the curl, read <a href="../explainers/stokes-theorem-intuition.html">Stokes theorem intuition</a>.</p>
+<p>This is not a computer algebra system. It does not prove that a partial derivative exists, and it does not evaluate a flux integral or a circulation. For the map of the course, read <a href="../topics/multivariable-vector-calculus">multivariable and vector calculus</a>. For the boundary form of the curl, read <a href="../explainers/stokes-theorem-intuition">Stokes theorem intuition</a>.</p>
 <p>Allowed pieces: numbers, the variables $x$, $y$, and $z$, plus, minus, times, divide, powers, parentheses, and $\sin$, $\cos$, $\tan$, $\mathrm{sqrt}$, $\mathrm{abs}$, $\log$ (natural), $\exp$, $\pi$, $e$. Type them as <code>sin</code>, <code>cos</code>, <code>tan</code>, <code>sqrt</code>, <code>abs</code>, <code>log</code>, <code>exp</code>, <code>pi</code>, <code>e</code>. Write a times sign between variables. The letters <code>xy</code> are not the product <code>x*y</code>.</p>
 </div>
 
@@ -320,7 +324,7 @@
 <p>The picture is a window centered on your point. Arrow length follows the size of $\langle P,Q\rangle$, with the longest samples kept from hiding the rest. The dot is the evaluation point. A sentence under the picture reads the sign of the divergence as source or sink, and the sign of the planar curl as counterclockwise or clockwise. In space that planar sign is the $z$ component. The full curl vector can point out of the slice, and the numbers above the picture are where you see that.</p>
 <p>Treat the output as a probe. Change the step by a factor of ten and compute again. If the stable digits hold, you are close to the partial derivatives. If they jump, you are seeing rounding, a kink, or a formula that breaks nearby.</p>
 <h2>Worked examples</h2>
-<p><span class="example-label">Rotation field</span> $\mathbf{F}=\langle -y, x\rangle$ at $(1,0)$. Then $P_x=0$, $P_y=-1$, $Q_x=1$, $Q_y=0$. Divergence is $0$. Scalar curl is $1-(-1)=2$. The arrows circle the origin counterclockwise. This is the planar field on the <a href="../explainers/stokes-theorem-intuition.html">Stokes explainer</a>, before the extra zero component.</p>
+<p><span class="example-label">Rotation field</span> $\mathbf{F}=\langle -y, x\rangle$ at $(1,0)$. Then $P_x=0$, $P_y=-1$, $Q_x=1$, $Q_y=0$. Divergence is $0$. Scalar curl is $1-(-1)=2$. The arrows circle the origin counterclockwise. This is the planar field on the <a href="../explainers/stokes-theorem-intuition">Stokes explainer</a>, before the extra zero component.</p>
 <p><span class="example-label">Radial field</span> $\mathbf{F}=\langle x, y\rangle$ at $(1,1)$. Divergence is $1+1=2$. Scalar curl is $0-0=0$. Arrows point away from the origin and lengthen with distance. Every small disk is a source, and a paddle wheel does not spin.</p>
 <p><span class="example-label">Shear field</span> $\mathbf{F}=\langle y, 0\rangle$ at $(1,1)$. Divergence is $0$. Scalar curl is $0-1=-1$, a clockwise tendency. The arrows are horizontal. The section below explains why straight arrows can still spin a wheel.</p>
 <p><span class="example-label">Gradient field</span> $\mathbf{F}=\langle y, x\rangle$ at $(1,2)$. This is $\nabla(xy)$. Divergence is $0$. Scalar curl is $1-1=0$. A gradient of a smooth scalar function has curl zero. The page should agree, up to rounding dust.</p>
@@ -339,13 +343,13 @@
 <h2>How the theorems use these numbers</h2>
 <p>The divergence theorem and Stokes theorem move a derivative from an interior onto a boundary. That is the same idea as the fundamental theorem of calculus, which recovers a derivative on an interval from the values at the two endpoints.</p>
 <p>The divergence theorem says the flux of $\mathbf{F}$ through the closed boundary of a solid equals the triple integral of the divergence. If the divergence is the constant $2$ throughout the solid, the flux is $2$ times the volume.</p>
-<p>Stokes theorem says the circulation of $\mathbf{F}$ around the oriented rim of a surface equals the flux of the curl through the surface. Green's theorem is the flat case: the double integral of $Q_x-P_y$ equals the circulation around the boundary. On the rotation field the curl is $2$, so circulation around a disk is $2$ times the area. The unit circle gives $2\pi$, and the unit disk has area $\pi$. That match is the check on the <a href="../explainers/stokes-theorem-intuition.html">Stokes explainer</a>.</p>
-<p>Both theorems need the field smooth on the whole region, not only on the boundary. A blowup at one interior point can leave a tidy curl nearby and still refuse the theorem. This page refuses a point where a component is not a finite number. The wider map is the <a href="../topics/multivariable-vector-calculus.html#fields">fields section</a>, plus the glossary lines for <a href="../glossary/#divergence">divergence</a>, <a href="../glossary/#curl">curl</a>, and <a href="../glossary/#stokes-theorem">Stokes theorem</a>.</p>
+<p>Stokes theorem says the circulation of $\mathbf{F}$ around the oriented rim of a surface equals the flux of the curl through the surface. Green's theorem is the flat case: the double integral of $Q_x-P_y$ equals the circulation around the boundary. On the rotation field the curl is $2$, so circulation around a disk is $2$ times the area. The unit circle gives $2\pi$, and the unit disk has area $\pi$. That match is the check on the <a href="../explainers/stokes-theorem-intuition">Stokes explainer</a>.</p>
+<p>Both theorems need the field smooth on the whole region, not only on the boundary. A blowup at one interior point can leave a tidy curl nearby and still refuse the theorem. This page refuses a point where a component is not a finite number. The wider map is the <a href="../topics/multivariable-vector-calculus#fields">fields section</a>, plus the glossary lines for <a href="../glossary/#divergence">divergence</a>, <a href="../glossary/#curl">curl</a>, and <a href="../glossary/#stokes-theorem">Stokes theorem</a>.</p>
 
 <h2>Why a gradient field has zero curl</h2>
 <p>If $\mathbf{F}$ is the gradient of a scalar $f$, then $P=f_x$ and $Q=f_y$. When the mixed partial derivatives are continuous, they agree, so $Q_x-P_y$ is $0$. In space every component of the curl cancels the same way. A gradient field does not spin the paddle wheel.</p>
 <p>A line integral of a gradient then depends only on the endpoints, on a region without holes. Circulation on a closed loop is $0$, and Stokes theorem agrees because the curl is the zero vector.</p>
-<p>Curl zero is required. It is not always enough. On a punctured plane, a field can have curl zero wherever it is defined and still fail to be a gradient on the whole region. This page checks one point. It does not certify a potential. The gradient button loads $\langle y,x\rangle$, which is $\nabla(xy)$, and the curl there is $0$. The <a href="gradient-directional-derivative.html">gradient calculator</a> starts from a scalar. This page starts from the components.</p>
+<p>Curl zero is required. It is not always enough. On a punctured plane, a field can have curl zero wherever it is defined and still fail to be a gradient on the whole region. This page checks one point. It does not certify a potential. The gradient button loads $\langle y,x\rangle$, which is $\nabla(xy)$, and the curl there is $0$. The <a href="gradient-directional-derivative">gradient calculator</a> starts from a scalar. This page starts from the components.</p>
 
 <h2>The shear field, with straight arrows</h2>
 <p>The field $\langle y,0\rangle$ has horizontal arrows. Above the $x$ axis they point right and lengthen as $y$ grows. Below it they point left. A particle stays on a horizontal line and never turns.</p>
@@ -366,9 +370,23 @@
 <p>Every partial derivative here is a central difference. The page samples a component one step $h$ to each side of the point, subtracts, and divides by $2h$. For a polynomial of degree at most $2$, that quotient matches the derivative you would write by hand, apart from ordinary rounding. For a rougher formula it is an estimate. Change $h$ by a factor of ten. If the stable digits hold, you are close to the slope. If they jump, the point may be a kink, a corner, or too close to a place where the formula breaks. The boxes start at $0.001$.</p>
 <p>The output is not a proof that a partial derivative exists, and it is not a proof of either theorem. It is a numerical check against algebra you did yourself. If the field is undefined at the point, or a sample beside the step is not finite, the page stops. Move the point, or repair the formula, before you treat that spot as a divergence or a curl.</p>
 
+<!-- method-notes-start -->
+<h2 id="derivation">Derivation</h2>
+<p>For a planar field with components $P$ and $Q$, the divergence is $P_{x}+Q_{y}$ and the scalar curl is $Q_{x}-P_{y}$. For a spatial field with components $P$, $Q$, and $R$, the divergence is $P_{x}+Q_{y}+R_{z}$ and the curl is $(R_{y}-Q_{z},\, P_{z}-R_{x},\, Q_{x}-P_{y})$. Divergence measures net outflow per unit volume at the point. Curl measures local rotation. This page estimates each partial by a central difference, the same pattern as the gradient calculator.</p>
+<h2 id="assumptions">Assumptions</h2>
+<p>Each component is finite on both sides of the point, and the step is a legal positive $h$. You have chosen a planar field or a spatial field to match the components you typed. A theorem that says a gradient field has curl zero needs the mixed partials to agree. A numerical estimate can show a tiny curl from rounding even when the exact curl is zero.</p>
+<h2 id="failure-cases">Failure cases</h2>
+<p>A component that is undefined at the point, or a step that leaves the domain, stops the run. A numerical zero is not a proof that the field is a gradient, and a numerical nonzero is not a proof of a source. Flux and circulation theorems need a region or a surface, not one point. These partials are estimates, not symbolic derivatives.</p>
+<h2 id="method-sources">Sources</h2>
+<ul class="source-list">
+<li><a href="https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl" rel="noopener">OpenStax Calculus Volume 3, divergence and curl</a></li>
+<li><a href="https://tutorial.math.lamar.edu/Classes/CalcIII/CurlDivergence.aspx" rel="noopener">Paul Dawkins, Online Math Notes, curl and divergence</a></li>
+</ul>
+<p>Checked on 6 December 2026.</p>
+<!-- method-notes-end -->
 <h2>Related reading</h2>
-<p>The course map is <a href="../topics/multivariable-vector-calculus.html">multivariable and vector calculus</a>. Circulation and the flux of the curl are on <a href="../explainers/stokes-theorem-intuition.html">Stokes theorem intuition</a>. Short lines: <a href="../glossary/#divergence">divergence</a>, <a href="../glossary/#curl">curl</a>, <a href="../glossary/#vector-field">vector field</a>, and <a href="../glossary/#gradient">gradient</a>.</p>
-<p>After the components are on your paper, the <a href="vector-ops.html">vector operations calculator</a> checks a dot product, a cross product, or a magnitude. A scalar function, when you want its gradient rather than the curl of a field, belongs on the <a href="gradient-directional-derivative.html">gradient and directional derivative calculator</a>.</p>
+<p>The course map is <a href="../topics/multivariable-vector-calculus">multivariable and vector calculus</a>. Circulation and the flux of the curl are on <a href="../explainers/stokes-theorem-intuition">Stokes theorem intuition</a>. Short lines: <a href="../glossary/#divergence">divergence</a>, <a href="../glossary/#curl">curl</a>, <a href="../glossary/#vector-field">vector field</a>, and <a href="../glossary/#gradient">gradient</a>.</p>
+<p>After the components are on your paper, the <a href="vector-ops">vector operations calculator</a> checks a dot product, a cross product, or a magnitude. A scalar function, when you want its gradient rather than the curl of a field, belongs on the <a href="gradient-directional-derivative">gradient and directional derivative calculator</a>.</p>
 <div class="callout warning"><strong>Disclaimer.</strong> Educational estimate only. This page is not a computer algebra system and not a proof. See the <a href="../disclaimer/">site disclaimer</a> and the <a href="../faq/#calculators">FAQ on calculators versus understanding</a>.</div>
 </div>
 
@@ -402,15 +420,17 @@
 <a class="btn" href="../contact/">Suggest a topic or tool</a>
 </div>
 <div class="related"><h2>Related tools and explainers</h2><ul>
-<li><a href="../explainers/stokes-theorem-intuition.html">Stokes theorem intuition</a></li>
-<li><a href="../topics/multivariable-vector-calculus.html">Multivariable and vector calculus</a></li>
-<li><a href="vector-ops.html">Vector operations calculator</a></li>
-<li><a href="gradient-directional-derivative.html">Gradient and directional derivative calculator</a></li>
-<li><a href="jacobian.html">Jacobian matrix calculator</a></li>
+<li><a href="../explainers/stokes-theorem-intuition">Stokes theorem intuition</a></li>
+<li><a href="../topics/multivariable-vector-calculus">Multivariable and vector calculus</a></li>
+<li><a href="vector-ops">Vector operations calculator</a></li>
+<li><a href="gradient-directional-derivative">Gradient and directional derivative calculator</a></li>
+<li><a href="jacobian">Jacobian matrix calculator</a></li>
 </ul></div>
 </article>
 </div>
 
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/calculators/jacobian"><img src="/images/calculators.webp" width="320" height="180" alt="A calculator and a handwritten Jacobian matrix on a wooden desk." loading="lazy" decoding="async"><span>Jacobian Matrix Calculator with Steps, Higher Math Guide</span></a><a class="rr23c" href="/calculators/vector-ops"><img src="/images/calculators.webp" width="320" height="180" alt="Pencils, a calculator, and vector notes on a desk." loading="lazy" decoding="async"><span>Vector Operations Calculator, Higher Math Guide</span></a><a class="rr23c" href="/calculators/gradient-directional-derivative"><img src="/images/calculators.webp" width="320" height="180" alt="A calculator, pencils, and handwritten equations on a desk." loading="lazy" decoding="async"><span>Gradient and Directional Derivative, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -504,7 +524,7 @@
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

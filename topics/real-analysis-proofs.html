@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Real Analysis and Proofs Topic Map, Higher Math Guide</title>
 <meta name="description" content="First course map of limits, sequences, series tests, and proof habits, with a study order into explainers and the proofs pathway.">
-<link rel="canonical" href="https://highermathguide.com/topics/real-analysis-proofs.html">
+<link rel="canonical" href="https://highermathguide.com/topics/real-analysis-proofs">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="Real Analysis and Proofs Topic Map, Higher Math Guide">
 <meta property="og:description" content="First course map of limits, sequences, series tests, and proof habits, with a study order into explainers and the proofs pathway.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://highermathguide.com/topics/real-analysis-proofs.html">
+<meta property="og:url" content="https://highermathguide.com/topics/real-analysis-proofs">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/hero-chalkboard.webp">
 <meta property="og:image:width" content="1280">
@@ -32,7 +32,7 @@
   "@type": "WebPage",
   "name": "Real Analysis and Proofs Topic Map",
   "description": "First course map of limits, sequences, series tests, and proof habits, with a study order into explainers and the proofs pathway.",
-  "url": "https://highermathguide.com/topics/real-analysis-proofs.html",
+  "url": "https://highermathguide.com/topics/real-analysis-proofs",
   "publisher": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -51,7 +51,7 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "name": "Real analysis and proofs questions",
-  "url": "https://highermathguide.com/topics/real-analysis-proofs.html",
+  "url": "https://highermathguide.com/topics/real-analysis-proofs",
   "publisher": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -111,7 +111,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/topics/real-analysis-proofs.html#breadcrumb",
+  "@id": "https://highermathguide.com/topics/real-analysis-proofs#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -129,7 +129,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "Real analysis and proof habits",
-      "item": "https://highermathguide.com/topics/real-analysis-proofs.html"
+      "item": "https://highermathguide.com/topics/real-analysis-proofs"
     }
   ]
 }
@@ -140,7 +140,7 @@
   "@type": "Article",
   "headline": "Real analysis and proof habits",
   "description": "First course map of limits, sequences, series tests, and proof habits, with a study order into explainers and the proofs pathway.",
-  "url": "https://highermathguide.com/topics/real-analysis-proofs.html",
+  "url": "https://highermathguide.com/topics/real-analysis-proofs",
   "author": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -174,7 +174,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -195,30 +194,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -255,15 +259,15 @@
 <figcaption>Careful board work, the pace of analysis and proofs. <a class="src" href="../image-policy/">Source</a></figcaption>
 </figure>
 <div class="article-body">
-<p>Real analysis rebuilds calculus on definitions that a skeptical reader can check. "Gets close" becomes "for every tolerance, there is a stage after which the terms stay inside it." The point is not pedantry. Some pictures survive the definition, and some pictures quietly lie. This pillar is a map of that first encounter: sequences, limits, series, and the habits that make a short proof hold. The <a href="../pathways/intro-to-proofs.html">intro to proofs</a> pathway is where you write the arguments. This page says what the words are and in what order to meet them.</p>
+<p>Real analysis rebuilds calculus on definitions that a skeptical reader can check. "Gets close" becomes "for every tolerance, there is a stage after which the terms stay inside it." The point is not pedantry. Some pictures survive the definition, and some pictures quietly lie. This pillar is a map of that first encounter: sequences, limits, series, and the habits that make a short proof hold. The <a href="../pathways/intro-to-proofs">intro to proofs</a> pathway is where you write the arguments. This page says what the words are and in what order to meet them.</p>
 
 <h2 id="who">Who this pillar is for</h2>
 <p>Start here if a proof course is in front of you, or if your calculus so far was mostly computation. You might differentiate easily and freeze when a definition says "for every epsilon there exists a delta." That freeze is the audience. You might also be meeting series tests as a list of recipes and wanting the hypothesis each test actually uses.</p>
-<p>If you still need the computational map of derivatives and integrals, read <a href="calculus-foundations.html">calculus foundations</a> in parallel. If you want three written checkpoints with a suggested rewrite, follow <a href="../pathways/intro-to-proofs.html">intro to proofs</a> after this page. Reading either page is not the same as producing a proof.</p>
+<p>If you still need the computational map of derivatives and integrals, read <a href="calculus-foundations">calculus foundations</a> in parallel. If you want three written checkpoints with a suggested rewrite, follow <a href="../pathways/intro-to-proofs">intro to proofs</a> after this page. Reading either page is not the same as producing a proof.</p>
 
 <h2 id="prereq">Prerequisites</h2>
 <p>You need algebra, function notation, and the willingness to define a word before you use it. The examples are limits, continuity, sequences, and series. You do not need a prior course in symbolic logic. The quantifiers you need are the ones a limit already uses, and the order is part of the meaning.</p>
-<p>If limits are new, start with <a href="calculus-foundations.html">calculus foundations</a> and the glossary entries for <a href="../glossary/#limit">limit</a> and <a href="../glossary/#continuity">continuity</a>. If derivative language is rusty, repair it with <a href="../explainers/what-a-derivative-measures.html">what a derivative actually measures</a>, then come back. A full development, including the least upper bound property with proofs, belongs to a book. Abbott's <em>Understanding Analysis</em> and MIT OpenCourseWare are named on the <a href="../sources/">sources</a> page. This pillar will not invent a construction of the real numbers.</p>
+<p>If limits are new, start with <a href="calculus-foundations">calculus foundations</a> and the glossary entries for <a href="../glossary/#limit">limit</a> and <a href="../glossary/#continuity">continuity</a>. If derivative language is rusty, repair it with <a href="../explainers/what-a-derivative-measures">what a derivative actually measures</a>, then come back. A full development, including the least upper bound property with proofs, belongs to a book. Abbott's <em>Understanding Analysis</em> and MIT OpenCourseWare are named on the <a href="../sources/">sources</a> page. This pillar will not invent a construction of the real numbers.</p>
 
 <h2 id="outcomes">What you should be able to do</h2>
 <p>When you finish the core, you should be able to do the following with a short statement.</p>
@@ -279,27 +283,27 @@
 <h2 id="sequences">Sequences, limits, and what "eventually" means</h2>
 <p>A sequence $(a_n)$ converges to $L$ when the terms eventually stay inside every neighborhood of $L$, no matter how tight. Formally: for every $\varepsilon&gt;0$ there exists an index $N$ such that $n&gt;N$ implies $|a_n-L|&lt;\varepsilon$. The index $N$ may depend on $\varepsilon$. A smaller tolerance is allowed to wait longer. That dependence is the whole idea of "eventually."</p>
 <p>The sequence $a_n=1/n$ converges to $0$. Given $\varepsilon&gt;0$, choose an integer $N&gt;1/\varepsilon$. Then $n&gt;N$ forces $1/n&lt;\varepsilon$. The algebra is short. The order is the content: $\varepsilon$ is handed to you, and only then do you name $N$.</p>
-<p>On the real numbers, a bounded monotone sequence converges. For an increasing sequence bounded above, the limit is the least upper bound of the set of terms. This pillar will not construct the reals. An outline is the right ambition. The full argument is in a book on the <a href="../sources/">sources</a> page, and <a href="../pathways/intro-to-proofs.html">intro to proofs</a> asks you to write that outline.</p>
+<p>On the real numbers, a bounded monotone sequence converges. For an increasing sequence bounded above, the limit is the least upper bound of the set of terms. This pillar will not construct the reals. An outline is the right ambition. The full argument is in a book on the <a href="../sources/">sources</a> page, and <a href="../pathways/intro-to-proofs">intro to proofs</a> asks you to write that outline.</p>
 
 <h2 id="epsilon">Epsilon delta, and the order of the quantifiers</h2>
 <p>The <a href="../glossary/#epsilon-delta">epsilon delta definition</a> of $\lim_{x\to a}f(x)=L$ says: for every $\varepsilon&gt;0$ there exists $\delta&gt;0$ such that $0&lt;|x-a|&lt;\delta$ implies $|f(x)-L|&lt;\varepsilon$. The output tolerance comes first. The input window is yours to choose, and it may depend on $\varepsilon$. The point $x=a$ is excluded. A limit does not require $f(a)$ to exist. <a href="../glossary/#continuity">Continuity</a> at $a$ adds that $f(a)$ exists and equals the limit.</p>
-<p><a href="../explainers/epsilon-delta-intuition.html">Epsilon delta definition and delta finder</a> is the long version of that paragraph. Here is a short argument you can try before that page, or after it as a second function. Claim: $\lim_{x\to 1}(2x+3)=5$. Let $\varepsilon&gt;0$. Then $|(2x+3)-5|=2|x-1|$. Choose $\delta=\varepsilon/2$. If $0&lt;|x-1|&lt;\delta$, then $2|x-1|&lt;\varepsilon$. The write up runs in that order. Scratch work may start from the goal and solve for $\delta$. The polished paragraph starts from $\varepsilon$.</p>
-<p>The <a href="../calculators/limit-estimator.html">numerical limit estimator</a> can sample a hole, where nearby values settle and the function is undefined at the point. That picture matches the definition, because the definition never consults the point. The <a href="../calculators/epsilon-delta-finder.html">epsilon delta finder</a> takes the next step. You propose $L$ and $\varepsilon$, and it searches for a large $\delta$ that keeps sampled outputs inside the band. Compare that window with a $\delta$ you can prove, such as $\varepsilon/3$ for a line of slope $3$. The samples still do not replace the forward write up. The <a href="../faq/#calculators">FAQ on calculators versus understanding</a> says the same thing.</p>
+<p><a href="../explainers/epsilon-delta-intuition">Epsilon delta definition and delta finder</a> is the long version of that paragraph. Here is a short argument you can try before that page, or after it as a second function. Claim: $\lim_{x\to 1}(2x+3)=5$. Let $\varepsilon&gt;0$. Then $|(2x+3)-5|=2|x-1|$. Choose $\delta=\varepsilon/2$. If $0&lt;|x-1|&lt;\delta$, then $2|x-1|&lt;\varepsilon$. The write up runs in that order. Scratch work may start from the goal and solve for $\delta$. The polished paragraph starts from $\varepsilon$.</p>
+<p>The <a href="../calculators/limit-estimator">numerical limit estimator</a> can sample a hole, where nearby values settle and the function is undefined at the point. That picture matches the definition, because the definition never consults the point. The <a href="../calculators/epsilon-delta-finder">epsilon delta finder</a> takes the next step. You propose $L$ and $\varepsilon$, and it searches for a large $\delta$ that keeps sampled outputs inside the band. Compare that window with a $\delta$ you can prove, such as $\varepsilon/3$ for a line of slope $3$. The samples still do not replace the forward write up. The <a href="../faq/#calculators">FAQ on calculators versus understanding</a> says the same thing.</p>
 
 <h2 id="series">Series as sequences of partial sums</h2>
-<p>A <a href="../glossary/#series">series</a> $\sum a_n$ means the sequence of <a href="../glossary/#partial-sum">partial sums</a>, and <a href="../glossary/#convergence">convergence</a> of the series means those partial sums settle. You do not add infinitely many numbers in one gesture. You ask whether the finite totals approach a limit. Read <a href="../explainers/sequences-series-infinite-sums.html">sequences, series, and when infinite sums make sense</a> until that sentence is automatic.</p>
+<p>A <a href="../glossary/#series">series</a> $\sum a_n$ means the sequence of <a href="../glossary/#partial-sum">partial sums</a>, and <a href="../glossary/#convergence">convergence</a> of the series means those partial sums settle. You do not add infinitely many numbers in one gesture. You ask whether the finite totals approach a limit. Read <a href="../explainers/sequences-series-infinite-sums">sequences, series, and when infinite sums make sense</a> until that sentence is automatic.</p>
 <p>Terms going to zero are required, because late kicks would keep the total from settling. The converse is false. The harmonic series $\sum 1/n$ has terms that vanish, and the partial sums still wander off. One counterexample kills "terms go to zero, so the series converges."</p>
-<p>The <a href="../glossary/#comparison-test">comparison test</a> needs nonnegative terms and an inequality you prove. The <a href="../glossary/#ratio-test">ratio test</a> and the <a href="../glossary/#root-test">root test</a> conclude convergence when their limit is less than $1$, divergence when it is greater than $1$, and silence when it equals $1$. <a href="../explainers/convergence-tests-series.html">Convergence tests for series without fog</a> spells out the hypotheses. The <a href="../calculators/sequence-series.html">sequence calculator</a> adds finitely many terms. A finite total is not a convergence verdict. A Taylor polynomial is a different finite object. It matches a function and its derivatives at one center, and a remainder bound is not a convergence test. The <a href="../calculators/taylor-polynomial.html">Taylor polynomial calculator</a> builds that polynomial for the standard functions.</p>
+<p>The <a href="../glossary/#comparison-test">comparison test</a> needs nonnegative terms and an inequality you prove. The <a href="../glossary/#ratio-test">ratio test</a> and the <a href="../glossary/#root-test">root test</a> conclude convergence when their limit is less than $1$, divergence when it is greater than $1$, and silence when it equals $1$. <a href="../explainers/convergence-tests-series">Convergence tests for series without fog</a> spells out the hypotheses. The <a href="../calculators/sequence-series">sequence calculator</a> adds finitely many terms. A finite total is not a convergence verdict. A Taylor polynomial is a different finite object. It matches a function and its derivatives at one center, and a remainder bound is not a convergence test. The <a href="../calculators/taylor-polynomial">Taylor polynomial calculator</a> builds that polynomial for the standard functions.</p>
 
 <h2 id="habits">Proof habits that transfer</h2>
-<p>These habits keep a short argument checkable. <a href="../pathways/intro-to-proofs.html">Intro to proofs</a> turns them into three checkpoints: a linear limit, the sum of two continuous functions, and an outline of monotone convergence.</p>
+<p>These habits keep a short argument checkable. <a href="../pathways/intro-to-proofs">Intro to proofs</a> turns them into three checkpoints: a linear limit, the sum of two continuous functions, and an outline of monotone convergence.</p>
 <ul>
 <li><strong>Unpack definitions.</strong> Write the epsilon delta or epsilon $N$ claim before any algebra.</li>
 <li><strong>Keep scratch and the write up apart.</strong> Scratch may run backward. The paragraph you keep runs forward.</li>
-<li><strong>Name quantifiers.</strong> "For all" and "there exists" are different, and order matters. The <a href="../explainers/quantifiers-and-negation.html">quantifiers and negation</a> explainer is the dedicated page for that habit.</li>
+<li><strong>Name quantifiers.</strong> "For all" and "there exists" are different, and order matters. The <a href="../explainers/quantifiers-and-negation">quantifiers and negation</a> explainer is the dedicated page for that habit.</li>
 <li><strong>Use counterexamples on purpose.</strong> One legal counterexample kills a universal claim. A pile of examples does not prove one.</li>
 <li><strong>End by naming the result.</strong> The last sentence should say what was established.</li>
-<li><strong>Separate the English theorem from the formal statement.</strong> <a href="../explainers/computer-checked-proofs.html">What a computer checked proof actually proves</a> works this on the sum of two even integers. The checker sees the definition in the file.</li>
+<li><strong>Separate the English theorem from the formal statement.</strong> <a href="../explainers/computer-checked-proofs">What a computer checked proof actually proves</a> works this on the sum of two even integers. The checker sees the definition in the file.</li>
 </ul>
 <div class="callout"><strong>Tone.</strong> Rigor is a kindness to your later self and to a classmate who was not in the room when you had the idea. Aim for an argument that person can check line by line. The tone is not a personality.</div>
 
@@ -307,14 +311,14 @@
 <p>Work in this order. One definition per sitting is enough. The pathway repeats this arc and then asks you to write.</p>
 <ol>
 <li>Glossary: <a href="../glossary/#limit">limit</a>, <a href="../glossary/#epsilon-delta">epsilon delta</a>, <a href="../glossary/#continuity">continuity</a>, <a href="../glossary/#sequence">sequence</a>, <a href="../glossary/#partial-sum">partial sum</a>, <a href="../glossary/#series">series</a>. Say which word is a list and which is a sum.</li>
-<li><a href="../explainers/quantifiers-and-negation.html">Quantifiers and negation explained</a>. Flip "for all" and "there exists" before you write a limit.</li>
-<li><a href="../explainers/contrapositive-vs-contradiction.html">Contrapositive vs proof by contradiction</a>. Know which indirect method you are using and what its first and last lines must say.</li>
-<li><a href="../explainers/computer-checked-proofs.html">What a computer checked proof actually proves</a>. Keep the English sentence, the definition, the formal statement, and a kernel check in four different lines.</li>
-<li><a href="../explainers/epsilon-delta-intuition.html">Epsilon delta intuition</a>. Write the limit of $2x+3$ at $x=1$ in the forward direction.</li>
-<li>The <a href="../calculators/limit-estimator.html">limit estimator</a> only as a picture, and the <a href="../calculators/epsilon-delta-finder.html">epsilon delta finder</a> when you already have an $\varepsilon$. Then write a sentence a table cannot prove.</li>
-<li><a href="../pathways/intro-to-proofs.html">Intro to proofs</a> for the three checkpoints, including the rewrite.</li>
-<li><a href="../explainers/sequences-series-infinite-sums.html">Sequences and series</a>, with the <a href="../calculators/sequence-series.html">sequence calculator</a> used only for a finite sum.</li>
-<li><a href="../explainers/convergence-tests-series.html">Convergence tests</a> with the <a href="../glossary/#comparison-test">comparison</a>, <a href="../glossary/#ratio-test">ratio</a>, and <a href="../glossary/#root-test">root</a> tests. Write the silent case for each.</li>
+<li><a href="../explainers/quantifiers-and-negation">Quantifiers and negation explained</a>. Flip "for all" and "there exists" before you write a limit.</li>
+<li><a href="../explainers/contrapositive-vs-contradiction">Contrapositive vs proof by contradiction</a>. Know which indirect method you are using and what its first and last lines must say.</li>
+<li><a href="../explainers/computer-checked-proofs">What a computer checked proof actually proves</a>. Keep the English sentence, the definition, the formal statement, and a kernel check in four different lines.</li>
+<li><a href="../explainers/epsilon-delta-intuition">Epsilon delta intuition</a>. Write the limit of $2x+3$ at $x=1$ in the forward direction.</li>
+<li>The <a href="../calculators/limit-estimator">limit estimator</a> only as a picture, and the <a href="../calculators/epsilon-delta-finder">epsilon delta finder</a> when you already have an $\varepsilon$. Then write a sentence a table cannot prove.</li>
+<li><a href="../pathways/intro-to-proofs">Intro to proofs</a> for the three checkpoints, including the rewrite.</li>
+<li><a href="../explainers/sequences-series-infinite-sums">Sequences and series</a>, with the <a href="../calculators/sequence-series">sequence calculator</a> used only for a finite sum.</li>
+<li><a href="../explainers/convergence-tests-series">Convergence tests</a> with the <a href="../glossary/#comparison-test">comparison</a>, <a href="../glossary/#ratio-test">ratio</a>, and <a href="../glossary/#root-test">root</a> tests. Write the silent case for each.</li>
 <li>Theorems this site only outlines: the <a href="../sources/">sources</a> page.</li>
 </ol>
 
@@ -323,17 +327,18 @@
 <p><strong>Quantifier check.</strong> For $a_n=1/n$ and $\varepsilon=0.01$, an index $N=100$ works, and so does any larger index. An index that depends on a specific decimal is still an existence proof for that one tolerance. The definition asks you to be ready for every tolerance.</p>
 <p><strong>Limit check.</strong> Finish $\lim_{x\to 1}(2x+3)=5$ without looking. If your first sentence is "let $\delta$ equal," you started in the middle. Start with "let $\varepsilon&gt;0$."</p>
 <p><strong>Converse check.</strong> "Convergent series have terms going to zero" is true. "Terms going to zero implies the series converges" is false. The harmonic series is a counterexample. Write it in the counterexample column so the two directions stay distinct.</p>
-<p><strong>Test check.</strong> For $\sum n^{2}/3^{n}$, the ratio of successive absolute terms tends to $1/3$, which is less than $1$, so the ratio test says the series converges absolutely. State the limit before you open a tool. The <a href="../calculators/sequence-series.html">sequence calculator</a> will not take this limit for you.</p>
+<p><strong>Test check.</strong> For $\sum n^{2}/3^{n}$, the ratio of successive absolute terms tends to $1/3$, which is less than $1$, so the ratio test says the series converges absolutely. State the limit before you open a tool. The <a href="../calculators/sequence-series">sequence calculator</a> will not take this limit for you.</p>
+<p><strong>Error check.</strong> Find the first false line in a converse, a silent ratio test, or a theorem used without continuity: <a href="../practice/spot-the-error/">find the first mathematical mistake</a>.</p>
 
 <h2 id="pitfalls">Common pitfalls</h2>
 <div class="callout pitfall"><strong>Pitfall.</strong> Quantifier order is the definition, not decoration. Choosing the input window before the output tolerance reverses the logic, and the argument no longer matches the definition. A second trap: silence from the ratio test, when the limit of successive absolute ratios is $1$, is neither convergence nor divergence. Switch tests. A third trap: treating a numerical table as a finished proof. The table is allowed to suggest the limit. The write up still has to derive the inequality.</div>
 <p>In a universal claim, examples are scratch. One legal counterexample is the decisive object. If you cannot say what would count as a counterexample, you do not yet know what the claim says.</p>
 
 <h2 id="next">Related reading</h2>
-<p>Write next on <a href="../pathways/intro-to-proofs.html">intro to proofs</a>. Computation lives on <a href="calculus-foundations.html">calculus foundations</a> and the <a href="../pathways/ap-calc-ab-bridge.html">AP Calculus AB pathway</a>. The same habits apply to a short linear dependence argument on the <a href="linear-algebra.html">linear algebra</a> pillar. Routes are compared on the <a href="../pathways/">pathways hub</a>.</p>
+<p>Write next on <a href="../pathways/intro-to-proofs">intro to proofs</a>. Computation lives on <a href="calculus-foundations">calculus foundations</a> and the <a href="../pathways/ap-calc-ab-bridge">AP Calculus AB pathway</a>. The same habits apply to a short linear dependence argument on the <a href="linear-algebra">linear algebra</a> pillar. Routes are compared on the <a href="../pathways/">pathways hub</a>.</p>
 <div class="cta-panel">
-<p>If the quantifier order is the freeze, start with <a href="../explainers/quantifiers-and-negation.html">quantifiers and negation</a>, then write one linear limit on the epsilon delta explainer before you collect series tests.</p>
-<a class="btn" href="../explainers/quantifiers-and-negation.html">Read quantifiers and negation</a>
+<p>If the quantifier order is the freeze, start with <a href="../explainers/quantifiers-and-negation">quantifiers and negation</a>, then write one linear limit on the epsilon delta explainer before you collect series tests.</p>
+<a class="btn" href="../explainers/quantifiers-and-negation">Read quantifiers and negation</a>
 </div>
 <div class="callout warning"><strong>Disclaimer.</strong> Educational only. This page is not a course and not a substitute for a text. See the <a href="../disclaimer/">disclaimer</a>.</div>
 </div>
@@ -341,7 +346,7 @@
 <h2>Common questions</h2>
 <section class="faq-item" id="pathway">
 <h2>How is this page different from the intro to proofs pathway?</h2>
-<p>This page is the topic cluster: what the words mean, which habits transfer, and which lessons to open. The <a href="../pathways/intro-to-proofs.html">intro to proofs</a> pathway is the writing route, with three checkpoints you produce yourself. Read this map first. Follow the pathway when you are ready to write.</p>
+<p>This page is the topic cluster: what the words mean, which habits transfer, and which lessons to open. The <a href="../pathways/intro-to-proofs">intro to proofs</a> pathway is the writing route, with three checkpoints you produce yourself. Read this map first. Follow the pathway when you are ready to write.</p>
 </section>
 <section class="faq-item" id="logic">
 <h2>Do I need a logic course before epsilon delta proofs?</h2>
@@ -349,7 +354,7 @@
 </section>
 <section class="faq-item" id="calculator">
 <h2>Can a calculator prove a limit?</h2>
-<p>No. The <a href="../calculators/limit-estimator.html">numerical limit estimator</a> samples nearby values and can show settling or a refusal to settle. The <a href="../calculators/epsilon-delta-finder.html">epsilon delta finder</a> searches for a delta at one epsilon you type. A proof has to start from the definition and end at the tolerance you were given. Use either tool as scratch. Keep the write up in the forward direction.</p>
+<p>No. The <a href="../calculators/limit-estimator">numerical limit estimator</a> samples nearby values and can show settling or a refusal to settle. The <a href="../calculators/epsilon-delta-finder">epsilon delta finder</a> searches for a delta at one epsilon you type. A proof has to start from the definition and end at the tolerance you were given. Use either tool as scratch. Keep the write up in the forward direction.</p>
 </section>
 <section class="faq-item" id="seqseries">
 <h2>What is the difference between a sequence and a series?</h2>
@@ -357,22 +362,22 @@
 </section>
 <section class="faq-item" id="tests">
 <h2>Which convergence test should I learn first?</h2>
-<p>Learn what each test assumes, and the case where it stays silent, before you collect tricks. The <a href="../glossary/#comparison-test">comparison test</a> needs an inequality for nonnegative terms. The <a href="../glossary/#ratio-test">ratio test</a> and the <a href="../glossary/#root-test">root test</a> are silent when their limit is $1$. The <a href="../explainers/convergence-tests-series.html">explainer</a> and the glossary lines are the short forms. A full catalog lives in a book on the <a href="../sources/">sources</a> page.</p>
+<p>Learn what each test assumes, and the case where it stays silent, before you collect tricks. The <a href="../glossary/#comparison-test">comparison test</a> needs an inequality for nonnegative terms. The <a href="../glossary/#ratio-test">ratio test</a> and the <a href="../glossary/#root-test">root test</a> are silent when their limit is $1$. The <a href="../explainers/convergence-tests-series">explainer</a> and the glossary lines are the short forms. A full catalog lives in a book on the <a href="../sources/">sources</a> page.</p>
 </section>
 
 <div class="related"><h2>Related</h2><ul>
-<li><a href="../pathways/intro-to-proofs.html">Intro to proofs pathway</a></li>
-<li><a href="../explainers/quantifiers-and-negation.html">Quantifiers and negation explained</a></li>
-<li><a href="../explainers/contrapositive-vs-contradiction.html">Contrapositive vs proof by contradiction explained</a></li>
-<li><a href="../explainers/computer-checked-proofs.html">What a computer checked proof actually proves</a></li>
-<li><a href="../explainers/epsilon-delta-intuition.html">Epsilon delta definition and delta finder</a></li>
-<li><a href="../explainers/sequences-series-infinite-sums.html">Sequences, series, and when infinite sums make sense</a></li>
-<li><a href="../explainers/convergence-tests-series.html">Convergence tests for series without fog</a></li>
-<li><a href="../calculators/epsilon-delta-finder.html">Epsilon delta finder</a></li>
-<li><a href="../calculators/limit-estimator.html">Numerical limit estimator</a></li>
-<li><a href="../calculators/sequence-series.html">Arithmetic and geometric sequence calculator</a></li>
-<li><a href="../calculators/taylor-polynomial.html">Taylor polynomial calculator</a></li>
-<li><a href="calculus-foundations.html">Calculus foundations</a></li>
+<li><a href="../pathways/intro-to-proofs">Intro to proofs pathway</a></li>
+<li><a href="../explainers/quantifiers-and-negation">Quantifiers and negation explained</a></li>
+<li><a href="../explainers/contrapositive-vs-contradiction">Contrapositive vs proof by contradiction explained</a></li>
+<li><a href="../explainers/computer-checked-proofs">What a computer checked proof actually proves</a></li>
+<li><a href="../explainers/epsilon-delta-intuition">Epsilon delta definition and delta finder</a></li>
+<li><a href="../explainers/sequences-series-infinite-sums">Sequences, series, and when infinite sums make sense</a></li>
+<li><a href="../explainers/convergence-tests-series">Convergence tests for series without fog</a></li>
+<li><a href="../calculators/epsilon-delta-finder">Epsilon delta finder</a></li>
+<li><a href="../calculators/limit-estimator">Numerical limit estimator</a></li>
+<li><a href="../calculators/sequence-series">Arithmetic and geometric sequence calculator</a></li>
+<li><a href="../calculators/taylor-polynomial">Taylor polynomial calculator</a></li>
+<li><a href="calculus-foundations">Calculus foundations</a></li>
 <li><a href="../glossary/#epsilon-delta">Glossary: epsilon delta</a></li>
 <li><a href="../sources/">Sources</a></li>
 <li><a href="./">All topics</a></li>
@@ -380,6 +385,8 @@
 </article>
 </div>
 
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/topics/calculus-foundations"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten derivatives and integrals for the calculus foundations map." loading="lazy" decoding="async"><span>Calculus Foundations Topic Map, Higher Math Guide</span></a><a class="rr23c" href="/topics/linear-algebra"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard showing handwritten matrices and equations for the linear algebra map." loading="lazy" decoding="async"><span>Linear Algebra Topic Map, Higher Math Guide</span></a><a class="rr23c" href="/topics/differential-equations"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten differential equations for this topic map." loading="lazy" decoding="async"><span>Differential Equations Topic Map, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -473,7 +480,7 @@
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

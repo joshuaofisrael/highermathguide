@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loewner Order: What A ⪰ B Means for Matrices, with 2 by 2 Checks</title>
+<meta name="description" content="The Loewner order: for symmetric matrices, A ⪰ B means A minus B is positive semidefinite. Why it's only a partial order, plus worked 2 by 2 checks.">
+<link rel="canonical" href="https://highermathguide.com/explainers/loewner-order">
+<meta name="theme-color" content="#2f4a7a">
+<meta property="og:title" content="Loewner Order: What A ⪰ B Means for Matrices, with 2 by 2 Checks">
+<meta property="og:description" content="The Loewner order: for symmetric matrices, A ⪰ B means A minus B is positive semidefinite. Why it's only a partial order, plus worked 2 by 2 checks.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://highermathguide.com/explainers/loewner-order">
+<meta property="og:site_name" content="Higher Math Guide">
+<meta property="og:image" content="https://highermathguide.com/images/hero-chalkboard.webp">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="A chalkboard with handwritten matrices and linear algebra notes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Loewner Order: What A ⪰ B Means for Matrices, with 2 by 2 Checks">
+<meta name="twitter:description" content="The Loewner order: for symmetric matrices, A ⪰ B means A minus B is positive semidefinite. Why it's only a partial order, plus worked 2 by 2 checks.">
+<meta name="twitter:image" content="https://highermathguide.com/images/hero-chalkboard.webp">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+<script>
+/* hmg-consent */
+(function () {
+  var KEY = "hmg-consent";
+  var ID = "G-9MKRPRJMF5";
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  function read() {
+    try {
+      var value = localStorage.getItem(KEY) || "";
+      return value === "granted" || value === "denied" ? value : "";
+    } catch (err) {
+      return "";
+    }
+  }
+  function signals(value) {
+    return {
+      ad_storage: value,
+      ad_user_data: value,
+      ad_personalization: value,
+      analytics_storage: value
+    };
+  }
+  var stored = read();
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
+  }
+  gtag("js", new Date());
+  gtag("config", ID);
+  window.hmgSetConsent = function (choice) {
+    var next = choice === "granted" ? "granted" : "denied";
+    try { localStorage.setItem(KEY, next); } catch (err) {}
+    gtag("consent", "update", signals(next));
+    return next;
+  };
+  window.hmgConsent = function () { return read(); };
+})();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Loewner order: what A ⪰ B means for matrices, with 2 by 2 checks", "description": "The Loewner order: for symmetric matrices, A ⪰ B means A minus B is positive semidefinite. Why it's only a partial order, plus worked 2 by 2 checks.", "url": "https://highermathguide.com/explainers/loewner-order", "author": {"@type": "Organization", "@id": "https://highermathguide.com/#organization", "name": "Higher Math Guide", "url": "https://highermathguide.com/"}, "publisher": {"@type": "Organization", "@id": "https://highermathguide.com/#organization", "name": "Higher Math Guide", "url": "https://highermathguide.com/"}, "image": "https://highermathguide.com/images/hero-chalkboard.webp", "isAccessibleForFree": true, "inLanguage": "en", "datePublished": "2026-12-01", "dateModified": "2026-12-21"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "url": "https://highermathguide.com/explainers/loewner-order", "mainEntity": [{"@type": "Question", "name": "What does A ⪰ B mean for matrices?", "acceptedAnswer": {"@type": "Answer", "text": "For symmetric (or Hermitian) matrices of the same size, A ⪰ B means A minus B is positive semidefinite: x transpose (A minus B) x is at least 0 for every vector x. A ≻ B means A minus B is positive definite."}}, {"@type": "Question", "name": "Is the Loewner order a total order?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a partial order: reflexive, antisymmetric and transitive, but two matrices can be incomparable. diag(1, 0) and diag(0, 1) differ by diag(1, minus 1), which is neither positive nor negative semidefinite."}}, {"@type": "Question", "name": "Does A ⪰ B imply A squared ⪰ B squared?", "acceptedAnswer": {"@type": "Answer", "text": "Not in general. With A = [[2,1],[1,1]] and B = [[1,0],[0,0]], A minus B is positive semidefinite but A squared minus B squared = [[4,3],[3,2]] has determinant minus 1, so it is indefinite."}}, {"@type": "Question", "name": "Does A ⪰ B ≻ 0 reverse under inverses?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. If A ⪰ B and B is positive definite, then B inverse ⪰ A inverse. The short proof on this page conjugates by B to the minus one half."}}, {"@type": "Question", "name": "Why is it called the Loewner order?", "acceptedAnswer": {"@type": "Answer", "text": "It is named after the mathematician Charles Loewner (Karel Löwner), who studied which functions preserve this ordering of matrices. Some books spell it Löwner order."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "@id": "https://highermathguide.com/explainers/loewner-order#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://highermathguide.com/"}, {"@type": "ListItem", "position": 2, "name": "Explainers", "item": "https://highermathguide.com/explainers/"}, {"@type": "ListItem", "position": 3, "name": "Linear algebra", "item": "https://highermathguide.com/topics/linear-algebra"}, {"@type": "ListItem", "position": 4, "name": "Loewner order", "item": "https://highermathguide.com/explainers/loewner-order"}]}</script></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="logo" href="../">Higher <span>Math</span> Guide</a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="site-nav" id="site-nav" aria-label="Primary">
+<ul>
+<li><a href="../">Home</a></li>
+<li><a href="../topics/">Topics</a></li>
+<li><a href="../explainers/" aria-current="page">Explainers</a></li>
+<li><a href="../glossary/">Glossary</a></li>
+<li><a href="../pathways/">Pathways</a></li>
+<li><a href="../calculators/">Calculators</a></li>
+<li><a href="../about/">About</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contact/" class="nav-cta">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="wrap">
+<article class="narrow">
+<header class="hero" style="border:none;margin:0;padding-bottom:0">
+<h1>What is the Loewner order? A ⪰ B for matrices, explained</h1>
+<p class="byline">By the Higher Math Guide editorial team. Last reviewed: 1 January 2027.</p>
+<p class="article-meta">Explainer · Linear algebra · Educational only · Published 1 Dec 2026</p>
+</header>
+<figure class="article-photo">
+<img src="../images/loewner-order-ellipses.svg" alt="Two nested ellipses: the smaller ellipse of B sits inside the larger ellipse of A" width="640" height="512" loading="lazy" decoding="async">
+<figcaption>Original diagram by Higher Math Guide, drawn from the worked example below. <a class="src" href="../image-policy/">Image policy</a></figcaption>
+</figure>
+<div class="article-body">
+<p>The <strong>Loewner order</strong> (also written Löwner order) is the standard way to say one symmetric matrix is "bigger" than another. For two symmetric $n$ by $n$ matrices, $A \succeq B$ means $A - B$ is <a href="../glossary/">positive semidefinite</a>: $x^T(A - B)x \ge 0$ for every vector $x$. It is how optimization, statistics and quantum information compare covariance matrices, Hessians and density matrices. This page gives the definition, shows why it is only a <em>partial</em> order, lists what $A \succeq B$ does and does not let you conclude, and checks every claim on small matrices by hand.</p>
+<p><strong>Quick check.</strong> Subtract and look at the difference. For $A = \begin{pmatrix}3 & 1\\ 1 & 2\end{pmatrix}$ and $B = \begin{pmatrix}2 & 1\\ 1 & 1\end{pmatrix}$, $A - B$ is the identity, whose eigenvalues are 1 and 1, so $A \succeq B$. For $C = \operatorname{diag}(1, 0)$ and $D = \operatorname{diag}(0, 1)$, $C - D = \operatorname{diag}(1, -1)$ has eigenvalues of both signs, so neither matrix is above the other.</p>
+<nav class="article-meta" aria-label="Breadcrumb">
+<a href="../">Home</a>
+ · <a href="./">Explainers</a>
+ · <a href="../topics/linear-algebra">Linear algebra</a>
+ · <span aria-current="page">Loewner order</span>
+</nav>
+<h2>The definition</h2>
+<div class="callout"><strong>Loewner order.</strong>
+<p>For real symmetric (or complex Hermitian) matrices $A$ and $B$ of the same size, $A \succeq B$ means $A - B \succeq 0$, that is, $x^T(A-B)x \ge 0$ for all $x$. The strict version $A \succ B$ means $A - B$ is positive definite.</p></div>
+<p>Boyd and Vandenberghe's free textbook <a href="https://web.stanford.edu/~boyd/cvxbook/" rel="noopener noreferrer">Convex Optimization</a> (PDF opened 1 Dec 2026) introduces it in Example 2.15 (section 2.4.1, page 43) as the generalized inequality defined by the positive semidefinite cone: "$X \preceq Y$ means $Y - X$ is positive semidefinite". Because $A - B$ is symmetric, the <a href="diagonalization">spectral theorem</a> gives an easy test: $A \succeq B$ exactly when every <a href="eigenvalues-plain-language">eigenvalue</a> of $A - B$ is at least 0.</p>
+<p><strong>Quick 2 by 2 test.</strong> A symmetric $2 \times 2$ matrix $\begin{pmatrix}p & q\\ q & r\end{pmatrix}$ is positive semidefinite exactly when $p \ge 0$, $r \ge 0$ and $pr - q^2 \ge 0$. So to compare two 2 by 2 matrices, subtract and check those three numbers.</p>
+<h2>It is a partial order, not a total one</h2>
+<p>Boyd and Vandenberghe list the properties on page 44: the order is reflexive ($A \succeq A$), antisymmetric ($A \succeq B$ and $B \succeq A$ force $A = B$), transitive, preserved when you add two inequalities, and preserved when you multiply both sides by a number $\alpha \ge 0$. What it lacks is totality. Take</p>
+<p>$$C = \begin{pmatrix}1 & 0\\ 0 & 0\end{pmatrix}, \qquad D = \begin{pmatrix}0 & 0\\ 0 & 1\end{pmatrix}, \qquad C - D = \begin{pmatrix}1 & 0\\ 0 & -1\end{pmatrix}.$$</p>
+<p>$C - D$ has eigenvalues $1$ and $-1$, so neither $C \succeq D$ nor $D \succeq C$. The two matrices are simply <em>incomparable</em>: $C$ is bigger in the $x$ direction and $D$ in the $y$ direction. With numbers, one of $a \ge b$ or $b \ge a$ always holds; with matrices you have to check.</p>
+<section aria-label="Related reading mid page">
+<h2>Read alongside</h2>
+<div class="card-grid">
+<article class="card">
+<img class="card-thumb" src="../images/hero-chalkboard.webp" width="1280" height="720" alt="A chalkboard with handwritten matrices and linear algebra notes" loading="lazy" decoding="async">
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="eigenvalues-plain-language">Eigenvalues in plain language</a></h3>
+<p>The numbers the order compares.</p>
+</article>
+<article class="card">
+<img class="card-thumb" src="../images/inner-product-spaces-blackboard.webp" width="1280" height="720" alt="A blackboard with inner product notation" loading="lazy" decoding="async">
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="inner-product-spaces">Inner product spaces explained</a></h3>
+<p>Where $x^TMx$ comes from.</p>
+</article>
+<article class="card">
+<img class="card-thumb" src="../images/diagonalization-brass-key-notebook.webp" width="1280" height="720" alt="A brass key resting on an open notebook with blank pages" loading="lazy" decoding="async">
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="diagonalization">Diagonalization explained</a></h3>
+<p>Why symmetric matrices have an orthonormal eigenbasis.</p>
+</article>
+</div>
+</section>
+
+<h2>Worked example: a comparable pair</h2>
+<p>Let $A = \begin{pmatrix}3 & 1\\ 1 & 2\end{pmatrix}$ and $B = \begin{pmatrix}2 & 1\\ 1 & 1\end{pmatrix}$. Then $A - B = I$, which is positive definite, so $A \succ B$. Both matrices are positive definite too: $B$ has $\det B = 1$ and trace 3.</p>
+<ul>
+<li><strong>Eigenvalues move up.</strong> $B$ has eigenvalues $\tfrac{3 \pm \sqrt5}{2} \approx 0.382, 2.618$ and $A$ has $\tfrac{5 \pm \sqrt5}{2} \approx 1.382, 3.618$. Sorted, each eigenvalue of $A$ is at least the matching eigenvalue of $B$ (here exactly 1 more, because $A = B + I$).</li>
+<li><strong>Inverses reverse.</strong> $A^{-1} = \tfrac15\begin{pmatrix}2 & -1\\ -1 & 3\end{pmatrix}$ and $B^{-1} = \begin{pmatrix}1 & -1\\ -1 & 2\end{pmatrix}$, so $B^{-1} - A^{-1} = \tfrac15\begin{pmatrix}3 & -4\\ -4 & 7\end{pmatrix}$. Its diagonal entries are positive and its determinant is $\tfrac{21 - 16}{25} = \tfrac15 > 0$, so $B^{-1} \succ A^{-1}$.</li>
+<li><strong>Ellipses nest.</strong> The picture at the top draws, for each matrix $M$, the ellipse $M^{1/2}$ makes from the unit disc. $A \succeq B$ is exactly the statement that $B$'s ellipse fits inside $A$'s, which is why the order is natural for covariance matrices: a larger covariance means a larger uncertainty ellipse in every direction.</li>
+</ul>
+<h2>What A ⪰ B lets you conclude</h2>
+<div class="table-wrap"><table><thead><tr><th>If $A \succeq B$, then</th><th>True?</th><th>Why</th></tr></thead><tbody>
+<tr><td>$\operatorname{tr} A \ge \operatorname{tr} B$ and each diagonal entry $a_{ii} \ge b_{ii}$</td><td>Yes</td><td>Plug $x = e_i$ into $x^T(A-B)x \ge 0$; the trace is the sum.</td></tr>
+<tr><td>$\lambda_k(A) \ge \lambda_k(B)$ for each $k$ (eigenvalues sorted)</td><td>Yes</td><td>Courant Fischer: each sorted eigenvalue is a max min of $x^TMx$ over unit vectors, and $x^TAx \ge x^TBx$ for every $x$.</td></tr>
+<tr><td>$C^TAC \succeq C^TBC$ for any matrix $C$ of matching size</td><td>Yes</td><td>$x^TC^T(A-B)Cx = y^T(A-B)y \ge 0$ with $y = Cx$.</td></tr>
+<tr><td>$B^{-1} \succeq A^{-1}$ when $B \succ 0$</td><td>Yes</td><td>Proof below.</td></tr>
+<tr><td>$\det A \ge \det B$ when $B \succeq 0$</td><td>Yes</td><td>Boyd and Vandenberghe Example 3.46 (page 109): $\det X$ is matrix nondecreasing on positive semidefinite matrices.</td></tr>
+<tr><td>$A^2 \succeq B^2$</td><td>No</td><td>Counterexample below.</td></tr>
+<tr><td>Every entry $a_{ij} \ge b_{ij}$</td><td>No</td><td>Off diagonal entries can go either way; in the example above $A - B = I$ has zeros off the diagonal, and $\begin{pmatrix}1 & -1\\ -1 & 1\end{pmatrix} \succeq 0$ has negative ones.</td></tr>
+</tbody></table></div>
+<h2>Proof that inverses reverse the order</h2>
+<p>Suppose $A \succeq B \succ 0$. Since $B$ is positive definite it has a positive definite square root, so set $M = B^{-1/2} A B^{-1/2}$. Conjugating $A - B \succeq 0$ by $B^{-1/2}$ (third row of the table) gives $M \succeq I$, so every eigenvalue of $M$ is at least 1. Then every eigenvalue of $M^{-1} = B^{1/2} A^{-1} B^{1/2}$ is at most 1, so $B^{1/2} A^{-1} B^{1/2} \preceq I$. Conjugating once more by $B^{-1/2}$ gives $A^{-1} \preceq B^{-1}$. The same argument shows $\operatorname{tr}(X^{-1})$ decreases as $X$ grows, which Boyd and Vandenberghe also list in Example 3.46.</p>
+<h2>The square trap</h2>
+<p>For numbers, $a \ge b \ge 0$ gives $a^2 \ge b^2$. For matrices it fails. Take</p>
+<p>$$A = \begin{pmatrix}2 & 1\\ 1 & 1\end{pmatrix}, \quad B = \begin{pmatrix}1 & 0\\ 0 & 0\end{pmatrix}, \quad A - B = \begin{pmatrix}1 & 1\\ 1 & 1\end{pmatrix} \succeq 0.$$</p>
+<p>$A - B$ has eigenvalues 0 and 2, so $A \succeq B \succeq 0$. But $A^2 = \begin{pmatrix}5 & 3\\ 3 & 2\end{pmatrix}$, $B^2 = B$, and $A^2 - B^2 = \begin{pmatrix}4 & 3\\ 3 & 2\end{pmatrix}$ has determinant $8 - 9 = -1 < 0$. So $A^2 - B^2$ is indefinite and $A^2 \not\succeq B^2$. The problem is that $A$ and $B$ do not commute. Square roots behave better: for these same matrices $A^{1/2} - B^{1/2}$ has eigenvalues of about $0.092$ and $1.144$ (computed 1 Dec 2026), consistent with the classical Löwner Heinz result that $t \mapsto t^p$ preserves the order for $0 \le p \le 1$.</p>
+<h2>Where you meet it</h2>
+<ul>
+<li><strong>Optimization.</strong> A twice differentiable function is convex exactly when its Hessian satisfies $\nabla^2 f(x) \succeq 0$, and semidefinite programs are built from linear matrix inequalities $F(x) \succeq 0$ (Boyd and Vandenberghe, section 3.1.4 for the Hessian test, Example 2.10 for linear matrix inequalities).</li>
+<li><strong>Statistics.</strong> One unbiased estimator is "more efficient" than another when its covariance matrix is smaller in the Loewner order. $A^TA \succeq 0$ for any $A$, which is why the <a href="orthogonal-projection-least-squares">least squares</a> normal equations behave.</li>
+<li><strong>Quantum information.</strong> A density matrix is a Hermitian $\rho \succeq 0$ with trace 1, and measurement operators satisfy $0 \preceq E \preceq I$.</li>
+</ul>
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Comparing entries.</strong> $A \succeq B$ is not an entrywise statement. Test $A - B$ with eigenvalues or the 2 by 2 rule above.</li>
+<li><strong>Assuming any two matrices compare.</strong> Most pairs are incomparable, as $C$ and $D$ show.</li>
+<li><strong>Squaring both sides.</strong> Only valid when $A$ and $B$ commute; the counterexample above is the standard warning.</li>
+<li><strong>Forgetting symmetry.</strong> The order is defined on symmetric or Hermitian matrices; for a non-symmetric matrix, $x^TMx$ only sees its symmetric part.</li>
+</ul>
+<h2>Sources and further reading</h2>
+<ul>
+<li>Stephen Boyd and Lieven Vandenberghe, Convex Optimization (Cambridge University Press, 2004; free PDF from the authors): Example 2.15 and the properties of generalized inequalities (page 44), section 3.1.4 (second order conditions), Example 2.10 (linear matrix inequalities), Example 3.46 (matrix monotone functions, pages 108 and 109). <a href="https://web.stanford.edu/~boyd/cvxbook/" rel="noopener noreferrer">web.stanford.edu/~boyd/cvxbook</a> (PDF opened 1 Dec 2026)</li>
+<li>Sheldon Axler, Linear Algebra Done Right, fourth edition (open access): positive operators and square roots, chapter 7. <a href="https://linear.axler.net/" rel="noopener noreferrer">linear.axler.net</a></li>
+</ul>
+<p>Every matrix product, determinant and eigenvalue on this page was checked on 1 December 2026, exactly where the numbers are rational and to three decimals for the square roots.</p>
+<aside class="compare" aria-label="Check another matrix order"><p><strong>Check another matrix comparison.</strong> Eigenvalues are the numbers this order compares: <a href="eigenvalues-plain-language">eigenvalues in plain language</a>. Positive semidefinite Hessians sit next to <a href="orthogonal-projection-least-squares">orthogonal projection and least squares</a>. A different normal form for a matrix that does not diagonalize is <a href="jordan-normal-form">Jordan normal form</a>.</p></aside>
+<p>Last reviewed: 1 January 2027.</p>
+<h2 id="faq">Common questions</h2>
+<section class="faq-item" id="q1"><h3>What does A ⪰ B mean for matrices?</h3><p>For symmetric (or Hermitian) matrices of the same size, A ⪰ B means A minus B is positive semidefinite: x transpose (A minus B) x is at least 0 for every vector x. A ≻ B means A minus B is positive definite.</p></section><section class="faq-item" id="q2"><h3>Is the Loewner order a total order?</h3><p>No. It is a partial order: reflexive, antisymmetric and transitive, but two matrices can be incomparable. diag(1, 0) and diag(0, 1) differ by diag(1, minus 1), which is neither positive nor negative semidefinite.</p></section><section class="faq-item" id="q3"><h3>Does A ⪰ B imply A squared ⪰ B squared?</h3><p>Not in general. With A = [[2,1],[1,1]] and B = [[1,0],[0,0]], A minus B is positive semidefinite but A squared minus B squared = [[4,3],[3,2]] has determinant minus 1, so it is indefinite.</p></section><section class="faq-item" id="q4"><h3>Does A ⪰ B ≻ 0 reverse under inverses?</h3><p>Yes. If A ⪰ B and B is positive definite, then B inverse ⪰ A inverse. The short proof on this page conjugates by B to the minus one half.</p></section><section class="faq-item" id="q5"><h3>Why is it called the Loewner order?</h3><p>It is named after the mathematician Charles Loewner (Karel Löwner), who studied which functions preserve this ordering of matrices. Some books spell it Löwner order.</p></section>
+<h2>Related reading</h2>
+<div class="card-grid" aria-label="Related reading at end">
+<article class="card">
+<img class="card-thumb" src="../images/orthogonal-projection-blackboard.webp" width="1280" height="720" alt="A blackboard with a projection diagram" loading="lazy" decoding="async">
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="orthogonal-projection-least-squares">Orthogonal projection and least squares</a></h3>
+<p>$A^TA$ is always positive semidefinite.</p>
+</article>
+<article class="card">
+<img class="card-thumb" src="../images/gram-schmidt-gold-traces.webp" width="1280" height="720" alt="Gold light traces on a dark background" loading="lazy" decoding="async">
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="gram-schmidt-process">The Gram Schmidt process</a></h3>
+<p>Building orthonormal bases by hand.</p>
+</article>
+<article class="card">
+<img class="card-thumb" src="../images/inner-product-spaces-blackboard.webp" width="1280" height="720" alt="A blackboard with inner product notation" loading="lazy" decoding="async">
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="inner-product-spaces">Inner product spaces explained</a></h3>
+<p>Where $x^TMx$ comes from.</p>
+</article>
+<article class="card">
+<img class="card-thumb" src="../images/hero-chalkboard.webp" width="1280" height="720" alt="A chalkboard with handwritten matrices and linear algebra notes" loading="lazy" decoding="async">
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="eigenvalues-plain-language">Eigenvalues in plain language</a></h3>
+<p>The numbers the order compares.</p>
+</article>
+</div>
+<ul>
+<li><a href="../topics/linear-algebra">Linear algebra topic map</a> and <a href="../pathways/linear-algebra-first-course">linear algebra first course</a></li>
+<li><a href="./">All explainers</a> and the <a href="../sources/">sources</a> page</li>
+</ul>
+</div>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<div>
+<a class="logo" href="../" style="color:#fff;text-decoration:none">Higher <span style="color:#a8b8d4">Math</span> Guide</a>
+<p style="margin:0.6rem 0 0;max-width:28rem">Higher mathematics, explained without the fog. A free learning resource.</p>
+</div>
+<div>
+<h2>Explore</h2>
+<ul>
+<li><a href="../topics/">Topics</a></li>
+<li><a href="../explainers/">Explainers</a></li>
+<li><a href="../glossary/">Glossary</a></li>
+<li><a href="../pathways/">Pathways</a></li>
+<li><a href="../calculators/">Calculators</a></li>
+<li><a href="../sources/">Sources</a></li>
+</ul>
+</div>
+<div>
+<h2>About</h2>
+<ul>
+<li><a href="../about/">About</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contact/">Contact</a></li>
+<li><a href="../disclaimer/">Disclaimer</a></li>
+<li><a href="../terms/">Terms</a></li>
+<li><a href="../privacy/">Privacy</a></li>
+<li><a href="../editorial/">Editorial policy</a></li>
+<li><a href="../image-policy/">Image policy</a></li>
+<li><a href="../contact/">Email</a></li>
+</ul>
+</div>
+<div class="footer-cta">
+<p>Questions, a correction, or a topic you want explained? This site is free and educational.</p>
+<a class="btn" href="../contact/">Write to Higher Math Guide</a>
+</div>
+<nav class="footer-legal" aria-label="Legal">
+<a href="../terms/">Terms</a>
+<a href="../disclaimer/">Disclaimer</a>
+<a href="../privacy/">Privacy</a>
+<a href="../image-policy/">Image policy</a>
+<a href="../contact/">Contact</a>
+<a href="../copyright/">Copyright</a>
+<a href="#cookie-settings" id="cookie-settings" class="js-cookie-settings">Cookie settings</a>
+</nav>
+</div>
+</footer>
+<script src="../js/main.js"></script>
+<script>
+/* hmg-consent-ui */
+(function () {
+  function banner() { return document.getElementById("hmg-consent"); }
+  function current() { return window.hmgConsent ? window.hmgConsent() : ""; }
+  function paint(box) {
+    var stored = current();
+    var buttons = box.querySelectorAll("button[data-consent]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-consent") === stored ? "true" : "false");
+    }
+  }
+  function links() { return document.querySelectorAll(".js-cookie-settings"); }
+  function syncLinks(open) {
+    var nodes = links();
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].setAttribute("aria-controls", "hmg-consent");
+      nodes[i].setAttribute("aria-expanded", open ? "true" : "false");
+    }
+  }
+  function show(moveFocus) {
+    var box = banner();
+    if (!box) return;
+    box.hidden = false;
+    paint(box);
+    syncLinks(true);
+    if (moveFocus) box.focus();
+  }
+  function hide() {
+    var box = banner();
+    if (!box) return;
+    box.hidden = true;
+    syncLinks(false);
+  }
+  function build() {
+    if (banner()) return;
+    var box = document.createElement("div");
+    box.id = "hmg-consent";
+    box.className = "consent-banner";
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", "Cookie choices");
+    box.tabIndex = -1;
+    box.hidden = true;
+    var text = document.createElement("p");
+    text.id = "hmg-consent-text";
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
+    var policy = document.createElement("a");
+    policy.href = "https://highermathguide.com/privacy/";
+    policy.textContent = "Read the privacy policy";
+    text.appendChild(policy);
+    text.appendChild(document.createTextNode("."));
+    var actions = document.createElement("div");
+    actions.className = "consent-actions";
+    [["Reject", "denied"], ["Accept", "granted"]].forEach(function (pair) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("data-consent", pair[1]);
+      btn.textContent = pair[0];
+      actions.appendChild(btn);
+    });
+    box.appendChild(text);
+    box.appendChild(actions);
+    box.addEventListener("click", function (event) {
+      var target = event.target;
+      if (!target || !target.getAttribute) return;
+      var value = target.getAttribute("data-consent");
+      if (value !== "granted" && value !== "denied") return;
+      if (window.hmgSetConsent) window.hmgSetConsent(value);
+      hide();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || box.hidden) return;
+      if (!current()) return;
+      hide();
+    });
+    var skip = document.querySelector(".skip-link");
+    if (skip && skip.parentNode) skip.parentNode.insertBefore(box, skip.nextSibling);
+    else document.body.appendChild(box);
+  }
+  function openSettings(event) {
+    if (event && event.preventDefault) event.preventDefault();
+    build();
+    show(true);
+  }
+  window.hmgOpenConsent = openSettings;
+  function boot() {
+    build();
+    var nodes = links();
+    for (var i = 0; i < nodes.length; i++) nodes[i].addEventListener("click", openSettings);
+    var stored = current();
+    if (!stored) show(false);
+    else if (location.hash === "#cookie-settings") show(true);
+    else syncLinks(false);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2a796980ec83472687c1d36c60177e23"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "$", right: "$", display: false},
+      {left: "\\(", right: "\\)", display: false}
+    ]});
+  }
+});
+</script>
+</body>
+</html>

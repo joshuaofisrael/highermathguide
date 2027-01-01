@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Separable Differential Equation Calculator with Steps, Higher Math Guide</title>
+<meta name="description" content="Separable differential equation calculator with steps. Factor g(x) h(y), keep constant solutions, separate, and apply y(x0) = y0.">
+<link rel="canonical" href="https://highermathguide.com/calculators/separable-ode">
+<meta name="theme-color" content="#2f4a7a">
+<meta property="og:title" content="Separable Differential Equation Calculator with Steps, Higher Math Guide">
+<meta property="og:description" content="Separable differential equation calculator with steps. Factor g(x) h(y), keep constant solutions, separate, and apply y(x0) = y0.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://highermathguide.com/calculators/separable-ode">
+<meta property="og:site_name" content="Higher Math Guide">
+<meta property="og:image" content="https://highermathguide.com/images/calculators.webp">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Handwritten differential equations next to a scientific calculator.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Separable Differential Equation Calculator with Steps, Higher Math Guide">
+<meta name="twitter:description" content="Separable differential equation calculator with steps. Factor g(x) h(y), keep constant solutions, separate, and apply y(x0) = y0.">
+<meta name="twitter:image" content="https://highermathguide.com/images/calculators.webp">
+<meta name="twitter:image:alt" content="Handwritten differential equations next to a scientific calculator.">
+<link rel="stylesheet" href="../css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://highermathguide.com/calculators/separable-ode#webpage",
+      "name": "Separable Differential Equation Calculator with Steps",
+      "description": "Separable differential equation calculator with steps. Factor g(x) h(y), keep constant solutions, separate, and apply y(x0) = y0.",
+      "url": "https://highermathguide.com/calculators/separable-ode",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Higher Math Guide",
+        "url": "https://highermathguide.com/",
+        "publisher": {
+          "@id": "https://highermathguide.com/#organization"
+        }
+      },
+      "publisher": {
+        "@id": "https://highermathguide.com/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://highermathguide.com/calculators/separable-ode#faq",
+      "url": "https://highermathguide.com/calculators/separable-ode",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does a separable differential equation calculator with steps show?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It reads the right hand side of y' = f(x, y) and checks that the expression factors as g(x) times h(y). It lists constant solutions from roots of h, separates the variables, integrates, and writes the general solution. If you enter both x0 and y at x0, it also writes the particular solution."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When is a first order equation separable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The slope must be a product of a factor that depends only on x and a factor that depends only on y. Then y' = g(x) h(y). A sum such as x plus y does not factor that way, and this page says the equation is not separable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does this page list constant solutions before dividing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dividing by h(y) assumes h(y) is not zero. A root of h can still be a constant solution of the original equation. The page records those constants first, so a later division does not hide them. The constant y = 0 solves y' = 2y even though the separated form divides by y."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens after the variables are separated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The page moves every y factor to one side and every x factor to the other, then integrates both sides. One constant C absorbs the constants of integration. If the integrated relation can be solved for y, the page writes that explicit family. If not, it leaves a relation such as y^2 = x^2 + C."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does an initial condition fix the constant?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enter both x0 and the value of y there, or leave both boxes blank. The page substitutes the point into the family, including any constant solutions, and solves for C when the algebra allows it. A starting value of 0 can select the constant solution y = 0 when that constant solves the equation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this page solve a first order linear equation that is not separable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. An equation such as y' + P(x) y = Q(x) uses an integrating factor when it does not factor as g(x) h(y). That method is a different calculator. A second order equation with constant coefficients is also a different calculator. This page stops when the right hand side is not a supported product."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://highermathguide.com/#organization",
+      "name": "Higher Math Guide",
+      "url": "https://highermathguide.com/",
+      "brand": {
+        "@type": "Brand",
+        "@id": "https://highermathguide.com/#site",
+        "name": "Higher Math Guide"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://highermathguide.com/calculators/separable-ode#app",
+      "name": "Separable Differential Equation Calculator with Steps",
+      "url": "https://highermathguide.com/calculators/separable-ode",
+      "description": "Separable differential equation calculator with steps. Factor g(x) h(y), keep constant solutions, separate, and apply y(x0) = y0.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Organization",
+        "@id": "https://highermathguide.com/#organization",
+        "name": "Higher Math Guide",
+        "url": "https://highermathguide.com/"
+      },
+      "publisher": {
+        "@id": "https://highermathguide.com/#organization"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://highermathguide.com/calculators/separable-ode#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://highermathguide.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculators",
+      "item": "https://highermathguide.com/calculators/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Separable differential equation calculator",
+      "item": "https://highermathguide.com/calculators/separable-ode"
+    }
+  ]
+}
+</script>
+<script>
+/* hmg-consent */
+(function () {
+  var KEY = "hmg-consent";
+  var ID = "G-9MKRPRJMF5";
+  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  function read() {
+    try {
+      var value = localStorage.getItem(KEY) || "";
+      return value === "granted" || value === "denied" ? value : "";
+    } catch (err) {
+      return "";
+    }
+  }
+  function signals(value) {
+    return {
+      ad_storage: value,
+      ad_user_data: value,
+      ad_personalization: value,
+      analytics_storage: value
+    };
+  }
+  var stored = read();
+  var defaults = signals("denied");
+  if (!stored) defaults.wait_for_update = 500;
+  gtag("consent", "default", defaults);
+  function loadGa() {
+    if (document.getElementById("hmg-gtag")) return;
+    var tag = document.createElement("script");
+    tag.id = "hmg-gtag";
+    tag.async = true;
+    tag.src = SRC;
+    document.head.appendChild(tag);
+    gtag("js", new Date());
+    gtag("config", ID);
+  }
+  window.hmgSetConsent = function (choice) {
+    var next = choice === "granted" ? "granted" : "denied";
+    try { localStorage.setItem(KEY, next); } catch (err) {}
+    gtag("consent", "update", signals(next));
+    if (next === "granted") loadGa();
+    return next;
+  };
+  window.hmgConsent = function () { return read(); };
+  if (stored === "granted") window.hmgSetConsent("granted");
+})();
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="logo" href="../">Higher <span>Math</span> Guide</a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="site-nav" id="site-nav" aria-label="Primary">
+<ul>
+<li><a href="../">Home</a></li>
+<li><a href="../topics/">Topics</a></li>
+<li><a href="../explainers/">Explainers</a></li>
+<li><a href="../glossary/">Glossary</a></li>
+<li><a href="../pathways/">Pathways</a></li>
+<li><a href="../calculators/" aria-current="page">Calculators</a></li>
+<li><a href="../about/">About</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contact/" class="nav-cta">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+
+<div class="wrap">
+<article class="narrow">
+<nav class="article-meta" aria-label="Breadcrumb">
+<a href="../">Home</a>
+ · <a href="../calculators/">Calculators</a>
+ · <span aria-current="page">Separable differential equation calculator</span>
+</nav>
+<header class="hero" style="border:none;margin:0;padding-bottom:0.5rem">
+<p class="section-kicker">Separable equations</p>
+<h1>Separable differential equation calculator</h1>
+<p class="byline">By the Higher Math Guide editorial team. Last reviewed: 31 December 2026.</p>
+<p class="article-meta">Calculator · Runs offline in your browser · Educational only · Updated 31 Dec 2026</p>
+</header>
+<p class="edu-note">Educational tool; results are estimates for learning, verify with your textbook or instructor.</p>
+<figure class="page-banner is-slim">
+<img src="../images/calculators.webp" srcset="../images/calculators-800.webp 800w, ../images/calculators.webp 1280w" sizes="(max-width: 760px) 100vw, 720px" width="1280" height="720" alt="Handwritten differential equations next to a scientific calculator." class="crop-7" loading="lazy" decoding="async">
+<figcaption>A calculator beside handwritten differential equations. <a class="src" href="../image-policy/">Source</a></figcaption>
+</figure>
+<div class="article-body">
+<p>This page is one method page for a separable differential equation. The box opens on x*y, the right hand side of y' = x y. The page checks that the slope factors as g(x) h(y), lists constant solutions, separates the variables, integrates, and writes the general solution. Optional boxes take an initial condition y(x0) = y0.</p>
+<p>Read the idea first in <a href="../explainers/separable-differential-equations">separable differential equations</a>. A first order linear equation that uses an integrating factor is the <a href="first-order-linear-ode">integrating factor calculator</a>. A second order equation with constant coefficients is the <a href="second-order-ode">second order differential equation calculator</a>. The map around these tools is <a href="../topics/differential-equations">differential equations</a>.</p>
+</div>
+
+<form class="calc-panel wide" id="sep-form" style="margin:1.5rem 0;max-width:100%" autocomplete="off">
+<label for="sep-rhs">Right hand side of y' = f(x, y)</label>
+<input id="sep-rhs" type="text" value="x*y" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="sep-hint">
+<div class="field-row">
+<label for="sep-x0">x0, optional
+<input id="sep-x0" type="text" value="" inputmode="text" autocomplete="off" spellcheck="false">
+</label>
+<label for="sep-y0">y(x0), optional
+<input id="sep-y0" type="text" value="" inputmode="text" autocomplete="off" spellcheck="false">
+</label>
+</div>
+<p class="calc-hint" id="sep-hint">Type the right hand side, such as x*y, 2*y, or x/y. You may also type y' = 2*y or dy/dx = x*y. Supported products use powers of x from 0 through 3 and powers of y equal to 0, 1, 2, or −1, together with a logistic product k y (a − y). Enter both initial values, or leave both blank.</p>
+<div class="calc-actions">
+<button type="button" class="btn" id="sep-compute">Show steps</button>
+<button type="button" class="btn btn-secondary" id="sep-clear">Clear</button>
+</div>
+<p class="calc-error" id="sep-error" role="alert"></p>
+<div class="calc-result" id="sep-result" role="status" aria-live="polite">
+<div class="amount" id="sep-amount"></div>
+<div class="detail steps" id="sep-detail"></div>
+</div>
+</form>
+
+<div class="article-body">
+<h2>How to read the result</h2>
+<p>The large line is the general solution, or the particular solution when you entered an initial condition. Under it, the steps name the equation, the factors g(x) and h(y), any constant solutions, the separated integrals, and the family. If the integrated relation stays implicit, the large line keeps that relation and may also offer a square root form.</p>
+<p>Fractions stay exact. A decimal such as 0.5 is kept as 1/2. A negative coefficient is written with the unicode minus −. Differentiate an explicit answer and compare the slope with the right hand side you typed. For an implicit relation, differentiate both sides and recover y'.</p>
+<p>A formula is valid only on an interval where the original equation makes sense. The page names a constant solution before it divides by h(y), so a later division does not hide that solution.</p>
+
+<h2>How separation works</h2>
+<p>A first order equation is separable when the slope can be written y' = g(x) h(y). Every factor that depends only on x can move to one side. Every factor that depends only on y can move to the other. Then both sides are ordinary integrals.</p>
+<p>Pause before you divide. If h(y) = 0 at a constant y, that constant function has derivative 0 and satisfies the equation. Write those constants first. Then, where h(y) is not zero, rewrite dy / h(y) = g(x) dx and integrate. Keep one constant C. Solve for y when you can. If you cannot, leave the implicit relation.</p>
+<p>An initial condition selects one curve from the family. Substitute the point into the whole family, including the constant solutions. Then name an interval. A formula that meets a zero of h, a zero of a denominator, or a point where the original slope is undefined may stop there.</p>
+
+<h2>A fully worked example</h2>
+<p>Both examples below are written on the page, so you can read them with scripts turned off. Type 2*y with x0 = 0 and y(x0) = 3 to match the first case. Type x/y and leave the condition boxes blank to match the second.</p>
+<pre id="worked-static" style="white-space:pre-wrap;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:1rem;font-size:0.92rem;line-height:1.5;margin:1rem 0">Exponential growth. y' = 2y, with y(0) = 3.
+
+Equation
+y' = 2y.
+The right hand side factors as g(x) h(y), so the equation is separable.
+Write the equation as y' = g(x) h(y) with g(x) = 2 and h(y) = y.
+
+Constant solutions
+h(y) = 0 at y = 0. That constant function satisfies the original equation, even after a later division by h(y) would hide it.
+
+Separate variables
+For y ≠ 0, divide by y.
+(1/y) dy = 2 dx.
+Integrate both sides.
+ln|y| = 2x + C₁.
+Exponentiate. The absolute value is absorbed into a nonzero constant, and y = 0 is the constant solution already listed.
+
+General solution
+y = C e^(2x), together with the constant solution y = 0.
+
+Initial condition
+y(0) = 3.
+At x₀ the exponent is 0, so C = 3.
+
+Particular solution
+y = 3 e^(2x).
+
+A quotient. y' = x/y.
+
+Equation
+y' = x/y.
+The right hand side factors as g(x) h(y), so the equation is separable.
+Write the equation as y' = g(x) h(y) with g(x) = x and h(y) = 1/y.
+
+Constant solutions
+h(y) = 1/y is never 0, and it is undefined at y = 0. There is no constant solution.
+
+Separate variables
+Multiply both sides by y. The formula is undefined at y = 0.
+y dy = x dx.
+Integrate both sides.
+y^2/2 = x^2/2 + C₁.
+Multiply by 2.
+y^2 = x^2 + C.
+
+General solution
+y^2 = x^2 + C, or y = ±√(x^2 + C).
+No initial condition was entered, so C stays arbitrary.</pre>
+
+<h2>Related reading</h2>
+<p>Read <a href="../explainers/separable-differential-equations">separable differential equations</a> for the factor test, the lost constant solutions, and a formula that stops at a vertical wall. A first order linear equation is the <a href="first-order-linear-ode">integrating factor calculator</a>. Constant coefficients of a second derivative are the <a href="second-order-ode">second order differential equation calculator</a>. Place the equation on the <a href="../topics/differential-equations">differential equations</a> map.</p>
+<p>A logistic step such as y' = y(2 − y) needs a partial fraction split after you separate. The <a href="partial-fractions">partial fraction decomposition calculator</a> writes that split. After you have an explicit formula, the <a href="numerical-derivative">numerical derivative calculator</a> can audit a slope.</p>
+<div class="callout warning"><strong>Disclaimer.</strong> Educational estimate only. This page is not a computer algebra system and not a proof. See the <a href="../disclaimer/">site disclaimer</a> and the <a href="../faq/#calculators">FAQ on calculators versus understanding</a>.</div>
+</div>
+
+<h2>Sources</h2>
+<ul class="source-list">
+<li>OpenStax, <em>Calculus Volume 2</em>, differential equations chapter. <a href="https://openstax.org/details/books/calculus-volume-2" rel="noopener">openstax.org</a></li>
+<li>MIT OpenCourseWare, 18.03 Differential Equations. <a href="https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/" rel="noopener">ocw.mit.edu</a></li>
+<li>Paul’s Online Math Notes, separable differential equations. <a href="https://tutorial.math.lamar.edu/Classes/DE/Separable.aspx" rel="noopener">tutorial.math.lamar.edu</a></li>
+</ul>
+<p>Last reviewed: 31 December 2026.</p>
+
+<h2>Common questions</h2>
+<section class="faq-item" id="what">
+<h2>What does a separable differential equation calculator with steps show?</h2>
+<p>It reads the right hand side of y' = f(x, y) and checks that the expression factors as g(x) times h(y). It lists constant solutions from roots of h, separates the variables, integrates, and writes the general solution. If you enter both x0 and y at x0, it also writes the particular solution.</p>
+</section>
+<section class="faq-item" id="when">
+<h2>When is a first order equation separable?</h2>
+<p>The slope must be a product of a factor that depends only on x and a factor that depends only on y. Then y' = g(x) h(y). A sum such as x plus y does not factor that way, and this page says the equation is not separable.</p>
+</section>
+<section class="faq-item" id="constants">
+<h2>Why does this page list constant solutions before dividing?</h2>
+<p>Dividing by h(y) assumes h(y) is not zero. A root of h can still be a constant solution of the original equation. The page records those constants first, so a later division does not hide them. The constant y = 0 solves y' = 2y even though the separated form divides by y.</p>
+</section>
+<section class="faq-item" id="separate">
+<h2>What happens after the variables are separated?</h2>
+<p>The page moves every y factor to one side and every x factor to the other, then integrates both sides. One constant C absorbs the constants of integration. If the integrated relation can be solved for y, the page writes that explicit family. If not, it leaves a relation such as y^2 = x^2 + C.</p>
+</section>
+<section class="faq-item" id="ic">
+<h2>How does an initial condition fix the constant?</h2>
+<p>Enter both x0 and the value of y there, or leave both boxes blank. The page substitutes the point into the family, including any constant solutions, and solves for C when the algebra allows it. A starting value of 0 can select the constant solution y = 0 when that constant solves the equation.</p>
+</section>
+<section class="faq-item" id="other">
+<h2>Does this page solve a first order linear equation that is not separable?</h2>
+<p>No. An equation such as y' + P(x) y = Q(x) uses an integrating factor when it does not factor as g(x) h(y). That method is a different calculator. A second order equation with constant coefficients is also a different calculator. This page stops when the right hand side is not a supported product.</p>
+</section>
+<div class="cta-panel">
+<p>Want a tool that matches a new explainer, or a check that a page and a calculator disagree? Write a short note.</p>
+<a class="btn" href="../contact/">Suggest a topic or tool</a>
+</div>
+<div class="related"><h2>Related tools and explainers</h2><ul>
+<li><a href="../explainers/separable-differential-equations">Separable differential equations</a></li>
+<li><a href="first-order-linear-ode">Integrating factor calculator</a></li>
+<li><a href="second-order-ode">Second order differential equation calculator</a></li>
+<li><a href="../topics/differential-equations">Differential equations</a></li>
+<li><a href="partial-fractions">Partial fraction decomposition calculator</a></li>
+</ul></div>
+
+</article>
+</div>
+
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<div>
+<a class="logo" href="../" style="color:#fff;text-decoration:none">Higher <span style="color:#a8b8d4">Math</span> Guide</a>
+<p style="margin:0.6rem 0 0;max-width:28rem">Higher mathematics, explained without the fog. A free learning resource.</p>
+</div>
+<div>
+<h2>Explore</h2>
+<ul>
+<li><a href="../topics/">Topics</a></li>
+<li><a href="../explainers/">Explainers</a></li>
+<li><a href="../glossary/">Glossary</a></li>
+<li><a href="../pathways/">Pathways</a></li>
+<li><a href="../calculators/">Calculators</a></li>
+<li><a href="../sources/">Sources</a></li>
+</ul>
+</div>
+<div>
+<h2>About</h2>
+<ul>
+<li><a href="../about/">About</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contact/">Contact</a></li>
+<li><a href="../disclaimer/">Disclaimer</a></li>
+<li><a href="../terms/">Terms</a></li>
+<li><a href="../privacy/">Privacy</a></li>
+<li><a href="../editorial/">Editorial policy</a></li>
+<li><a href="../image-policy/">Image policy</a></li>
+<li><a href="../contact/">Email</a></li>
+</ul>
+</div>
+<div class="footer-cta">
+<p>Questions, a correction, or a topic you want explained? This site is free and educational.</p>
+<a class="btn" href="../contact/">Write to Higher Math Guide</a>
+</div>
+<nav class="footer-legal" aria-label="Legal">
+<a href="../terms/">Terms</a>
+<a href="../disclaimer/">Disclaimer</a>
+<a href="../privacy/">Privacy</a>
+<a href="../image-policy/">Image policy</a>
+<a href="../contact/">Contact</a>
+<a href="../copyright/">Copyright</a>
+<a href="#cookie-settings" id="cookie-settings" class="js-cookie-settings">Cookie settings</a>
+</nav>
+</div>
+</footer>
+<script src="../js/main.js"></script>
+<script src="../js/separable-ode.js"></script>
+<script>
+/* hmg-consent-ui */
+(function () {
+  function banner() { return document.getElementById("hmg-consent"); }
+  function current() { return window.hmgConsent ? window.hmgConsent() : ""; }
+  function paint(box) {
+    var stored = current();
+    var buttons = box.querySelectorAll("button[data-consent]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-consent") === stored ? "true" : "false");
+    }
+  }
+  function links() { return document.querySelectorAll(".js-cookie-settings"); }
+  function syncLinks(open) {
+    var nodes = links();
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].setAttribute("aria-controls", "hmg-consent");
+      nodes[i].setAttribute("aria-expanded", open ? "true" : "false");
+    }
+  }
+  function show(moveFocus) {
+    var box = banner();
+    if (!box) return;
+    box.hidden = false;
+    paint(box);
+    syncLinks(true);
+    if (moveFocus) box.focus();
+  }
+  function hide() {
+    var box = banner();
+    if (!box) return;
+    box.hidden = true;
+    syncLinks(false);
+  }
+  function build() {
+    if (banner()) return;
+    var box = document.createElement("div");
+    box.id = "hmg-consent";
+    box.className = "consent-banner";
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", "Cookie choices");
+    box.tabIndex = -1;
+    box.hidden = true;
+    var text = document.createElement("p");
+    text.id = "hmg-consent-text";
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    var policy = document.createElement("a");
+    policy.href = "https://highermathguide.com/privacy/";
+    policy.textContent = "Read the privacy policy";
+    text.appendChild(policy);
+    text.appendChild(document.createTextNode("."));
+    var actions = document.createElement("div");
+    actions.className = "consent-actions";
+    [["Reject", "denied"], ["Accept", "granted"]].forEach(function (pair) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("data-consent", pair[1]);
+      btn.textContent = pair[0];
+      actions.appendChild(btn);
+    });
+    box.appendChild(text);
+    box.appendChild(actions);
+    box.addEventListener("click", function (event) {
+      var target = event.target;
+      if (!target || !target.getAttribute) return;
+      var value = target.getAttribute("data-consent");
+      if (value !== "granted" && value !== "denied") return;
+      if (window.hmgSetConsent) window.hmgSetConsent(value);
+      hide();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || box.hidden) return;
+      if (!current()) return;
+      hide();
+    });
+    var skip = document.querySelector(".skip-link");
+    if (skip && skip.parentNode) skip.parentNode.insertBefore(box, skip.nextSibling);
+    else document.body.appendChild(box);
+  }
+  function openSettings(event) {
+    if (event && event.preventDefault) event.preventDefault();
+    build();
+    show(true);
+  }
+  window.hmgOpenConsent = openSettings;
+  function boot() {
+    build();
+    var nodes = links();
+    for (var i = 0; i < nodes.length; i++) nodes[i].addEventListener("click", openSettings);
+    var stored = current();
+    if (!stored) show(false);
+    else if (location.hash === "#cookie-settings") show(true);
+    else syncLinks(false);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2a796980ec83472687c1d36c60177e23"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

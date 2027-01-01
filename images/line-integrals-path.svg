@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="lt ld">
+<title id="lt">A plane curve with a tangent arrow and a field arrow</title>
+<desc id="ld">A smooth curve runs from a start point to an end point. At one sample point a tangent arrow follows the curve and a second arrow shows the vector field. The line integral keeps the part of the field that lies along the tangent.</desc>
+<rect width="640" height="360" fill="#f7f4ee"/>
+<line x1="40" y1="300" x2="600" y2="300" stroke="#c8c1b4" stroke-width="2"/>
+<line x1="70" y1="40" x2="70" y2="320" stroke="#c8c1b4" stroke-width="2"/>
+<path d="M110 250 C 180 250, 210 90, 310 120 S 470 250, 540 150" fill="none" stroke="#2f4a7a" stroke-width="4"/>
+<circle cx="110" cy="250" r="6" fill="#2f4a7a"/>
+<circle cx="540" cy="150" r="6" fill="#2f4a7a"/>
+<text x="118" y="274" font-family="Georgia, serif" font-size="16" fill="#1a1f2e">start</text>
+<text x="500" y="138" font-family="Georgia, serif" font-size="16" fill="#1a1f2e">end</text>
+<circle cx="310" cy="120" r="5" fill="#8b5a2b"/>
+<line x1="310" y1="120" x2="372" y2="92" stroke="#8b5a2b" stroke-width="3"/>
+<polygon points="372,92 360,90 366,102" fill="#8b5a2b"/>
+<text x="378" y="88" font-family="Georgia, serif" font-size="16" fill="#8b5a2b">tangent</text>
+<line x1="310" y1="120" x2="348" y2="168" stroke="#3d5f96" stroke-width="3"/>
+<polygon points="348,168 338,156 352,158" fill="#3d5f96"/>
+<text x="356" y="184" font-family="Georgia, serif" font-size="16" fill="#3d5f96">field</text>
+<text x="40" y="344" font-family="Georgia, serif" font-size="14" fill="#4a5160">Vector form: field along the tangent. Scalar form: density times arc length.</text>
+</svg>

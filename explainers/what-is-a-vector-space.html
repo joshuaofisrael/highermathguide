@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What Is a Vector Space? Higher Math Guide</title>
 <meta name="description" content="What a vector space is: the ten axioms in plain words, examples from R^n to polynomials and functions, the three step subspace test, and common mistakes.">
-<link rel="canonical" href="https://highermathguide.com/explainers/what-is-a-vector-space.html">
+<link rel="canonical" href="https://highermathguide.com/explainers/what-is-a-vector-space">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="What Is a Vector Space? Higher Math Guide">
 <meta property="og:description" content="What a vector space is: the ten axioms in plain words, examples from R^n to polynomials and functions, the three step subspace test, and common mistakes.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/what-is-a-vector-space.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/what-is-a-vector-space">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/vector-space-glowing-cube.webp">
 <meta property="og:image:width" content="1280">
@@ -31,7 +31,7 @@
   "@type": "Article",
   "headline": "What is a vector space?",
   "description": "What a vector space is: the ten axioms in plain words, examples from R^n to polynomials and functions, the three step subspace test, and common mistakes.",
-  "url": "https://highermathguide.com/explainers/what-is-a-vector-space.html",
+  "url": "https://highermathguide.com/explainers/what-is-a-vector-space",
   "author": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -63,7 +63,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "url": "https://highermathguide.com/explainers/what-is-a-vector-space.html",
+  "url": "https://highermathguide.com/explainers/what-is-a-vector-space",
   "publisher": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -114,7 +114,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/explainers/what-is-a-vector-space.html#breadcrumb",
+  "@id": "https://highermathguide.com/explainers/what-is-a-vector-space#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -132,7 +132,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "What is a vector space?",
-      "item": "https://highermathguide.com/explainers/what-is-a-vector-space.html"
+      "item": "https://highermathguide.com/explainers/what-is-a-vector-space"
     }
   ]
 }
@@ -142,7 +142,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -163,30 +162,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -219,7 +223,7 @@
 </header>
 <figure class="article-photo">
 <img src="../images/vector-space-glowing-cube.webp" alt="A glowing wireframe cube floating above an open palm in darkness" width="1280" height="720" loading="lazy" decoding="async">
-<figcaption>Illustrative AI generated photo <a class="src" href="../image-policy/">Source</a></figcaption>
+<figcaption><a class="src" href="../image-policy/">Source</a></figcaption>
 </figure>
 <div class="article-body">
 
@@ -312,7 +316,7 @@ Check both: $-3 + 3 + 0 = 0$ and $-1 + 0 + 1 = 0$. The same argument works for t
 </figure>
 
 <h2>Where vector spaces sit in a first course</h2>
-<p>In MIT OpenCourseWare's 18.06 Linear Algebra, Gilbert Strang reaches vector spaces and subspaces in Lecture 5, right after elimination and factorizations, and the course description calls them central to linear algebra. The order makes sense: once you can row reduce, the next questions are about which vectors you can reach (column space), which inputs map to zero (null space), and how many directions a space really has. Those questions lead to <a href="linear-independence-explained.html">linear independence</a>, bases, dimension and the <a href="rank-nullity-theorem.html">rank nullity theorem</a>.</p>
+<p>In MIT OpenCourseWare's 18.06 Linear Algebra, Gilbert Strang reaches vector spaces and subspaces in Lecture 5, right after elimination and factorizations, and the course description calls them central to linear algebra. The order makes sense: once you can row reduce, the next questions are about which vectors you can reach (column space), which inputs map to zero (null space), and how many directions a space really has. Those questions lead to <a href="linear-independence-explained">linear independence</a>, bases, dimension and the <a href="rank-nullity-theorem">rank nullity theorem</a>.</p>
 
 <h2>Common mistakes</h2>
 <ul>
@@ -325,16 +329,16 @@ Check both: $-3 + 3 + 0 = 0$ and $-1 + 0 + 1 = 0$. The same argument works for t
 
 <h2>Related reading</h2>
 <ul>
-<li><a href="../topics/linear-algebra.html">Linear algebra topic map</a>, with span, basis and a study order</li>
-<li><a href="../pathways/linear-algebra-first-course.html">Linear algebra first course pathway</a></li>
-<li><a href="linear-independence-explained.html">Linear independence explained</a> and <a href="rank-nullity-theorem.html">the rank nullity theorem</a></li>
-<li><a href="basis-and-dimension.html">Basis and dimension explained</a> and <a href="change-of-basis.html">change of basis explained</a></li>
-<li><a href="row-reduction-rref-intuition.html">Row reduction (RREF) intuition</a> and <a href="determinant-geometric-meaning.html">what a determinant means geometrically</a></li>
+<li><a href="../topics/linear-algebra">Linear algebra topic map</a>, with span, basis and a study order</li>
+<li><a href="../pathways/linear-algebra-first-course">Linear algebra first course pathway</a></li>
+<li><a href="linear-independence-explained">Linear independence explained</a> and <a href="rank-nullity-theorem">the rank nullity theorem</a></li>
+<li><a href="basis-and-dimension">Basis and dimension explained</a> and <a href="change-of-basis">change of basis explained</a></li>
+<li><a href="row-reduction-rref-intuition">Row reduction (RREF) intuition</a> and <a href="determinant-geometric-meaning">what a determinant means geometrically</a></li>
 <li><a href="../glossary/#vector">Glossary: vector</a>, <a href="../glossary/#span">span</a>, <a href="../glossary/#basis">basis</a>, <a href="./">all explainers</a> and the <a href="../sources/">sources</a> page</li>
 </ul>
 
 <h2>Related tools</h2>
-<p>The <a href="../calculators/rref.html">RREF calculator</a> turns a homogeneous system into parametric form, which writes its solution space as a span, as in worked example 1. Predict the spanning vectors first, then check.</p>
+<p>The <a href="../calculators/rref">RREF calculator</a> turns a homogeneous system into parametric form, which writes its solution space as a span, as in worked example 1. Predict the spanning vectors first, then check.</p>
 
 <h2>Sources</h2>
 <ul>
@@ -367,6 +371,8 @@ Check both: $-3 + 3 + 0 = 0$ and $-1 + 0 + 1 = 0$. The same argument works for t
 </article>
 
 </div>
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/explainers/basis-and-dimension"><img src="/images/basis-dimension-light-strands.webp" width="320" height="180" alt="Glowing purple and cyan light strands curving through darkness" loading="lazy" decoding="async"><span>Basis and Dimension of a Vector Space Explained, Higher Math Guide</span></a><a class="rr23c" href="/explainers/change-of-basis"><img src="/images/change-of-basis-two-maps.webp" width="320" height="180" alt="Two printed copies of the same coloured map at different angles on a table" loading="lazy" decoding="async"><span>Change of Basis Explained, Higher Math Guide</span></a><a class="rr23c" href="/explainers/determinant-geometric-meaning"><img src="/images/determinant-geometric-meaning-desk.webp" width="320" height="180" alt="An open blank notebook, a calculator, a pen and a small potted plant on a wooden desk in warm light" loading="lazy" decoding="async"><span>What Does a Determinant Mean Geometrically? Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -460,7 +466,7 @@ Check both: $-3 + 3 + 0 = 0$ and $-1 + 0 + 1 = 0$. The same argument works for t
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

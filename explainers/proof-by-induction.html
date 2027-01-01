@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proof by Induction Explained Step by Step, Higher Math Guide</title>
 <meta name="description" content="How proof by induction works: the base case, the inductive step, a fill in template, two fully worked examples, checkpoints, and the mistakes that break proofs.">
-<link rel="canonical" href="https://highermathguide.com/explainers/proof-by-induction.html">
+<link rel="canonical" href="https://highermathguide.com/explainers/proof-by-induction">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="Proof by Induction Explained Step by Step, Higher Math Guide">
 <meta property="og:description" content="How proof by induction works: the base case, the inductive step, a fill in template, two fully worked examples, checkpoints, and the mistakes that break proofs.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/proof-by-induction.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/proof-by-induction">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/lhopitals-rule-desk.webp">
 <meta property="og:image:width" content="1280">
@@ -31,7 +31,7 @@
   "@type": "Article",
   "headline": "Proof by induction, explained step by step",
   "description": "How proof by induction works: the base case, the inductive step, a fill in template, two fully worked examples, checkpoints, and the mistakes that break proofs.",
-  "url": "https://highermathguide.com/explainers/proof-by-induction.html",
+  "url": "https://highermathguide.com/explainers/proof-by-induction",
   "author": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -63,7 +63,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "url": "https://highermathguide.com/explainers/proof-by-induction.html",
+  "url": "https://highermathguide.com/explainers/proof-by-induction",
   "publisher": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -114,7 +114,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/explainers/proof-by-induction.html#breadcrumb",
+  "@id": "https://highermathguide.com/explainers/proof-by-induction#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -132,7 +132,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "Proof by induction, explained step by step",
-      "item": "https://highermathguide.com/explainers/proof-by-induction.html"
+      "item": "https://highermathguide.com/explainers/proof-by-induction"
     }
   ]
 }
@@ -142,7 +142,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -163,30 +162,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -219,7 +223,7 @@
 </header>
 <figure class="article-photo">
 <img src="../images/lhopitals-rule-desk.webp" alt="Student desk with graph paper, pencil, and scientific calculator" width="1280" height="720" loading="lazy" decoding="async">
-<figcaption>Illustrative AI generated photo <a class="src" href="../image-policy/">Source</a></figcaption>
+<figcaption><a class="src" href="../image-policy/">Source</a></figcaption>
 </figure>
 <div class="article-body">
 
@@ -227,7 +231,7 @@
 
 <h2>The picture: a ladder you can always climb one more rung</h2>
 <p>The base case puts you on the first rung. The inductive step is a promise: from any rung you stand on, you can reach the next one. Neither check alone is enough. A promise to climb one more rung is useless if you never get on the ladder, and getting on the first rung tells you nothing about rung one hundred. Together they reach every rung, because any rung \(n\) is reached after finitely many single steps from the start.</p>
-<p>The inductive step is a conditional statement. You do not prove \(P(k)\) is true. You assume it, as the <em>inductive hypothesis</em>, and show that \(P(k+1)\) follows. If conditional statements still feel slippery, the <a href="../pathways/intro-to-proofs.html">intro to proofs pathway</a> builds that habit first.</p>
+<p>The inductive step is a conditional statement. You do not prove \(P(k)\) is true. You assume it, as the <em>inductive hypothesis</em>, and show that \(P(k+1)\) follows. If conditional statements still feel slippery, the <a href="../pathways/intro-to-proofs">intro to proofs pathway</a> builds that habit first.</p>
 
 <h2>The template, step by step</h2>
 <ol>
@@ -250,27 +254,31 @@
 1 + 2 + \cdots + k + (k+1) = \frac{k(k+1)}{2} + (k+1) = \frac{k(k+1) + 2(k+1)}{2} = \frac{(k+1)(k+2)}{2}.
 \]
 That last expression is exactly \(\frac{n(n+1)}{2}\) with \(n = k+1\). So \(P(k+1)\) holds, and by induction the formula is true for every \(n \ge 1\).</p>
-<p>Spot check at \(n = 4\): \(1 + 2 + 3 + 4 = 10\), and \(\frac{4 \cdot 5}{2} = 10\). A spot check is not a proof, but it catches algebra slips before you write the argument up. A checker can certify an induction only after the statement is formal. That split is <a href="computer-checked-proofs.html">what a computer checked proof actually proves</a>.</p>
+<p>Spot check at \(n = 4\): \(1 + 2 + 3 + 4 = 10\), and \(\frac{4 \cdot 5}{2} = 10\). A spot check is not a proof, but it catches algebra slips before you write the argument up. A checker can certify an induction only after the statement is formal. That split is <a href="computer-checked-proofs">what a computer checked proof actually proves</a>.</p>
 
 <div class="card-grid" aria-label="Related reading">
 <article class="card">
 <img class="card-thumb" src="../images/computer-checked-proofs-office.webp" width="1280" height="720" alt="An empty daylight office with desks, laptops, and whiteboards of diagrams" loading="lazy" decoding="async">
-<h3><a href="computer-checked-proofs.html">What a computer checked proof proves</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="computer-checked-proofs">What a computer checked proof proves</a></h3>
 <p>The kernel certifies the formal statement. The English sentence is a separate reading.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/hero-chalkboard.webp" width="1280" height="720" alt="A green chalkboard filled with handwritten calculus notes in a quiet study" loading="lazy" decoding="async">
-<h3><a href="quantifiers-and-negation.html">Quantifiers and negation</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="quantifiers-and-negation">Quantifiers and negation</a></h3>
 <p>For every n, the statement holds. The quantifier is part of what a formal induction says.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/contrapositive-vs-contradiction-desk.webp" width="1280" height="720" alt="An open blank grid notebook and a wooden ruler on a desk below an empty whiteboard" loading="lazy" decoding="async">
-<h3><a href="contrapositive-vs-contradiction.html">Contrapositive versus contradiction</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="contrapositive-vs-contradiction">Contrapositive versus contradiction</a></h3>
 <p>Two other shapes for a short proof, with different first lines.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/hero-chalkboard.webp" width="1280" height="720" alt="A chalkboard of handwritten limit notation in a quiet study" loading="lazy" decoding="async">
-<h3><a href="epsilon-delta-intuition.html">Epsilon delta proofs</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="epsilon-delta-intuition">Epsilon delta proofs</a></h3>
 <p>Another template with a fixed order: tolerance first, then the window.</p>
 </article>
 </div>
@@ -308,22 +316,26 @@ The result is \(3\) times a whole number, so \(4^{k+1} - 1\) is divisible by \(3
 <div class="card-grid" aria-label="Related reading at end">
 <article class="card">
 <img class="card-thumb" src="../images/computer-checked-proofs-office.webp" width="1280" height="720" alt="An empty daylight office with desks, laptops, and whiteboards of diagrams" loading="lazy" decoding="async">
-<h3><a href="computer-checked-proofs.html">What a computer checked proof proves</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="computer-checked-proofs">What a computer checked proof proves</a></h3>
 <p>Even a finished induction is an English argument until the statement and the steps are formal.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/glossary.webp" width="1280" height="720" alt="An open mathematics book and handwritten notes for learning proofs" loading="lazy" decoding="async">
-<h3><a href="../pathways/intro-to-proofs.html">Intro to proofs</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="../pathways/intro-to-proofs">Intro to proofs</a></h3>
 <p>Quantifiers, a written limit, and the habit of naming what the last line established.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/hero-chalkboard.webp" width="1280" height="720" alt="A chalkboard of careful handwritten mathematics for the analysis and proofs map" loading="lazy" decoding="async">
-<h3><a href="../topics/real-analysis-proofs.html">Real analysis and proof habits</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="../topics/real-analysis-proofs">Real analysis and proof habits</a></h3>
 <p>The topic map for definitions, sequences, and the proofs that sit on them.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/hero-chalkboard.webp" width="1280" height="720" alt="A green chalkboard of handwritten calculus" loading="lazy" decoding="async">
-<h3><a href="sequences-series-infinite-sums.html">Sequences and series</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="sequences-series-infinite-sums">Sequences and series</a></h3>
 <p>Finite sum formulas from induction reappear as partial sums.</p>
 </article>
 </div>
@@ -332,7 +344,7 @@ The result is \(3\) times a whole number, so \(4^{k+1} - 1\) is divisible by \(3
 </ul>
 
 <h2>Related tools</h2>
-<p>The <a href="../calculators/sequence-series.html">sequence calculator</a> adds finitely many terms, which is handy for spot checking a sum formula at a few values of \(n\). Matching values for a few cases is evidence, not a proof. Only the induction argument covers every \(n\).</p>
+<p>The <a href="../calculators/sequence-series">sequence calculator</a> adds finitely many terms, which is handy for spot checking a sum formula at a few values of \(n\). Matching values for a few cases is evidence, not a proof. Only the induction argument covers every \(n\).</p>
 
 <h2>Sources</h2>
 <ul>
@@ -360,6 +372,8 @@ The result is \(3\) times a whole number, so \(4^{k+1} - 1\) is divisible by \(3
 </section></div>
 </article>
 </div>
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/explainers/computer-checked-proofs"><img src="/images/computer-checked-proofs-office.webp" width="320" height="180" alt="An empty daylight office with desks, laptops, and whiteboards of diagrams" loading="lazy" decoding="async"><span>What Does a Computer Checked Proof Actually Prove?</span></a><a class="rr23c" href="/explainers/contrapositive-vs-contradiction"><img src="/images/contrapositive-vs-contradiction-desk.webp" width="320" height="180" alt="An open blank grid notebook and a wooden ruler on a desk below an empty whiteboard" loading="lazy" decoding="async"><span>Contrapositive vs Proof by Contradiction, Higher Math Guide</span></a><a class="rr23c" href="/explainers/epsilon-delta-intuition"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten limit notation in a quiet study." loading="lazy" decoding="async"><span>Epsilon Delta Proofs, Step by Step, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -453,7 +467,7 @@ The result is \(3\) times a whole number, so \(4^{k+1} - 1\) is divisible by \(3
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

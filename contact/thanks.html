@@ -6,12 +6,12 @@
 <meta name="robots" content="noindex, follow">
 <title>Message received, Higher Math Guide</title>
 <meta name="description" content="Your message to Higher Math Guide was sent. We will read it and reply when the volume of mail allows.">
-<link rel="canonical" href="https://highermathguide.com/contact/thanks.html">
+<link rel="canonical" href="https://highermathguide.com/contact/thanks">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="Message received, Higher Math Guide">
 <meta property="og:description" content="Your message to Higher Math Guide was sent. We will read it and reply when the volume of mail allows.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://highermathguide.com/contact/thanks.html">
+<meta property="og:url" content="https://highermathguide.com/contact/thanks">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/hero-chalkboard.webp">
 <meta property="og:image:width" content="1280">
@@ -29,7 +29,7 @@
   "@type": "WebPage",
   "name": "Message received",
   "description": "Your message to Higher Math Guide was sent. We will read it and reply when the volume of mail allows.",
-  "url": "https://highermathguide.com/contact/thanks.html",
+  "url": "https://highermathguide.com/contact/thanks",
   "publisher": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -47,7 +47,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/contact/thanks.html#breadcrumb",
+  "@id": "https://highermathguide.com/contact/thanks#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -65,7 +65,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "Message received",
-      "item": "https://highermathguide.com/contact/thanks.html"
+      "item": "https://highermathguide.com/contact/thanks"
     }
   ]
 }
@@ -75,7 +75,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -96,30 +95,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -254,7 +258,7 @@
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

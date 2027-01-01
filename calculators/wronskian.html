@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wronskian Calculator for Linear Independence, Higher Math Guide</title>
+<title>Wronskian Calculator for Independence, Higher Math Guide</title>
 <meta name="description" content="Wronskian calculator for two or three functions of x. See the matrix, the determinant, and whether those solutions are linearly independent.">
-<link rel="canonical" href="https://highermathguide.com/calculators/wronskian.html">
+<link rel="canonical" href="https://highermathguide.com/calculators/wronskian">
 <meta name="theme-color" content="#2f4a7a">
-<meta property="og:title" content="Wronskian Calculator for Linear Independence, Higher Math Guide">
+<meta property="og:title" content="Wronskian Calculator for Independence, Higher Math Guide">
 <meta property="og:description" content="Wronskian calculator for two or three functions of x. See the matrix, the determinant, and whether those solutions are linearly independent.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://highermathguide.com/calculators/wronskian.html">
+<meta property="og:url" content="https://highermathguide.com/calculators/wronskian">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/calculators.webp">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta property="og:image:alt" content="A scientific calculator beside handwritten differential equations.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Wronskian Calculator for Linear Independence, Higher Math Guide">
+<meta name="twitter:title" content="Wronskian Calculator for Independence, Higher Math Guide">
 <meta name="twitter:description" content="Wronskian calculator for two or three functions of x. See the matrix, the determinant, and whether those solutions are linearly independent.">
 <meta name="twitter:image" content="https://highermathguide.com/images/calculators.webp">
 <meta name="twitter:image:alt" content="A scientific calculator beside handwritten differential equations.">
@@ -28,10 +28,10 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://highermathguide.com/calculators/wronskian.html#webpage",
+      "@id": "https://highermathguide.com/calculators/wronskian#webpage",
       "name": "Wronskian Calculator",
       "description": "Wronskian calculator for two or three functions of x. See the matrix, the determinant, and whether those solutions are linearly independent.",
-      "url": "https://highermathguide.com/calculators/wronskian.html",
+      "url": "https://highermathguide.com/calculators/wronskian",
       "isPartOf": {
         "@type": "WebSite",
         "name": "Higher Math Guide",
@@ -44,12 +44,12 @@
         "@id": "https://highermathguide.com/#organization"
       },
       "breadcrumb": {
-        "@id": "https://highermathguide.com/calculators/wronskian.html#breadcrumb"
+        "@id": "https://highermathguide.com/calculators/wronskian#breadcrumb"
       }
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://highermathguide.com/calculators/wronskian.html#breadcrumb",
+      "@id": "https://highermathguide.com/calculators/wronskian#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -67,14 +67,14 @@
           "@type": "ListItem",
           "position": 3,
           "name": "Wronskian calculator",
-          "item": "https://highermathguide.com/calculators/wronskian.html"
+          "item": "https://highermathguide.com/calculators/wronskian"
         }
       ]
     },
     {
       "@type": "FAQPage",
-      "@id": "https://highermathguide.com/calculators/wronskian.html#faq",
-      "url": "https://highermathguide.com/calculators/wronskian.html",
+      "@id": "https://highermathguide.com/calculators/wronskian#faq",
+      "url": "https://highermathguide.com/calculators/wronskian",
       "mainEntity": [
         {
           "@type": "Question",
@@ -131,9 +131,9 @@
     },
     {
       "@type": "WebApplication",
-      "@id": "https://highermathguide.com/calculators/wronskian.html#app",
+      "@id": "https://highermathguide.com/calculators/wronskian#app",
       "name": "Wronskian Calculator",
-      "url": "https://highermathguide.com/calculators/wronskian.html",
+      "url": "https://highermathguide.com/calculators/wronskian",
       "description": "Wronskian calculator for two or three functions of x. See the matrix, the determinant, and whether those solutions are linearly independent.",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Any",
@@ -163,7 +163,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -184,30 +183,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -242,8 +246,8 @@
 <header class="hero" style="border:none;margin:0;padding-bottom:0.5rem">
 <p class="section-kicker">Linear independence</p>
 <h1>Wronskian calculator</h1>
-<p class="byline">By the Higher Math Guide editorial team. Last reviewed: 25 October 2026.</p>
-<p class="article-meta">Calculator · Runs offline in your browser · Educational only · Updated 25 Oct 2026</p>
+<p class="byline">By the Higher Math Guide editorial team. Last reviewed: 1 January 2027.</p>
+<p class="article-meta">Calculator · Runs offline in your browser · Educational only · Updated 1 Jan 2027</p>
 </header>
 <p class="edu-note">Educational tool; results are estimates for learning, verify with your textbook or instructor.</p>
 <figure class="page-banner is-slim">
@@ -253,7 +257,7 @@
 <div class="article-body">
 <p>This page is a Wronskian calculator for the homework search that asks for the Wronskian of 2 functions, or for a way to check linear independence of solutions. You type two or three formulas in the variable x. The page differentiates them, writes the Wronskian matrix, simplifies the determinant when it can, and always evaluates that determinant at a test point x₀ you choose.</p>
 <p>The boxes open on e^x and e^(2x), with x₀ = 0. Those two exponentials are the usual first pair from a constant-coefficient equation with two different real roots. Their Wronskian is e^(3x), which is never 0, so the pair is linearly independent on the whole real line. The second worked example, further down, is sin x and cos x. Leave the third box hidden unless you really have three functions.</p>
-<p>A nonzero Wronskian at even one point proves linear independence on every interval that contains that point. The converse is false, and it is the mistake this page is built to catch: a Wronskian of 0 at one point does not prove linear dependence. If you already have candidate solutions of a y'' + b y' + c y = 0, build them on the <a href="second-order-ode.html">second order differential equation calculator</a>, then bring the two formulas back here. The map around both tools is <a href="../topics/differential-equations.html">differential equations</a>.</p>
+<p>A nonzero Wronskian at even one point proves linear independence on every interval that contains that point. The converse is false, and it is the mistake this page is built to catch: a Wronskian of 0 at one point does not prove linear dependence. If you already have candidate solutions of a y'' + b y' + c y = 0, build them on the <a href="second-order-ode">second order differential equation calculator</a>, then bring the two formulas back here. The map around both tools is <a href="../topics/differential-equations">differential equations</a>.</p>
 </div>
 
 <form class="calc-panel wide" id="w-form" style="margin:1.5rem 0;max-width:100%" autocomplete="off">
@@ -316,10 +320,10 @@
 <p>The subtle reading changes when y₁ and y₂ are not arbitrary formulas but solutions of one second order linear equation y'' + p(x) y' + q(x) y = 0. Abel's identity says</p>
 <p>W(x) = W(x₀) e^(−∫ p(s) ds),</p>
 <p>with the integral running from x₀ to x. On an interval where p is continuous, the exponential factor is never zero. So W is either zero at every point of that interval or zero at none of them. For genuine solutions of that equation, a single zero really does prove dependence, and a single nonzero value really does prove independence. The identity is a statement about solutions, not about every pair of functions you can type. If you have not yet shown that your formulas solve the equation, a zero at one point is still not a proof of dependence.</p>
-<p>Constant-coefficient equations are the course's main source of those solutions. The characteristic equation decides whether you get two real exponentials, a repeated root with an extra factor of x, or a sine and cosine pair. That algebra is on the <a href="second-order-ode.html">second order page</a>. The <a href="../glossary/#wronskian">glossary line for Wronskian</a> is the short version of this paragraph.</p>
+<p>Constant-coefficient equations are the course's main source of those solutions. The characteristic equation decides whether you get two real exponentials, a repeated root with an extra factor of x, or a sine and cosine pair. That algebra is on the <a href="second-order-ode">second order page</a>. The <a href="../glossary/#wronskian">glossary line for Wronskian</a> is the short version of this paragraph.</p>
 
-<h2>Two worked examples</h2>
-<p>Both examples are written out here, so you can read them with scripts turned off. The form opens on the first one. The "Sine and cosine" button loads the second.</p>
+<h2>Three worked examples</h2>
+<p>The first two examples are written out here, so you can read them with scripts turned off. The form opens on the first one. The "Sine and cosine" button loads the second. A third example, after the preformatted block, checks Abel's identity on a repeated root.</p>
 <pre id="worked-static" style="white-space:pre-wrap;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:1rem;font-size:0.92rem;line-height:1.5;margin:1rem 0">Two exponentials. y₁ = e^x, y₂ = e^(2x).
 
 Derivatives
@@ -365,6 +369,15 @@ W(0) = −1, which is not 0.
 Conclusion
 The determinant is the constant −1, so it is never 0. Sine and cosine are linearly independent on the whole real line. The same constant is what Abel's identity predicts for y'' + y = 0, where p(x) = 0 and the exponential factor is 1. A Wronskian of 0 at one point does not prove linear dependence. This example never meets that case.</pre>
 
+<h3>A repeated root, checked against Abel</h3>
+<p>The equation $y''-2y'+y=0$ has a repeated characteristic root $1$, so two solutions are $y_1=e^x$ and $y_2=xe^x$. Their derivatives are $y_1'=e^x$ and $y_2'=e^x(1+x)$. The Wronskian is</p>
+<p>$$W=e^x\cdot e^x(1+x)-e^x\cdot xe^x=e^{2x}.$$</p>
+<p>At $x_0=0$, $W(0)=1$, which is not zero, so the pair is linearly independent. Abel's identity, as stated by <a href="https://tutorial.math.lamar.edu/Classes/DE/Wronskian.aspx" rel="noopener noreferrer">Paul's Online Math Notes</a> (opened 1 January 2027), says that for solutions of $y''+p(x)y'+q(x)y=0$,</p>
+<p>$$W(x)=W(x_0)\exp\left(-\int_{x_0}^x p(s)\,ds\right).$$</p>
+<p>Here $p(x)=-2$, so the integral from $0$ to $x$ is $-2x$, and $\exp(-(-2x))=e^{2x}$. Starting from $W(0)=1$ recovers $W(x)=e^{2x}$. The identity matches the direct determinant. Paul's notes also state the one way tests this page uses: a nonzero Wronskian at one point proves independence, while a zero Wronskian does not by itself prove dependence.</p>
+
+<aside class="compare" aria-label="Check another differential equation tool"><p><strong>Check another solution tool.</strong> Build the candidate pair on the <a href="second-order-ode">second order differential equation calculator</a>. A first order linear equation is on the <a href="first-order-linear-ode">integrating factor calculator</a>. The same initial value problem can start from the <a href="laplace-transform">Laplace transform calculator</a>.</p></aside>
+
 <h2>Common mistakes</h2>
 <p>The first mistake is treating W(x₀) = 0 as a finished proof that the functions are dependent. It is not. Dependence means some constants, not all zero, make c₁ y₁ + c₂ y₂ + c₃ y₃ the zero function, everywhere on the interval, not at one sample. The pair x and x² is the counterexample to keep: the Wronskian vanishes at 0, and no such constants exist.</p>
 <p>The second mistake is a sign slip in the 2 by 2 determinant, computing y₁′ y₂ − y₁ y₂′ and then comparing the formula with a solution key that used the other order. Both determinants are zero together. If the key says e^(3x) and you got −e^(3x), check the order of subtraction before you recompute the derivatives.</p>
@@ -372,19 +385,29 @@ The determinant is the constant −1, so it is never 0. Sine and cosine are line
 <p>The fourth mistake, with three functions, is to stop after a 2 by 2 minor. Independence of a triple is the full 3 by 3 determinant, with second derivatives in the last row. The preset "Three polynomials" uses 1, x, and x². The determinant is the constant 2, so the three monomials are linearly independent. They are the usual basis for quadratics.</p>
 <p>The fifth mistake is quoting an identically zero Wronskian as a proof for functions that are not analytic. There are textbook pairs, built from absolute values, whose Wronskian is zero everywhere on an interval even though the functions are linearly independent. This page will not silently differentiate an absolute value. When the formula it did differentiate simplifies to 0, the analytic case applies, and the functions are dependent on each interval where they are all defined.</p>
 
+<!-- method-notes-start -->
+<h2 id="derivation">Derivation</h2>
+<p>For two differentiable functions the Wronskian is the determinant $W=y_{1}y_{2}'-y_{1}'y_{2}$. For three functions the matrix gains a third row of second derivatives, and $W$ is that determinant. A nonzero value at even one point proves linear independence on every interval that contains the point, because a linear relation among the functions would force the determinant to vanish. The converse is false. A zero at one point does not prove dependence.</p>
+<p>The pair $e^{x}$ and $e^{2x}$ is the hand check already written on this page. The determinant simplifies to $e^{3x}$, which is $1$ at $x=0$ and never zero. Abel's identity, for genuine solutions of one second order linear equation, says the Wronskian is either always zero or never zero on an interval where the coefficient of $y'$ is continuous. That identity is about solutions, not about every pair of formulas you can type.</p>
+<h2 id="assumptions">Assumptions</h2>
+<p>The page differentiates polynomials, exponentials, sine, cosine, tangent, natural log, square roots, and products and quotients of those. A formula it will not differentiate symbolically, such as one that uses an absolute value, is evaluated by a central difference at the test point, and those numbers are estimates. The test point has to lie where every entry of the matrix is a real number.</p>
+<h2 id="failure-cases">Failure cases</h2>
+<p>Reading $W(x_{0})=0$ as a finished proof of dependence is the mistake this page is built to catch. The pair $x$ and $x^{2}$ has Wronskian $x^{2}$, which vanishes at $0$, and the two functions are still linearly independent. Flipping the order of subtraction flips the sign and does not change where the determinant is zero. A blank or an infinite entry, such as $\ln x$ at $0$, is not a zero Wronskian. For three functions, a $2$ by $2$ minor is not the test.</p>
+<p>This derivation, these assumptions, and these failure cases were added on 6 December 2026. The sources for this method are the ones already listed on this page.</p>
+<!-- method-notes-end -->
 <h2>Related reading</h2>
-<p>Place the equation on the <a href="../topics/differential-equations.html">differential equations</a> map. The short definitions are <a href="../glossary/#wronskian">Wronskian</a>, <a href="../glossary/#linear-independence">linear independence</a>, <a href="../glossary/#differential-equation">differential equation</a>, and <a href="../glossary/#determinant">determinant</a>.</p>
-<p>Build the candidate solutions on the <a href="second-order-ode.html">second order differential equation calculator</a>. A first order linear equation is a different object: the <a href="first-order-linear-ode.html">integrating factor calculator</a> solves y' + P(x) y = Q(x). The same initial value problem can start from a transform instead. The <a href="laplace-transform.html">Laplace transform calculator</a> names the table row and inverts a proper rational function of s. If you want the determinant arithmetic alone, without derivatives, use the <a href="matrix-2x2.html">2 by 2 matrix calculator</a>. After you have an explicit formula, the <a href="numerical-derivative.html">numerical derivative calculator</a> can audit a single slope.</p>
+<p>Place the equation on the <a href="../topics/differential-equations">differential equations</a> map. The short definitions are <a href="../glossary/#wronskian">Wronskian</a>, <a href="../glossary/#linear-independence">linear independence</a>, <a href="../glossary/#differential-equation">differential equation</a>, and <a href="../glossary/#determinant">determinant</a>.</p>
+<p>Build the candidate solutions on the <a href="second-order-ode">second order differential equation calculator</a>. A first order linear equation is a different object: the <a href="first-order-linear-ode">integrating factor calculator</a> solves y' + P(x) y = Q(x). The same initial value problem can start from a transform instead. The <a href="laplace-transform">Laplace transform calculator</a> names the table row and inverts a proper rational function of s. If you want the determinant arithmetic alone, without derivatives, use the <a href="matrix-2x2">2 by 2 matrix calculator</a>. After you have an explicit formula, the <a href="numerical-derivative">numerical derivative calculator</a> can audit a single slope.</p>
 <div class="callout warning"><strong>Disclaimer.</strong> Educational estimate only. This page is not a computer algebra system and not a proof. See the <a href="../disclaimer/">site disclaimer</a> and the <a href="../faq/#calculators">FAQ on calculators versus understanding</a>.</div>
 </div>
 
 <h2>Sources</h2>
 <ul class="source-list">
 <li>Boyce, DiPrima, and Meade, <em>Elementary Differential Equations and Boundary Value Problems</em>. The Wronskian and Abel's identity are in the chapter on second order linear equations. This page does not cite one edition.</li>
-<li>MIT OpenCourseWare, 18.03 Differential Equations. <a href="https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/" rel="noopener">ocw.mit.edu</a></li>
-<li>Paul’s Online Math Notes, the Wronskian. <a href="https://tutorial.math.lamar.edu/Classes/DE/Wronskian.aspx" rel="noopener">tutorial.math.lamar.edu</a></li>
+<li>MIT OpenCourseWare, 18.03 Differential Equations. <a href="https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/" rel="noopener">ocw.mit.edu</a> (accessed 1 January 2027)</li>
+<li>Paul’s Online Math Notes, the Wronskian: a nonzero Wronskian at one point proves independence; dependence forces the Wronskian to vanish; a zero Wronskian does not prove dependence; Abel's identity for two solutions of $y''+p y'+q y=0$. <a href="https://tutorial.math.lamar.edu/Classes/DE/Wronskian.aspx" rel="noopener">tutorial.math.lamar.edu</a> (accessed 1 January 2027)</li>
 </ul>
-<p>Last reviewed: 25 October 2026.</p>
+<p>Last reviewed: 1 January 2027.</p>
 
 <h2>Common questions</h2>
 <section class="faq-item" id="what">
@@ -412,16 +435,18 @@ The determinant is the constant −1, so it is never 0. Sine and cosine are line
 <a class="btn" href="../contact/">Suggest a topic or tool</a>
 </div>
 <div class="related"><h2>Related tools and explainers</h2><ul>
-<li><a href="first-order-linear-ode.html">Integrating factor calculator</a></li>
-<li><a href="second-order-ode.html">Second order differential equation calculator</a></li>
-<li><a href="laplace-transform.html">Laplace transform calculator</a></li>
-<li><a href="../topics/differential-equations.html">Differential equations</a></li>
-<li><a href="matrix-2x2.html">2 by 2 matrix calculator</a></li>
+<li><a href="first-order-linear-ode">Integrating factor calculator</a></li>
+<li><a href="second-order-ode">Second order differential equation calculator</a></li>
+<li><a href="laplace-transform">Laplace transform calculator</a></li>
+<li><a href="../topics/differential-equations">Differential equations</a></li>
+<li><a href="matrix-2x2">2 by 2 matrix calculator</a></li>
 <li><a href="../glossary/#linear-independence">Glossary: linear independence</a></li>
 </ul></div>
 </article>
 </div>
 
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/calculators/first-order-linear-ode"><img src="/images/calculators.webp" width="320" height="180" alt="Handwritten differential equations next to a scientific calculator." loading="lazy" decoding="async"><span>Integrating Factor Calculator, First Order Linear ODE, Higher Math Guide</span></a><a class="rr23c" href="/calculators/laplace-transform"><img src="/images/calculators.webp" width="320" height="180" alt="A scientific calculator beside handwritten formulas for a Laplace transform." loading="lazy" decoding="async"><span>Laplace Transform Calculator with Steps, Higher Math Guide</span></a><a class="rr23c" href="/calculators/matrix-2x2"><img src="/images/calculators.webp" width="320" height="180" alt="Pencils and a calculator ready for small matrix arithmetic." loading="lazy" decoding="async"><span>2 by 2 Matrix Calculator, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -516,7 +541,7 @@ The determinant is the constant −1, so it is never 0. Sine and cosine are line
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

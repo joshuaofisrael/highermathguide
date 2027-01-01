@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basis and Dimension of a Vector Space Explained, Higher Math Guide</title>
 <meta name="description" content="What a basis of a vector space is, why coordinates are unique, what dimension means, and five worked examples from R^2 to polynomials.">
-<link rel="canonical" href="https://highermathguide.com/explainers/basis-and-dimension.html">
+<link rel="canonical" href="https://highermathguide.com/explainers/basis-and-dimension">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="Basis and Dimension of a Vector Space Explained, Higher Math Guide">
 <meta property="og:description" content="What a basis of a vector space is, why coordinates are unique, what dimension means, and five worked examples from R^2 to polynomials.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/basis-and-dimension.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/basis-and-dimension">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/basis-dimension-light-strands.webp">
 <meta property="og:image:width" content="1280">
@@ -31,7 +31,7 @@
   "@type": "Article",
   "headline": "Basis and dimension of a vector space explained",
   "description": "What a basis of a vector space is, why coordinates are unique, what dimension means, and five worked examples from R^2 to polynomials.",
-  "url": "https://highermathguide.com/explainers/basis-and-dimension.html",
+  "url": "https://highermathguide.com/explainers/basis-and-dimension",
   "author": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -63,7 +63,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "url": "https://highermathguide.com/explainers/basis-and-dimension.html",
+  "url": "https://highermathguide.com/explainers/basis-and-dimension",
   "publisher": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -114,7 +114,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/explainers/basis-and-dimension.html#breadcrumb",
+  "@id": "https://highermathguide.com/explainers/basis-and-dimension#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -132,7 +132,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "Basis and dimension of a vector space explained",
-      "item": "https://highermathguide.com/explainers/basis-and-dimension.html"
+      "item": "https://highermathguide.com/explainers/basis-and-dimension"
     }
   ]
 }
@@ -142,7 +142,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -163,30 +162,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -219,10 +223,10 @@
 </header>
 <figure class="article-photo">
 <img src="../images/basis-dimension-light-strands.webp" alt="Glowing purple and cyan light strands curving through darkness" width="1280" height="720" loading="lazy" decoding="async">
-<figcaption>Illustrative AI generated photo <a class="src" href="../image-policy/">Source</a></figcaption>
+<figcaption><a class="src" href="../image-policy/">Source</a></figcaption>
 </figure>
 <div class="article-body">
-<p>A <strong>basis</strong> of a vector space is a set of vectors that does two jobs at once: its vectors <a href="../glossary/#span">span</a> the space, so every vector can be built from them, and they are <a href="linear-independence-explained.html">linearly independent</a>, so none of them is wasted. The number of vectors in a basis is the <strong>dimension</strong> of the space. A basis is the smallest toolkit that still builds everything, and once you fix one, every vector gets a unique list of coordinates.</p>
+<p>A <strong>basis</strong> of a vector space is a set of vectors that does two jobs at once: its vectors <a href="../glossary/#span">span</a> the space, so every vector can be built from them, and they are <a href="linear-independence-explained">linearly independent</a>, so none of them is wasted. The number of vectors in a basis is the <strong>dimension</strong> of the space. A basis is the smallest toolkit that still builds everything, and once you fix one, every vector gets a unique list of coordinates.</p>
 
 <h2>Without the fog</h2>
 <p>Think of a basis as a set of directions plus a promise. The directions are enough to reach any point in the space. The promise is that there is exactly one way to reach each point using them. Too few vectors and some points are out of reach. Too many and some point can be reached in two different ways, which means one of the vectors was redundant.</p>
@@ -257,18 +261,18 @@
 <p><strong>Check with a number:</strong> for $\mathbf{v} = (3, 5)$, the formulas give $c_1 = 1$ and $c_2 = 1$, and indeed $(2,4) + (1,1) = (3,5)$. For $\mathbf{v} = (1, 0)$ they give $c_1 = -\tfrac12$ and $c_2 = 2$: $(-1,-2) + (2,2) = (1,0)$. The coordinates depend on the basis: in the standard basis the same vector $(1,0)$ has coordinates $(1,0)$.</p>
 
 <h2>Worked example 2: three vectors in three dimensional space</h2>
-<p>Are $(1,1,0)$, $(0,1,1)$ and $(1,0,1)$ a basis of $\mathbb{R}^3$? Put them as the columns of a matrix and take the <a href="determinant-geometric-meaning.html">determinant</a>:</p>
+<p>Are $(1,1,0)$, $(0,1,1)$ and $(1,0,1)$ a basis of $\mathbb{R}^3$? Put them as the columns of a matrix and take the <a href="determinant-geometric-meaning">determinant</a>:</p>
 <p>$$\det\begin{pmatrix} 1 & 0 & 1 \\ 1 & 1 & 0 \\ 0 & 1 & 1 \end{pmatrix} = 1(1\cdot 1 - 0\cdot 1) - 0(1\cdot 1 - 0\cdot 0) + 1(1\cdot 1 - 1\cdot 0) = 1 + 1 = 2.$$</p>
 <p>The determinant is not zero, so the columns are independent. Here a shortcut applies. Hefferon's Corollary 2.14 (Interactive Linear Algebra states the same idea as its basis theorem) says that in an $n$ dimensional space a set of exactly $n$ vectors is independent if and only if it spans. Three independent vectors in $\mathbb{R}^3$ therefore form a basis, with no separate spanning check needed.</p>
 
 <h2>Worked example 3: a basis for a plane through the origin</h2>
-<p>The plane $x + 3y + z = 0$ is a subspace of $\mathbb{R}^3$ (it appears as a worked example in <a href="what-is-a-vector-space.html">what is a vector space?</a>). Solve for $x$: $x = -3y - z$, with $y$ and $z$ free. Then</p>
+<p>The plane $x + 3y + z = 0$ is a subspace of $\mathbb{R}^3$ (it appears as a worked example in <a href="what-is-a-vector-space">what is a vector space?</a>). Solve for $x$: $x = -3y - z$, with $y$ and $z$ free. Then</p>
 <p>$$\begin{pmatrix} x \\ y \\ z \end{pmatrix} = y\begin{pmatrix} -3 \\ 1 \\ 0 \end{pmatrix} + z\begin{pmatrix} -1 \\ 0 \\ 1 \end{pmatrix}.$$</p>
 <p>Both vectors lie in the plane: $-3 + 3 + 0 = 0$ and $-1 + 0 + 1 = 0$. They span it, because every solution has this form. They are independent, because neither is a multiple of the other (look at the second and third entries). So $\langle(-3,1,0), (-1,0,1)\rangle$ is a basis and the plane has dimension 2, as a plane should. Interactive Linear Algebra states this recipe as a theorem: the vectors attached to the free variables in the parametric form of the solutions of $A\mathbf{x} = \mathbf{0}$ form a basis of the null space.</p>
 
 <h2>Worked example 4: a basis for a column space</h2>
 <p>Take $A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 7 \end{pmatrix}$. Row reduce: replace row 2 by row 2 minus 2 times row 1 to get $\begin{pmatrix} 1 & 2 & 3 \\ 0 & 0 & 1 \end{pmatrix}$. The pivots are in columns 1 and 3.</p>
-<p>Interactive Linear Algebra's rule is that the pivot columns <em>of the original matrix</em> form a basis for the column space. So a basis is $\langle(1,2), (3,7)\rangle$, and the column space has dimension 2, which is all of $\mathbb{R}^2$. Column 2, $(2,4)$, is twice column 1, which is why it got no pivot. Do not take columns from the reduced matrix: row operations change the column space even though they keep the pivot positions. The <a href="../calculators/rref.html">RREF calculator</a> will show the pivots for larger matrices.</p>
+<p>Interactive Linear Algebra's rule is that the pivot columns <em>of the original matrix</em> form a basis for the column space. So a basis is $\langle(1,2), (3,7)\rangle$, and the column space has dimension 2, which is all of $\mathbb{R}^2$. Column 2, $(2,4)$, is twice column 1, which is why it got no pivot. Do not take columns from the reduced matrix: row operations change the column space even though they keep the pivot positions. The <a href="../calculators/rref">RREF calculator</a> will show the pivots for larger matrices.</p>
 
 <h2>Worked example 5: coordinates in a polynomial space</h2>
 <p>Hefferon's Example 1.14 works in $\mathcal{P}_3$ with the basis $B = \langle 1, 2x, 2x^2, 2x^3 \rangle$. Since $x + x^2 = 0\cdot 1 + \tfrac12\cdot 2x + \tfrac12\cdot 2x^2 + 0\cdot 2x^3$, the coordinates of $x + x^2$ are</p>
@@ -284,8 +288,8 @@
 <p>Corollary 2.10 sets the ceiling: no independent set can have more vectors than the dimension. So four vectors in $\mathbb{R}^3$ are always dependent, and two vectors can never span $\mathbb{R}^3$.</p>
 
 <h2>Where basis and dimension show up next</h2>
-<p>The same vector gets different coordinates in different bases, and the matrix that converts between them is always invertible because a basis is never redundant. Read <a href="change-of-basis.html">change of basis explained</a> next for that matrix, worked by hand.</p>
-<p>The <a href="rank-nullity-theorem.html">rank nullity theorem</a> is a statement about dimensions: for an $m \times n$ matrix, the dimension of the column space plus the dimension of the null space equals $n$. In worked example 4, the column space has dimension 2 and the null space has dimension $3 - 2 = 1$. <a href="eigenvalues-plain-language.html">Eigenvectors</a> are useful because, when there are enough of them, they form a basis in which a matrix acts by simple stretching. And the <a href="../calculators/gram-schmidt.html">Gram Schmidt calculator</a> turns any basis of a subspace into an orthonormal one, where coordinates are just dot products.</p>
+<p>The same vector gets different coordinates in different bases, and the matrix that converts between them is always invertible because a basis is never redundant. Read <a href="change-of-basis">change of basis explained</a> next for that matrix, worked by hand.</p>
+<p>The <a href="rank-nullity-theorem">rank nullity theorem</a> is a statement about dimensions: for an $m \times n$ matrix, the dimension of the column space plus the dimension of the null space equals $n$. In worked example 4, the column space has dimension 2 and the null space has dimension $3 - 2 = 1$. <a href="eigenvalues-plain-language">Eigenvectors</a> are useful because, when there are enough of them, they form a basis in which a matrix acts by simple stretching. And the <a href="../calculators/gram-schmidt">Gram Schmidt calculator</a> turns any basis of a subspace into an orthonormal one, where coordinates are just dot products.</p>
 <p>Gilbert Strang's MIT 18.06 Lecture 9 (Independence, basis and dimension) summarises the idea in one line: a basis is a set of vectors, as few as possible, whose combinations produce all vectors in the space, and the number of basis vectors equals the dimension.</p>
 
 <h2>Common mistakes</h2>
@@ -299,16 +303,16 @@
 
 <h2>Related reading</h2>
 <ul>
-<li><a href="what-is-a-vector-space.html">What is a vector space?</a> and <a href="linear-independence-explained.html">linear independence explained</a></li>
-<li><a href="change-of-basis.html">Change of basis explained</a> and <a href="rank-nullity-theorem.html">the rank nullity theorem</a></li>
-<li><a href="row-reduction-rref-intuition.html">Row reduction (RREF) intuition</a></li>
-<li><a href="determinant-geometric-meaning.html">What a determinant means geometrically</a> and <a href="eigenvalues-plain-language.html">eigenvalues in plain language</a></li>
-<li><a href="../topics/linear-algebra.html">Linear algebra topic map</a> and the <a href="../pathways/linear-algebra-first-course.html">linear algebra first course pathway</a></li>
+<li><a href="what-is-a-vector-space">What is a vector space?</a> and <a href="linear-independence-explained">linear independence explained</a></li>
+<li><a href="change-of-basis">Change of basis explained</a> and <a href="rank-nullity-theorem">the rank nullity theorem</a></li>
+<li><a href="row-reduction-rref-intuition">Row reduction (RREF) intuition</a></li>
+<li><a href="determinant-geometric-meaning">What a determinant means geometrically</a> and <a href="eigenvalues-plain-language">eigenvalues in plain language</a></li>
+<li><a href="../topics/linear-algebra">Linear algebra topic map</a> and the <a href="../pathways/linear-algebra-first-course">linear algebra first course pathway</a></li>
 <li><a href="../glossary/#basis">Glossary: basis</a>, <a href="../glossary/#span">span</a>, <a href="../glossary/#linear-independence">linear independence</a>, <a href="./">all explainers</a> and the <a href="../sources/">sources</a> page</li>
 </ul>
 
 <h2>Related tools</h2>
-<p>The <a href="../calculators/rref.html">RREF calculator</a> finds pivot columns, which give a column space basis, and free variables, which give a null space basis. The <a href="../calculators/gram-schmidt.html">Gram Schmidt calculator</a> turns a basis into an orthonormal basis. Work the small examples on this page by hand first, then check.</p>
+<p>The <a href="../calculators/rref">RREF calculator</a> finds pivot columns, which give a column space basis, and free variables, which give a null space basis. The <a href="../calculators/gram-schmidt">Gram Schmidt calculator</a> turns a basis into an orthonormal basis. Work the small examples on this page by hand first, then check.</p>
 
 <h2>Sources</h2>
 <ul>
@@ -340,6 +344,8 @@
 </article>
 
 </div>
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/explainers/what-is-a-vector-space"><img src="/images/vector-space-glowing-cube.webp" width="320" height="180" alt="A glowing wireframe cube floating above an open palm in darkness" loading="lazy" decoding="async"><span>What Is a Vector Space? Higher Math Guide</span></a><a class="rr23c" href="/explainers/change-of-basis"><img src="/images/change-of-basis-two-maps.webp" width="320" height="180" alt="Two printed copies of the same coloured map at different angles on a table" loading="lazy" decoding="async"><span>Change of Basis Explained, Higher Math Guide</span></a><a class="rr23c" href="/explainers/determinant-geometric-meaning"><img src="/images/determinant-geometric-meaning-desk.webp" width="320" height="180" alt="An open blank notebook, a calculator, a pen and a small potted plant on a wooden desk in warm light" loading="lazy" decoding="async"><span>What Does a Determinant Mean Geometrically? Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -433,7 +439,7 @@
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";
