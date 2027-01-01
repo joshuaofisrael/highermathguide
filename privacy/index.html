@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy, Higher Math Guide</title>
-<meta name="description" content="Privacy Policy for Higher Math Guide. Joshua Israel Ventures LLC is the data controller. Cookies, analytics, ads, and contact mail. Effective 27 October 2026.">
+<meta name="description" content="Privacy Policy for Higher Math Guide. Joshua Israel Ventures LLC is the data controller. Cookies, analytics, ads, and contact mail. Effective 1 January 2027.">
 <link rel="canonical" href="https://highermathguide.com/privacy/">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="Privacy Policy, Higher Math Guide">
-<meta property="og:description" content="Privacy Policy for Higher Math Guide. Joshua Israel Ventures LLC is the data controller. Cookies, analytics, ads, and contact mail. Effective 27 October 2026.">
+<meta property="og:description" content="Privacy Policy for Higher Math Guide. Joshua Israel Ventures LLC is the data controller. Cookies, analytics, ads, and contact mail. Effective 1 January 2027.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://highermathguide.com/privacy/">
 <meta property="og:site_name" content="Higher Math Guide">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="A green chalkboard filled with handwritten calculus, integrals, and matrix notes in a quiet study.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Privacy Policy, Higher Math Guide">
-<meta name="twitter:description" content="Privacy Policy for Higher Math Guide. Joshua Israel Ventures LLC is the data controller. Cookies, analytics, ads, and contact mail. Effective 27 October 2026.">
+<meta name="twitter:description" content="Privacy Policy for Higher Math Guide. Joshua Israel Ventures LLC is the data controller. Cookies, analytics, ads, and contact mail. Effective 1 January 2027.">
 <meta name="twitter:image" content="https://highermathguide.com/images/hero-chalkboard.webp">
 <meta name="twitter:image:alt" content="A green chalkboard filled with handwritten calculus, integrals, and matrix notes in a quiet study.">
 <link rel="stylesheet" href="../css/styles.css">
@@ -68,44 +68,57 @@
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
   var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
+  var CF = "https://static.cloudflareinsights.com/beacon.min.js";
+  var TOK = "2a796980ec83472687c1d36c60177e23";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
   function read() {
     try {
-      var value = localStorage.getItem(KEY) || "";
-      return value === "granted" || value === "denied" ? value : "";
-    } catch (err) {
-      return "";
-    }
+      var v = localStorage.getItem(KEY) || "";
+      return v === "granted" || v === "denied" ? v : "";
+    } catch (e) { return ""; }
   }
-  function signals(value) {
-    return {
-      ad_storage: value,
-      ad_user_data: value,
-      ad_personalization: value,
-      analytics_storage: value
-    };
+  function signals(v) {
+    return { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v };
   }
   var stored = read();
+  try {
+    if (!stored && navigator.globalPrivacyControl === true) {
+      stored = "denied";
+      localStorage.setItem(KEY, "denied");
+    }
+  } catch (e) {}
   var defaults = signals("denied");
   if (!stored) defaults.wait_for_update = 500;
   gtag("consent", "default", defaults);
+  function pageLoc() {
+    try { return location.origin + location.pathname; } catch (e) { return undefined; }
+  }
   function loadGa() {
     if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
+    var t = document.createElement("script");
+    t.id = "hmg-gtag";
+    t.async = true;
+    t.src = SRC;
+    document.head.appendChild(t);
     gtag("js", new Date());
-    gtag("config", ID);
+    gtag("config", ID, { page_location: pageLoc() });
+  }
+  function loadCf() {
+    if (document.getElementById("hmg-cf")) return;
+    var t = document.createElement("script");
+    t.id = "hmg-cf";
+    t.type = "module";
+    t.src = CF;
+    t.setAttribute("data-cf-beacon", '{"token":"' + TOK + '"}');
+    (document.body || document.head).appendChild(t);
   }
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
-    try { localStorage.setItem(KEY, next); } catch (err) {}
+    try { localStorage.setItem(KEY, next); } catch (e) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
+    if (next === "granted") { loadGa(); loadCf(); }
     return next;
   };
   window.hmgConsent = function () { return read(); };
@@ -139,26 +152,26 @@
 <div class="wrap narrow">
 <header class="hero" style="border:none;margin:0;padding-bottom:0.5rem">
 <h1>Privacy Policy</h1>
-<p class="lede">This policy describes what Joshua Israel Ventures LLC collects through Higher Math Guide. Effective date 27 October 2026.</p>
+<p class="lede">This policy describes what Joshua Israel Ventures LLC collects through Higher Math Guide. Effective date 1 January 2027.</p>
 </header>
 <div class="article-body">
 <h2>Who is responsible</h2>
 <p><strong>Joshua Israel Ventures LLC</strong> is the data controller for this site. Higher Math Guide is a brand of Joshua Israel Ventures LLC. It is not a separate company. Privacy requests go through the <a href="../contact/">contact form</a>.</p>
 
 <h2>What this site collects</h2>
-<p>The site does not require an account. It does not ask you to create a profile. Calculator numbers stay in your browser. The site does not transmit those numbers to a server.</p>
+<p>The site does not require an account. It does not ask you to create a profile. Calculator inputs and results stay in your browser for that page session. Those calculator numbers are not posted to a Higher Math Guide server. The contact form is the exception that sends the fields you type, as described below.</p>
 
 <h3>Cookies</h3>
-<p>The site does not set its own account cookie. Your Accept or Reject choice is saved in local storage in this browser. That saved choice is not a cookie. Cloudflare Web Analytics, described below, is cookieless measurement and does not set a cookie for that measurement. Google Analytics 4, described below, sets analytics cookies only after you accept. Google AdSense may set cookies and similar technologies to serve and measure ads once consent for ads is granted. Affiliate cookies are not used now. If affiliate cookies are added later, this policy will be updated before those cookies are used.</p>
+<p>The site does not set its own account cookie. Your Accept or Reject choice is saved in local storage in this browser. That saved choice is not a cookie. Google Analytics 4, described below, sets analytics cookies only after you accept. The Cloudflare Web Analytics beacon, also described below, is added only after you accept. Google AdSense scripts are not loaded on this site in the current build. Affiliate cookies are not used now. If affiliate cookies or AdSense scripts are added later, this policy will be updated before those technologies are used.</p>
 
 <h3>Cloudflare Web Analytics</h3>
-<p>Each page includes a Cloudflare Web Analytics beacon. Cloudflare offers that tool as cookieless measurement. It reports aggregate visit information, such as page views, referrers, country, browser, and device type. It does not set a cookie on your browser for this measurement. We do not receive a list of named visitors from it.</p>
+<p>After you accept, the page may add a Cloudflare Web Analytics beacon (token 2a796980ec83472687c1d36c60177e23). Cloudflare offers that tool as cookieless measurement. It reports aggregate visit information, such as page views, referrers, country, browser, and device type. It does not set a cookie on your browser for this measurement. We do not receive a list of named visitors from it. The beacon is not added before you choose, and it is not added when you reject.</p>
 
 <h3>Google Analytics 4</h3>
-<p>Each page can load Google Analytics 4, measurement ID G-9MKRPRJMF5, after you accept. The script comes from googletagmanager.com. It is not added when you reject, and it is not added before you choose. If you accepted on an earlier visit, this browser loads the script again on later visits. The Google AdSense script stays on each page. Consent Mode is what tells Google whether ad cookies are allowed. The Google Analytics script is separate: it is added only after Accept.</p>
-<p>When the script runs, Google Analytics 4 collects page views and related events. That includes the page address and title, the referrer, general location derived from the IP address, browser and device information, language, and how the visit engaged with the page. Google uses a cookie named _ga to tell browsers apart and a cookie named _ga_9MKRPRJMF5 to keep session state. Google says these cookies can remain for up to two years. Joshua Israel Ventures LLC sees aggregate reports, not a list of named visitors.</p>
-<p>Google Consent Mode v2 starts with ad storage, ad user data, ad personalisation, and analytics storage denied. Accept updates those four signals to granted and then adds the Google Analytics script. Reject leaves them denied and does not add the script. The choice is saved in local storage in this browser. Later visits use that saved choice until you change it.</p>
-<p>To change the choice, use Cookie settings in the footer. The banner opens again, and Accept or Reject replaces the saved choice. Clearing cookies in your browser removes cookies Google already stored. You can also install the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt out add on</a>. Google describes how it uses information from sites that use its services at <a href="https://policies.google.com/technologies/partner-sites">Google partner sites</a>.</p>
+<p>Each page can load Google Analytics 4, measurement ID G-9MKRPRJMF5, after you accept. The script comes from googletagmanager.com. It is not added when you reject, and it is not added before you choose. If you accepted on an earlier visit, this browser loads the script again on later visits. Google AdSense is not loaded in the current build. Consent Mode still keeps ad storage, ad user data, and ad personalisation denied until an Accept choice that also grants those signals, which today only happens together with analytics accept.</p>
+<p>When the script runs, Google Analytics 4 collects page views and related events. That includes a page address limited to the origin and path (query strings are stripped before send), the page title, the referrer, general location derived from the IP address, browser and device information, language, and how the visit engaged with the page. Google uses a cookie named _ga to tell browsers apart and a cookie named _ga_9MKRPRJMF5 to keep session state. Google says these cookies can remain for up to two years. Joshua Israel Ventures LLC sees aggregate reports, not a list of named visitors.</p>
+<p>Google Consent Mode v2 starts with ad storage, ad user data, ad personalisation, and analytics storage denied. Accept updates those four signals to granted and then adds the Google Analytics script and the Cloudflare beacon. Reject leaves them denied and does not add those scripts. A Global Privacy Control (GPC) signal is treated as Reject and is saved the same way. The choice is saved in local storage in this browser. Later visits use that saved choice until you change it.</p>
+<p>To change the choice, use Cookie settings in the footer. The banner opens again, and Accept or Reject replaces the saved choice. Withdrawing consent stops new analytics grants; scripts already loaded in that tab may remain until you reload or clear site data. Clearing cookies in your browser removes cookies Google already stored. You can also install the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt out add on</a>. Google describes how it uses information from sites that use its services at <a href="https://policies.google.com/technologies/partner-sites">Google partner sites</a>.</p>
 
 <h3>Contact by email</h3>
 <p>The contact form posts your name, email address, and message to FormSubmit (formsubmit.co), which delivers the note to the publisher. The subject is [Contact: highermathguide.com] New message. If the message includes the word DMCA and the page script runs, the subject mentions DMCA. FormSubmit receives the fields you submit so it can deliver the message. The contact page does not show a mailbox address. After the form sends, the contact page shows a short thank you. An empty honeypot field and a short wait before sending are used instead of a captcha.</p>
@@ -168,12 +181,13 @@
 <p>The site is hosted on GitHub Pages. The host may keep ordinary server logs for security and operations. Those logs can include an IP address, the date and time of a request, the page requested, and the user agent sent with the request. Joshua Israel Ventures LLC does not operate a separate logging database for the site.</p>
 
 <h2>Advertising</h2>
-<p>This site may show ads served by Google AdSense. Google and its partners use cookies and similar technologies to serve and measure ads, including ads based on your earlier visits to this and other sites. You can learn how Google uses data from sites that use its services at <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a>, and you can manage personalised ads in <a href="https://adssettings.google.com">Google Ads Settings</a> or opt out at <a href="https://www.aboutads.info">aboutads.info</a>. Visitors in the European Economic Area, the United Kingdom and Switzerland see a consent choice delivered by Google before personalised ads or cookies that are not essential are used. California residents can opt out of the sale or sharing of personal information by using these controls or by sending a request through the <a href="../contact/">contact form</a>.</p>
-<h2>Google advertising cookies and your choices</h2><p>Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this site and/or other sites on the Internet. You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" rel="noopener">Google Ads Settings</a>. Alternatively, you can opt out of a third-party vendor’s use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info/choices</a>. For more information, see <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from sites or apps that use its services</a>.</p>
-<p>Accept on the cookie banner grants Consent Mode for Google Analytics 4 and for Google ad cookies. Reject withholds that grant. Cookie settings in the footer opens the banner so you can change the saved choice.</p>
-<p>The site may show Google AdSense ads and may later use affiliate links, which may earn a commission at no extra cost.</p>
+<p>Google AdSense is detached in the current repository build. The publisher ID remains listed in ads.txt for when ads are re-enabled after owner approval. Personalized AdSense in the European Economic Area, the United Kingdom, and Switzerland would require a Google-certified consent management platform; that is not present today. Until ads return, this site does not load pagead2 or adsbygoogle scripts.</p>
+<p>If ads return later, Google and its partners may use cookies and similar technologies to serve and measure ads. You can learn how Google uses data from sites that use its services at <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a>, and you can manage personalised ads in <a href="https://adssettings.google.com">Google Ads Settings</a> or opt out at <a href="https://www.aboutads.info">aboutads.info</a>. California residents can send a request through the <a href="../contact/">contact form</a>.</p>
+<h2>Google advertising cookies and your choices</h2><p>Third-party vendors, including Google, may use cookies to serve ads based on a user’s prior visits when advertising scripts are present. Those advertising scripts are not present in the current build. You may still review <a href="https://adssettings.google.com/" rel="noopener">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info/choices</a>. For more information, see <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from sites or apps that use its services</a>.</p>
+<p>Accept on the cookie banner grants Consent Mode for Google Analytics 4 and allows the Cloudflare measurement beacon. Reject withholds that grant. Cookie settings in the footer opens the banner so you can change the saved choice. Equal Accept and Reject controls are shown.</p>
+<p>The site may later show Google AdSense ads and may later use affiliate links, which may earn a commission at no extra cost. Those features are off until the owner re-enables them and updates this policy.</p>
 <h2>Children</h2>
-<p>The site is a general audience educational site. It is not directed to children under 13, and children are not targeted. We do not knowingly collect personal information from children under 13. If you believe a child under 13 sent a message, use the <a href="../contact/">contact form</a> and ask us to delete it.</p>
+<p>The site is a general audience educational resource aimed at learners of higher mathematics, including high school and college pathways such as AP Calculus AB bridge material. It is not directed to children under 13, it does not offer child-directed games or classroom collection of child identifiers, and children under 13 are not targeted. We do not knowingly collect personal information from children under 13. If you believe a child under 13 sent a message, use the <a href="../contact/">contact form</a> and ask us to delete it.</p>
 
 <h2>Data requests</h2>
 <p>Send a data request through the <a href="../contact/">contact form</a>. You may ask what email correspondence we have from you, ask us to correct it, or ask us to delete it. The site has no user accounts, so that correspondence is the personal information we hold from you. We will respond to a reasonable request.</p>
@@ -281,7 +295,7 @@
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Analytics and the Cloudflare measurement beacon load only after Accept. Reject keeps them off. Ad scripts are not loaded. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";
@@ -334,6 +348,6 @@
   else boot();
 })();
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2a796980ec83472687c1d36c60177e23"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Cloudflare Web Analytics gated by hmg-consent (token 2a796980ec83472687c1d36c60177e23) -->
 </body>
 </html>

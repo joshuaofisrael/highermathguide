@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
-  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,output:'htmlAndMathml'});"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -143,44 +143,57 @@
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
   var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
+  var CF = "https://static.cloudflareinsights.com/beacon.min.js";
+  var TOK = "2a796980ec83472687c1d36c60177e23";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
   function read() {
     try {
-      var value = localStorage.getItem(KEY) || "";
-      return value === "granted" || value === "denied" ? value : "";
-    } catch (err) {
-      return "";
-    }
+      var v = localStorage.getItem(KEY) || "";
+      return v === "granted" || v === "denied" ? v : "";
+    } catch (e) { return ""; }
   }
-  function signals(value) {
-    return {
-      ad_storage: value,
-      ad_user_data: value,
-      ad_personalization: value,
-      analytics_storage: value
-    };
+  function signals(v) {
+    return { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v };
   }
   var stored = read();
+  try {
+    if (!stored && navigator.globalPrivacyControl === true) {
+      stored = "denied";
+      localStorage.setItem(KEY, "denied");
+    }
+  } catch (e) {}
   var defaults = signals("denied");
   if (!stored) defaults.wait_for_update = 500;
   gtag("consent", "default", defaults);
+  function pageLoc() {
+    try { return location.origin + location.pathname; } catch (e) { return undefined; }
+  }
   function loadGa() {
     if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
+    var t = document.createElement("script");
+    t.id = "hmg-gtag";
+    t.async = true;
+    t.src = SRC;
+    document.head.appendChild(t);
     gtag("js", new Date());
-    gtag("config", ID);
+    gtag("config", ID, { page_location: pageLoc() });
+  }
+  function loadCf() {
+    if (document.getElementById("hmg-cf")) return;
+    var t = document.createElement("script");
+    t.id = "hmg-cf";
+    t.type = "module";
+    t.src = CF;
+    t.setAttribute("data-cf-beacon", '{"token":"' + TOK + '"}');
+    (document.body || document.head).appendChild(t);
   }
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
-    try { localStorage.setItem(KEY, next); } catch (err) {}
+    try { localStorage.setItem(KEY, next); } catch (e) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
+    if (next === "granted") { loadGa(); loadCf(); }
     return next;
   };
   window.hmgConsent = function () { return read(); };
@@ -269,7 +282,7 @@ The two answers agree. Every square of area $1$ in the plane is sent to a parall
 <text x="100" y="-82" font-size="13" fill="#b34a2a">area 5</text>
 </g>
 </svg>
-<figcaption>The matrix with columns (3, 1) and (1, 2) sends the unit square to a parallelogram of area 5, its determinant. Grid units, not to scale between the two panels. <a class="src" href="../image-policy/">Source</a></figcaption>
+<figcaption>The matrix with columns (3, 1) and (1, 2) sends the unit square to a parallelogram of area 5, its determinant. Grid units, not to scale between the two panels. AI generated illustration. <a class="src" href="../image-policy/">Source</a></figcaption>
 </figure>
 
 <h2>Why the formula behaves the way it does</h2>
@@ -440,7 +453,7 @@ The two answers agree. Every square of area $1$ in the plane is sent to a parall
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Analytics and the Cloudflare measurement beacon load only after Accept. Reject keeps them off. Ad scripts are not loaded. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";
@@ -493,7 +506,7 @@ The two answers agree. Every square of area $1$ in the plane is sent to a parall
   else boot();
 })();
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2a796980ec83472687c1d36c60177e23"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Cloudflare Web Analytics gated by hmg-consent (token 2a796980ec83472687c1d36c60177e23) -->
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin></script>
 <script>

@@ -959,14 +959,11 @@ img.crop-10 { object-position: center 34%; }
   border: 1px solid transparent;
   cursor: pointer;
 }
-.consent-actions button[data-consent="granted"] {
+.consent-actions button[data-consent="granted"],
+.consent-actions button[data-consent="denied"] {
   background: #fff;
   color: var(--ink);
-}
-.consent-actions button[data-consent="denied"] {
-  background: transparent;
-  color: #fff;
-  border-color: #c8cfd8;
+  border-color: #fff;
 }
 .consent-actions button:focus-visible {
   outline: 3px solid #ffe08a;

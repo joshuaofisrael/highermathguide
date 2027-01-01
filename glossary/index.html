@@ -69,44 +69,57 @@
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
   var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
+  var CF = "https://static.cloudflareinsights.com/beacon.min.js";
+  var TOK = "2a796980ec83472687c1d36c60177e23";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
   function read() {
     try {
-      var value = localStorage.getItem(KEY) || "";
-      return value === "granted" || value === "denied" ? value : "";
-    } catch (err) {
-      return "";
-    }
+      var v = localStorage.getItem(KEY) || "";
+      return v === "granted" || v === "denied" ? v : "";
+    } catch (e) { return ""; }
   }
-  function signals(value) {
-    return {
-      ad_storage: value,
-      ad_user_data: value,
-      ad_personalization: value,
-      analytics_storage: value
-    };
+  function signals(v) {
+    return { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v };
   }
   var stored = read();
+  try {
+    if (!stored && navigator.globalPrivacyControl === true) {
+      stored = "denied";
+      localStorage.setItem(KEY, "denied");
+    }
+  } catch (e) {}
   var defaults = signals("denied");
   if (!stored) defaults.wait_for_update = 500;
   gtag("consent", "default", defaults);
+  function pageLoc() {
+    try { return location.origin + location.pathname; } catch (e) { return undefined; }
+  }
   function loadGa() {
     if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
+    var t = document.createElement("script");
+    t.id = "hmg-gtag";
+    t.async = true;
+    t.src = SRC;
+    document.head.appendChild(t);
     gtag("js", new Date());
-    gtag("config", ID);
+    gtag("config", ID, { page_location: pageLoc() });
+  }
+  function loadCf() {
+    if (document.getElementById("hmg-cf")) return;
+    var t = document.createElement("script");
+    t.id = "hmg-cf";
+    t.type = "module";
+    t.src = CF;
+    t.setAttribute("data-cf-beacon", '{"token":"' + TOK + '"}');
+    (document.body || document.head).appendChild(t);
   }
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
-    try { localStorage.setItem(KEY, next); } catch (err) {}
+    try { localStorage.setItem(KEY, next); } catch (e) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
+    if (next === "granted") { loadGa(); loadCf(); }
     return next;
   };
   window.hmgConsent = function () { return read(); };
@@ -144,7 +157,7 @@
 </header>
 <figure class="page-banner">
 <img src="../images/glossary.webp" srcset="../images/glossary-800.webp 800w, ../images/glossary.webp 1280w" sizes="(max-width: 760px) 100vw, 720px" width="1280" height="720" alt="An open mathematics book, a notebook of definitions, and a cup of coffee on a wooden desk." class="crop-3" loading="lazy" decoding="async">
-<figcaption>An open book and a notebook, which is what this glossary is for. <a class="src" href="../image-policy/">Source</a></figcaption>
+<figcaption>An open book and a notebook, which is what this glossary is for. AI generated illustration. <a class="src" href="../image-policy/">Source</a></figcaption>
 </figure>
 <nav class="toc" aria-label="Glossary terms">
 <h2>On this page</h2>
@@ -334,7 +347,7 @@
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Analytics and the Cloudflare measurement beacon load only after Accept. Reject keeps them off. Ad scripts are not loaded. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";
@@ -387,6 +400,6 @@
   else boot();
 })();
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2a796980ec83472687c1d36c60177e23"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Cloudflare Web Analytics gated by hmg-consent (token 2a796980ec83472687c1d36c60177e23) -->
 </body>
 </html>

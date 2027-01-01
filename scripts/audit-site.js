@@ -31,7 +31,9 @@ const GA_ID = "G-9MKRPRJMF5";
 const GA_SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
 const ADSENSE_SRC = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917";
 const ADSENSE_META = '';
-const BEACON = "<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"2a796980ec83472687c1d36c60177e23\"}'></script><!-- End Cloudflare Web Analytics -->";
+const BEACON_TOKEN = "2a796980ec83472687c1d36c60177e23";
+const BEACON_MARK = `<!-- Cloudflare Web Analytics gated by hmg-consent (token ${BEACON_TOKEN}) -->`;
+const BEACON_LEGACY = "<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"2a796980ec83472687c1d36c60177e23\"}'></script><!-- End Cloudflare Web Analytics -->";
 
 const SECTION = {
   topics: "Topics",
@@ -322,7 +324,10 @@ for (const file of htmlFiles) {
       }
     }
   }
-  if (!html.includes(BEACON)) fail(`${file} analytics beacon mismatch`);
+  if (!html.includes(BEACON_MARK) && !html.includes(BEACON_LEGACY)) fail(`${file} analytics beacon mismatch`);
+  if (html.includes("static.cloudflareinsights.com/beacon.min.js") && !html.includes("hmg-consent")) {
+    fail(`${file} Cloudflare beacon must stay behind consent`);
+  }
   const styles = [...html.matchAll(/<link[^>]*rel=["']stylesheet["'][^>]*>/gi)].map((m) => {
     const href = m[0].match(/href=["']([^"']+)["']/i);
     return href ? href[1] : "";
@@ -350,6 +355,12 @@ for (const file of htmlFiles) {
       consentBootstraps += 1;
       if (!code.includes(GA_ID) || !code.includes(GA_SRC) || !code.includes('signals("denied")') || !code.includes('"granted"') || !code.includes('consent", "update"')) {
         fail(`${file} consent bootstrap is missing Consent Mode or the measurement id`);
+      }
+      if (!code.includes("globalPrivacyControl") || !code.includes("page_location") || !code.includes(BEACON_TOKEN)) {
+        fail(`${file} consent bootstrap missing GPC, page_location strip, or Cloudflare gate`);
+      }
+      if (code.includes("static.cloudflareinsights.com/beacon.min.js") && !code.includes("loadCf")) {
+        fail(`${file} Cloudflare beacon script must load only through consent`);
       }
       if (code.length > 2200) fail(`${file} consent bootstrap is ${code.length} characters`);
       continue;
