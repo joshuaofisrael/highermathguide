@@ -68,44 +68,57 @@
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
   var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
+  var CF = "https://static.cloudflareinsights.com/beacon.min.js";
+  var TOK = "2a796980ec83472687c1d36c60177e23";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
   function read() {
     try {
-      var value = localStorage.getItem(KEY) || "";
-      return value === "granted" || value === "denied" ? value : "";
-    } catch (err) {
-      return "";
-    }
+      var v = localStorage.getItem(KEY) || "";
+      return v === "granted" || v === "denied" ? v : "";
+    } catch (e) { return ""; }
   }
-  function signals(value) {
-    return {
-      ad_storage: value,
-      ad_user_data: value,
-      ad_personalization: value,
-      analytics_storage: value
-    };
+  function signals(v) {
+    return { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v };
   }
   var stored = read();
+  try {
+    if (!stored && navigator.globalPrivacyControl === true) {
+      stored = "denied";
+      localStorage.setItem(KEY, "denied");
+    }
+  } catch (e) {}
   var defaults = signals("denied");
   if (!stored) defaults.wait_for_update = 500;
   gtag("consent", "default", defaults);
+  function pageLoc() {
+    try { return location.origin + location.pathname; } catch (e) { return undefined; }
+  }
   function loadGa() {
     if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
+    var t = document.createElement("script");
+    t.id = "hmg-gtag";
+    t.async = true;
+    t.src = SRC;
+    document.head.appendChild(t);
     gtag("js", new Date());
-    gtag("config", ID);
+    gtag("config", ID, { page_location: pageLoc() });
+  }
+  function loadCf() {
+    if (document.getElementById("hmg-cf")) return;
+    var t = document.createElement("script");
+    t.id = "hmg-cf";
+    t.type = "module";
+    t.src = CF;
+    t.setAttribute("data-cf-beacon", '{"token":"' + TOK + '"}');
+    (document.body || document.head).appendChild(t);
   }
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
-    try { localStorage.setItem(KEY, next); } catch (err) {}
+    try { localStorage.setItem(KEY, next); } catch (e) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
+    if (next === "granted") { loadGa(); loadCf(); }
     return next;
   };
   window.hmgConsent = function () { return read(); };
@@ -152,13 +165,13 @@
 <p>Nothing here is professional advice, academic advice, engineering advice, financial advice, or exam advice. It is not legal advice, tax advice, medical advice, or academic credentialing. Accuracy is not guaranteed. You use the site at your own risk.</p>
 
 <h2>Calculators</h2>
-<p>Calculators are for learning. They produce numerical estimates only. They are not a computer algebra system, and they may be wrong. Do not use them for graded work or other high stakes uses unless you check the result yourself. A numerical check is not a proof.</p>
+<p>Calculators are for learning. They produce numerical estimates only. They are not a computer algebra system, and they may be wrong. Most tools use IEEE floating point or simple exact-rational helpers with limited domains. Expression parsers accept a small language only. Edge cases, overflow, cancellation, and unsupported inputs can produce errors or misleading digits. Do not use them for graded work, exams, engineering decisions, or other high stakes uses unless you check the result yourself against a textbook, instructor, or trusted computer algebra system. A numerical check is not a proof.</p>
 
 <h2>Academic integrity</h2>
 <p>Your school's rules still apply. Do not submit site text, worked examples, or calculator output as your own graded work when your instructor expects original work. Use the site to understand an idea, then do the assigned work yourself.</p>
 
 <h2>Advertising and affiliates</h2>
-<p>The site may show Google AdSense ads and may later use affiliate links, which may earn a commission at no extra cost. An affiliate link, if one is added, will be labeled before it is used. Joshua Israel Ventures LLC does not endorse a product merely because an ad or an affiliate link appears beside a page. Ads are separate from the educational text. Cookies and the consent choice delivered by Google are described in the <a href="../privacy/">privacy policy</a>.</p>
+<p>Google AdSense is detached in the current repository build. The site may later show Google AdSense ads and may later use affiliate links, which may earn a commission at no extra cost. An affiliate link, if one is added, will be labeled before it is used. Joshua Israel Ventures LLC does not endorse a product merely because an ad or an affiliate link appears beside a page. Ads are separate from the educational text. Cookies and the consent choice are described in the <a href="../privacy/">privacy policy</a>.</p>
 
 <h2>Governing law</h2>
 <p>This disclaimer is governed by the laws of the State of Florida, USA, without regard to conflict of law rules. Any dispute about it will be heard in the state or federal courts located in Florida.</p>
@@ -262,7 +275,7 @@
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Analytics and the Cloudflare measurement beacon load only after Accept. Reject keeps them off. Ad scripts are not loaded. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";
@@ -315,6 +328,6 @@
   else boot();
 })();
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2a796980ec83472687c1d36c60177e23"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Cloudflare Web Analytics gated by hmg-consent (token 2a796980ec83472687c1d36c60177e23) -->
 </body>
 </html>

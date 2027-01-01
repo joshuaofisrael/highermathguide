@@ -1,0 +1,16 @@
+{
+  "name": "highermathguide",
+  "private": true,
+  "description": "Static educational site for Higher Math Guide (Joshua Israel Ventures LLC)",
+  "scripts": {
+    "legal-gate": "node scripts/legal-gate.js",
+    "legal-pages": "node scripts/legal-pages-check.mjs",
+    "consent-test": "node scripts/consent-test.mjs",
+    "a11y-scan": "node scripts/a11y-scan.mjs",
+    "audit-site": "node scripts/audit-site.js"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.3",
+    "playwright": "^1.57.0"
+  }
+}

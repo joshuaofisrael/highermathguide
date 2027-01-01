@@ -2,9 +2,9 @@
 
 > Higher Math Guide is a free educational site that explains higher mathematics without the fog. Learn from original explainers, topic maps, study pathways, a glossary, and 27 browser calculators covering calculus, multivariable and vector calculus, linear algebra, probability, real analysis, and differential equations. Educational only, not a substitute for coursework, tutoring, or professional advice.
 
-The legal publisher is named on the terms of use. The site may show Google AdSense ads and may later use affiliate links, which may earn a commission at no extra cost. Site: https://highermathguide.com/ Contact: https://highermathguide.com/contact/.
+The legal publisher is named on the terms of use. Google AdSense is detached in the current repository build; ads may return later, and affiliate links may be added later at no extra cost to readers. Site: https://highermathguide.com/ Contact: https://highermathguide.com/contact/.
 
-Calculators run in the browser and give numerical estimates for learning. A numerical check is not a proof.
+Calculators run in the browser and give numerical estimates for learning. Floating-point limits apply. A numerical check is not a proof.
 
 ## Topic maps
 
