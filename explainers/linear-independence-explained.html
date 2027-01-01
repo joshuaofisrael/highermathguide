@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Linear Independence Explained: Higher Math Guide</title>
 <meta name="description" content="What linear independence means, how to test vectors by row reduction, three worked examples, the link to determinants and bases, and common mistakes.">
-<link rel="canonical" href="https://highermathguide.com/explainers/linear-independence-explained.html">
+<link rel="canonical" href="https://highermathguide.com/explainers/linear-independence-explained">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="Linear Independence Explained: Higher Math Guide">
 <meta property="og:description" content="What linear independence means, how to test vectors by row reduction, three worked examples, the link to determinants and bases, and common mistakes.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/linear-independence-explained.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/linear-independence-explained">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/linear-independence-whiteboard.webp">
 <meta property="og:image:width" content="1280">
@@ -31,7 +31,7 @@
   "@type": "Article",
   "headline": "Linear independence explained",
   "description": "What linear independence means, how to test vectors by row reduction, three worked examples, the link to determinants and bases, and common mistakes.",
-  "url": "https://highermathguide.com/explainers/linear-independence-explained.html",
+  "url": "https://highermathguide.com/explainers/linear-independence-explained",
   "author": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -63,7 +63,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "url": "https://highermathguide.com/explainers/linear-independence-explained.html",
+  "url": "https://highermathguide.com/explainers/linear-independence-explained",
   "publisher": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -114,7 +114,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/explainers/linear-independence-explained.html#breadcrumb",
+  "@id": "https://highermathguide.com/explainers/linear-independence-explained#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -132,7 +132,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "Linear independence explained",
-      "item": "https://highermathguide.com/explainers/linear-independence-explained.html"
+      "item": "https://highermathguide.com/explainers/linear-independence-explained"
     }
   ]
 }
@@ -142,7 +142,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -163,30 +162,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -219,7 +223,7 @@
 </header>
 <figure class="article-photo">
 <img src="../images/linear-independence-whiteboard.webp" alt="Three people seen from behind studying a large whiteboard covered in abstract arrows and circles in a bright office" width="1280" height="720" loading="lazy" decoding="async">
-<figcaption>Illustrative AI generated photo <a class="src" href="../image-policy/">Source</a></figcaption>
+<figcaption><a class="src" href="../image-policy/">Source</a></figcaption>
 </figure>
 <div class="article-body">
 
@@ -238,7 +242,7 @@ If some other combination also gives zero, the set is <strong>linearly dependent
 
 <h2>The recipe: row reduce and look for pivots</h2>
 <p>Put the vectors into a matrix $A$ as its columns. The vector equation above is the same as the matrix equation $A\mathbf{c} = \mathbf{0}$. So the columns are independent exactly when $A\mathbf{c} = \mathbf{0}$ has only the trivial solution, which happens exactly when $A$ has a pivot position in every column. A column without a pivot means a free variable, and any nonzero value of that free variable gives a dependence relation.</p>
-<p>The <a href="row-reduction-rref-intuition.html">row reduction (RREF) intuition</a> explainer and the <a href="../calculators/rref.html">RREF calculator</a> do the mechanical part. The idea to keep is short: pivot in every column means independent; a free column means dependent.</p>
+<p>The <a href="row-reduction-rref-intuition">row reduction (RREF) intuition</a> explainer and the <a href="../calculators/rref">RREF calculator</a> do the mechanical part. The idea to keep is short: pivot in every column means independent; a free column means dependent.</p>
 
 <h2>Worked example 1: two vectors in the plane</h2>
 <p>Are $\mathbf{v}_1 = (1,2)$ and $\mathbf{v}_2 = (3,1)$ independent? Solve $c_1(1,2) + c_2(3,1) = (0,0)$. That is two equations:
@@ -288,13 +292,13 @@ Check it directly: $(1,0,1) + (0,1,1) = (1,1,2)$. All three vectors lie in one p
 <li>Two vectors are dependent exactly when one is a scalar multiple of the other.</li>
 <li>Any set containing the zero vector is dependent, because $1 \cdot \mathbf{0} = \mathbf{0}$ is a dependence relation.</li>
 <li>If part of a set is dependent, the whole set is dependent. Adding vectors can never repair dependence.</li>
-<li>For $n$ vectors in $n$ dimensional space, the square matrix with those columns has independent columns exactly when its determinant is not zero. The <a href="determinant-geometric-meaning.html">determinant explainer</a> shows why: dependent columns flatten the unit square or cube, so the volume scale factor is $0$.</li>
+<li>For $n$ vectors in $n$ dimensional space, the square matrix with those columns has independent columns exactly when its determinant is not zero. The <a href="determinant-geometric-meaning">determinant explainer</a> shows why: dependent columns flatten the unit square or cube, so the volume scale factor is $0$.</li>
 </ul>
 
 <h2>Why it matters: bases and dimension</h2>
 <p>A <a href="../glossary/#basis">basis</a> is a set of vectors that is linearly independent and spans the space. Independence is what makes coordinates unique. If $\mathbf{b}_1, \ldots, \mathbf{b}_n$ are independent and $\mathbf{x} = a_1\mathbf{b}_1 + \cdots + a_n\mathbf{b}_n = a_1'\mathbf{b}_1 + \cdots + a_n'\mathbf{b}_n$, subtracting gives a combination equal to zero, so every $a_i - a_i'$ is zero. Without independence, the same vector would have more than one set of coordinates.</p>
 <p>Interactive Linear Algebra also shows which vectors to keep. Row reduce the matrix of columns, then delete the columns of the original matrix that have no pivot. The pivot columns that remain are independent and have the same span. Their number is the dimension of the span: one pivot column means a line, two mean a plane, three mean a three dimensional space. Take the pivot columns from the original matrix, not the row reduced one, because row operations change the column span.</p>
-<p>The same idea runs through the rest of the course. <a href="eigenvalues-plain-language.html">Eigenvalues</a> are useful for diagonalising a matrix only when there are enough independent eigenvectors. The <a href="../calculators/gram-schmidt.html">Gram Schmidt calculator</a> turns an independent list into an orthogonal one. For functions, the <a href="../calculators/wronskian.html">Wronskian calculator</a> gives a test: if the Wronskian of a list of differentiable functions is nonzero at some point of an interval, the functions are linearly independent on that interval.</p>
+<p>The same idea runs through the rest of the course. <a href="eigenvalues-plain-language">Eigenvalues</a> are useful for diagonalising a matrix only when there are enough independent eigenvectors. The <a href="../calculators/gram-schmidt">Gram Schmidt calculator</a> turns an independent list into an orthogonal one. For functions, the <a href="../calculators/wronskian">Wronskian calculator</a> gives a test: if the Wronskian of a list of differentiable functions is nonzero at some point of an interval, the functions are linearly independent on that interval.</p>
 
 <h2>Checkpoints</h2>
 <ol>
@@ -315,16 +319,16 @@ Check it directly: $(1,0,1) + (0,1,1) = (1,1,2)$. All three vectors lie in one p
 
 <h2>Related reading</h2>
 <ul>
-<li><a href="../topics/linear-algebra.html">Linear algebra topic map</a>, with span, basis and a study order</li>
-<li><a href="../pathways/linear-algebra-first-course.html">Linear algebra first course pathway</a></li>
-<li><a href="row-reduction-rref-intuition.html">Row reduction (RREF) intuition</a></li>
-<li><a href="determinant-geometric-meaning.html">What a determinant means geometrically</a></li>
-<li><a href="eigenvalues-plain-language.html">Eigenvalues in plain language</a></li>
+<li><a href="../topics/linear-algebra">Linear algebra topic map</a>, with span, basis and a study order</li>
+<li><a href="../pathways/linear-algebra-first-course">Linear algebra first course pathway</a></li>
+<li><a href="row-reduction-rref-intuition">Row reduction (RREF) intuition</a></li>
+<li><a href="determinant-geometric-meaning">What a determinant means geometrically</a></li>
+<li><a href="eigenvalues-plain-language">Eigenvalues in plain language</a></li>
 <li><a href="../glossary/#linear-independence">Glossary: linear independence</a>, <a href="../glossary/#span">span</a>, <a href="../glossary/#basis">basis</a>, <a href="./">all explainers</a> and the <a href="../sources/">sources</a> page</li>
 </ul>
 
 <h2>Related tools</h2>
-<p>The <a href="../calculators/rref.html">RREF calculator</a> finds the pivot columns for the recipe above. The <a href="../calculators/matrix-2x2.html">2 by 2 matrix calculator</a> and the <a href="../calculators/matrix-3x3.html">3 by 3 matrix calculator</a> give the determinant check for square cases, and the <a href="../calculators/wronskian.html">Wronskian calculator</a> handles lists of functions. Predict the answer first, then check.</p>
+<p>The <a href="../calculators/rref">RREF calculator</a> finds the pivot columns for the recipe above. The <a href="../calculators/matrix-2x2">2 by 2 matrix calculator</a> and the <a href="../calculators/matrix-3x3">3 by 3 matrix calculator</a> give the determinant check for square cases, and the <a href="../calculators/wronskian">Wronskian calculator</a> handles lists of functions. Predict the answer first, then check.</p>
 
 <h2>Sources</h2>
 <ul>
@@ -357,6 +361,8 @@ Check it directly: $(1,0,1) + (0,1,1) = (1,1,2)$. All three vectors lie in one p
 </article>
 
 </div>
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/calculators/wronskian"><img src="/images/calculators.webp" width="320" height="180" alt="A scientific calculator beside handwritten differential equations." loading="lazy" decoding="async"><span>Wronskian Calculator for Linear Independence, Higher Math Guide</span></a><a class="rr23c" href="/explainers/determinant-geometric-meaning"><img src="/images/determinant-geometric-meaning-desk.webp" width="320" height="180" alt="An open blank notebook, a calculator, a pen and a small potted plant on a wooden desk in warm light" loading="lazy" decoding="async"><span>What Does a Determinant Mean Geometrically? Higher Math Guide</span></a><a class="rr23c" href="/explainers/eigenvalues-plain-language"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard with handwritten matrices and linear algebra notes." loading="lazy" decoding="async"><span>Eigenvalues in Plain Language, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -450,7 +456,7 @@ Check it directly: $(1,0,1) + (0,1,1) = (1,1,2)$. All three vectors lie in one p
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

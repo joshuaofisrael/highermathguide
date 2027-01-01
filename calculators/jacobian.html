@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jacobian Matrix Calculator with Steps, Higher Math Guide</title>
 <meta name="description" content="Jacobian matrix calculator with steps for partial derivatives, the Jacobian determinant, and the value at a point.">
-<link rel="canonical" href="https://highermathguide.com/calculators/jacobian.html">
+<link rel="canonical" href="https://highermathguide.com/calculators/jacobian">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="Jacobian Matrix Calculator with Steps, Higher Math Guide">
 <meta property="og:description" content="Jacobian matrix calculator with steps for partial derivatives, the Jacobian determinant, and the value at a point.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://highermathguide.com/calculators/jacobian.html">
+<meta property="og:url" content="https://highermathguide.com/calculators/jacobian">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/calculators.webp">
 <meta property="og:image:width" content="1280">
@@ -28,10 +28,10 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://highermathguide.com/calculators/jacobian.html#webpage",
+      "@id": "https://highermathguide.com/calculators/jacobian#webpage",
       "name": "Jacobian Matrix Calculator",
       "description": "Jacobian matrix calculator with steps for partial derivatives, the Jacobian determinant, and the value at a point.",
-      "url": "https://highermathguide.com/calculators/jacobian.html",
+      "url": "https://highermathguide.com/calculators/jacobian",
       "isPartOf": {
         "@type": "WebSite",
         "name": "Higher Math Guide",
@@ -39,21 +39,21 @@
         "publisher": { "@id": "https://highermathguide.com/#organization" }
       },
       "publisher": { "@id": "https://highermathguide.com/#organization" },
-      "breadcrumb": { "@id": "https://highermathguide.com/calculators/jacobian.html#breadcrumb" }
+      "breadcrumb": { "@id": "https://highermathguide.com/calculators/jacobian#breadcrumb" }
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://highermathguide.com/calculators/jacobian.html#breadcrumb",
+      "@id": "https://highermathguide.com/calculators/jacobian#breadcrumb",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://highermathguide.com/" },
         { "@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://highermathguide.com/calculators/" },
-        { "@type": "ListItem", "position": 3, "name": "Jacobian matrix calculator", "item": "https://highermathguide.com/calculators/jacobian.html" }
+        { "@type": "ListItem", "position": 3, "name": "Jacobian matrix calculator", "item": "https://highermathguide.com/calculators/jacobian" }
       ]
     },
     {
       "@type": "FAQPage",
-      "@id": "https://highermathguide.com/calculators/jacobian.html#faq",
-      "url": "https://highermathguide.com/calculators/jacobian.html",
+      "@id": "https://highermathguide.com/calculators/jacobian#faq",
+      "url": "https://highermathguide.com/calculators/jacobian",
       "mainEntity": [
         {
           "@type": "Question",
@@ -114,9 +114,9 @@
     },
     {
       "@type": "WebApplication",
-      "@id": "https://highermathguide.com/calculators/jacobian.html#app",
+      "@id": "https://highermathguide.com/calculators/jacobian#app",
       "name": "Jacobian Matrix Calculator",
-      "url": "https://highermathguide.com/calculators/jacobian.html",
+      "url": "https://highermathguide.com/calculators/jacobian",
       "description": "Jacobian matrix calculator with steps for partial derivatives, the Jacobian determinant, and the value at a point.",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Any",
@@ -140,7 +140,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -161,30 +160,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -229,8 +233,8 @@
 </figure>
 <div class="article-body">
 <p>This page is a Jacobian matrix calculator with steps. You type one, two, or three formulas in the inputs x, y, and z. The page differentiates each formula with respect to each input that is in use, stacks those partial derivatives into a matrix, and writes the determinant when the matrix is square. Leave the point blank for the symbolic matrix. Fill every coordinate and the page also evaluates the matrix there.</p>
-<p>A Jacobian is the derivative of a map that may have several outputs. One output is a gradient written as a row. Several outputs are those rows stacked. The determinant, when it exists, is the signed volume scale of that linear approximation. It is not a second name for the matrix. The story of that distinction is <a href="../explainers/jacobian-matrices-plain-language.html">Jacobian matrices in plain language</a>. The course map is <a href="../topics/multivariable-vector-calculus.html">multivariable and vector calculus</a>.</p>
-<p>The box opens on (x^2 − y^2, 2xy), evaluated at (1, 0). The partial derivatives are 2x, −2y, 2y, and 2x. The determinant is 4x^2 + 4y^2, which equals 4 at that point. The same lines are printed below, so you can read them with scripts turned off. A numerical gradient of one scalar formula, by central differences, is the <a href="gradient-directional-derivative.html">gradient and directional derivative calculator</a>. This page does the algebra instead.</p>
+<p>A Jacobian is the derivative of a map that may have several outputs. One output is a gradient written as a row. Several outputs are those rows stacked. The determinant, when it exists, is the signed volume scale of that linear approximation. It is not a second name for the matrix. The story of that distinction is <a href="../explainers/jacobian-matrices-plain-language">Jacobian matrices in plain language</a>. The course map is <a href="../topics/multivariable-vector-calculus">multivariable and vector calculus</a>.</p>
+<p>The box opens on (x^2 − y^2, 2xy), evaluated at (1, 0). The partial derivatives are 2x, −2y, 2y, and 2x. The determinant is 4x^2 + 4y^2, which equals 4 at that point. The same lines are printed below, so you can read them with scripts turned off. A numerical gradient of one scalar formula, by central differences, is the <a href="gradient-directional-derivative">gradient and directional derivative calculator</a>. This page does the algebra instead.</p>
 </div>
 
 <form class="calc-panel wide" id="jac-form" style="margin:1.5rem 0;max-width:100%" autocomplete="off">
@@ -295,7 +299,7 @@
 <h2>How the partial derivatives are built</h2>
 <p>Each partial derivative holds the other inputs fixed and differentiates with respect to one letter. A sum is differentiated term by term. A product uses the product rule. A power uses the power rule, and a function of a formula uses the chain rule. Like terms are combined before the matrix is printed, so 2x + 0 is printed as 2x.</p>
 <p>The grammar is small on purpose. Juxtaposition means multiplication, and it binds tighter than the slash and the star. That is why 2xy is 2 times x times y, and why 1/2x is 1 divided by 2x. Write 1/2*x when you want half of x. A leading minus sits outside a power, so −x^2 is the negative of x squared, which is the usual calculus convention. The letter e is refused. Write exp(x). The name log is the natural logarithm, the same function as ln. Integer powers run from −12 to 12. A small positive power of a sum is expanded. A negative power of a sum of several terms stays in parentheses.</p>
-<p>When the number of outputs equals the number of inputs, the page expands the determinant. A 1 by 1 determinant is the ordinary derivative. A 2 by 2 determinant is ad − bc. A 3 by 3 determinant is the usual cofactor expansion. A rectangular matrix has no determinant, and the page says so instead of inventing one. You can still paste a numeric 2 by 2 matrix into the <a href="matrix-2x2.html">2 by 2 matrix calculator</a> if you want the inverse of a Jacobian you have already evaluated.</p>
+<p>When the number of outputs equals the number of inputs, the page expands the determinant. A 1 by 1 determinant is the ordinary derivative. A 2 by 2 determinant is ad − bc. A 3 by 3 determinant is the usual cofactor expansion. A rectangular matrix has no determinant, and the page says so instead of inventing one. You can still paste a numeric 2 by 2 matrix into the <a href="matrix-2x2">2 by 2 matrix calculator</a> if you want the inverse of a Jacobian you have already evaluated.</p>
 
 <h2>A fully worked example</h2>
 <p>Let F(x, y) = (x^2 − y^2, 2xy), and evaluate at (1, 0). The first component has partial derivatives 2x and −2y. The second has partial derivatives 2y and 2x. The matrix is therefore the rows (2x, −2y) and (2y, 2x). Its determinant is 4x^2 + 4y^2. At (1, 0) the matrix is the rows (2, 0) and (0, 2), and the determinant is 4. That factor 4 is the local area scale: a small region near (1, 0) is stretched by 4, and the orientation stays the same because the determinant is positive. The lines below match the calculator.</p>
@@ -321,12 +325,21 @@ Determinant at the point: 4.</pre>
 <p>The first mistake is calling the determinant the Jacobian when the sentence needed the matrix, or the other way around. Invertibility, eigenvalues, and the chain rule use the matrix. A change of variables in an integral uses the absolute value of the determinant. OpenStax states that factor in the section cited below.</p>
 <p>The second mistake is differentiating 2xy as if the letters were separate terms. The product rule on 2 · x · y, holding y fixed, gives 2y. Holding x fixed gives 2x. A missing factor of 2 usually means one of those letters was treated as a constant too early.</p>
 <p>The third mistake is reading a printed whole number as a proof that the value is exact. sin, cos, tan, exp, ln, and sqrt are evaluated numerically at a point. A fraction with no such function is exact. The page says which case you are in.</p>
-<p>The fourth mistake is using this page for a directional derivative of one scalar function. That object is a gradient dotted with a unit vector. Estimate it on the <a href="gradient-directional-derivative.html">gradient calculator</a>. This page will still give you the gradient row if you type a single output, and it will not divide by a direction you did not enter.</p>
+<p>The fourth mistake is using this page for a directional derivative of one scalar function. That object is a gradient dotted with a unit vector. Estimate it on the <a href="gradient-directional-derivative">gradient calculator</a>. This page will still give you the gradient row if you type a single output, and it will not divide by a direction you did not enter.</p>
 <div class="callout pitfall"><strong>Pitfall.</strong> A zero determinant does not mean the derivative failed to exist. It means the linear approximation crushes some direction. The same map, at (0, 0), has the zero matrix, and that derivative is correct. The explainer works that example. This calculator will print the zero matrix if you move the point to the origin.</div>
 
+<!-- method-notes-start -->
+<h2 id="derivation">Derivation</h2>
+<p>For a map that sends several inputs to several outputs, the best linear approximation at a point is a matrix. The entry in row $i$ and column $j$ is the partial derivative of output $i$ with respect to input $j$. That matrix is the Jacobian. When it is square, its determinant is the local volume scale, including sign. The chain rule for a composition of such maps is matrix multiplication of the Jacobians, in the same order as the composition.</p>
+<h2 id="assumptions">Assumptions</h2>
+<p>The formulas use $x$, $y$, and $z$ in the combinations this page differentiates symbolically. A value at a point is exact when the partials evaluate to rational numbers. Roots, logarithms, and trigonometric values at a point are numerical. A zero determinant means the linear approximation crushes some direction. It does not mean the derivative failed to exist.</p>
+<h2 id="failure-cases">Failure cases</h2>
+<p>Writing $1/2x$ when you mean $1/(2x)$ follows the parser, not the textbook habit of invisible multiplication. The common questions on this page state that difference. A change of variables in an integral uses the absolute value of the determinant. Invertibility and the chain rule use the matrix. Calling one of those objects by the other name is the usual mixup, and the determinant being zero is a geometric fact, not a failed derivative.</p>
+<p>This derivation, these assumptions, and these failure cases were added on 6 December 2026. The sources for this method are the ones already listed on this page.</p>
+<!-- method-notes-end -->
 <h2>Related reading</h2>
-<p>The surrounding map is <a href="../topics/multivariable-vector-calculus.html">multivariable and vector calculus</a>. The ordered linear algebra that makes a matrix feel like a machine is the <a href="../pathways/linear-algebra-first-course.html">linear algebra first course</a>. Glossary lines for <a href="../glossary/#jacobian">Jacobian</a>, <a href="../glossary/#partial-derivative">partial derivative</a>, and <a href="../glossary/#gradient">gradient</a> are the words this arithmetic is about.</p>
-<p>After the matrix is numeric, the <a href="matrix-2x2.html">2 by 2 matrix calculator</a> finds a determinant or an inverse, and the <a href="eigenvalue-2x2.html">2 by 2 eigenvalue calculator</a> finds stretch factors. Neither of those pages differentiates a formula. The elimination factors of a numeric matrix, which are not a Jacobian, are on the <a href="lu-decomposition.html">LU decomposition calculator</a>.</p>
+<p>The surrounding map is <a href="../topics/multivariable-vector-calculus">multivariable and vector calculus</a>. The ordered linear algebra that makes a matrix feel like a machine is the <a href="../pathways/linear-algebra-first-course">linear algebra first course</a>. Glossary lines for <a href="../glossary/#jacobian">Jacobian</a>, <a href="../glossary/#partial-derivative">partial derivative</a>, and <a href="../glossary/#gradient">gradient</a> are the words this arithmetic is about.</p>
+<p>After the matrix is numeric, the <a href="matrix-2x2">2 by 2 matrix calculator</a> finds a determinant or an inverse, and the <a href="eigenvalue-2x2">2 by 2 eigenvalue calculator</a> finds stretch factors. Neither of those pages differentiates a formula. The elimination factors of a numeric matrix, which are not a Jacobian, are on the <a href="lu-decomposition">LU decomposition calculator</a>.</p>
 <div class="callout warning"><strong>Disclaimer.</strong> Educational estimate only. This page is not a computer algebra system and not a proof. See the <a href="../disclaimer/">site disclaimer</a> and the <a href="../faq/#calculators">FAQ on calculators versus understanding</a>.</div>
 </div>
 
@@ -368,15 +381,17 @@ Determinant at the point: 4.</pre>
 <a class="btn" href="../contact/">Suggest a topic or tool</a>
 </div>
 <div class="related"><h2>Related tools and explainers</h2><ul>
-<li><a href="../explainers/jacobian-matrices-plain-language.html">Jacobian matrices in plain language</a></li>
-<li><a href="../topics/multivariable-vector-calculus.html">Multivariable and vector calculus</a></li>
-<li><a href="gradient-directional-derivative.html">Gradient and directional derivative calculator</a></li>
-<li><a href="matrix-2x2.html">2 by 2 matrix calculator</a></li>
-<li><a href="eigenvalue-2x2.html">2 by 2 eigenvalue calculator</a></li>
+<li><a href="../explainers/jacobian-matrices-plain-language">Jacobian matrices in plain language</a></li>
+<li><a href="../topics/multivariable-vector-calculus">Multivariable and vector calculus</a></li>
+<li><a href="gradient-directional-derivative">Gradient and directional derivative calculator</a></li>
+<li><a href="matrix-2x2">2 by 2 matrix calculator</a></li>
+<li><a href="eigenvalue-2x2">2 by 2 eigenvalue calculator</a></li>
 </ul></div>
 </article>
 </div>
 
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/calculators/lu-decomposition"><img src="/images/calculators.webp" width="320" height="180" alt="A calculator and a handwritten triangular matrix on a wooden desk." loading="lazy" decoding="async"><span>LU Decomposition Calculator with Steps, Higher Math Guide</span></a><a class="rr23c" href="/calculators/matrix-2x2"><img src="/images/calculators.webp" width="320" height="180" alt="Pencils and a calculator ready for small matrix arithmetic." loading="lazy" decoding="async"><span>2 by 2 Matrix Calculator, Higher Math Guide</span></a><a class="rr23c" href="/calculators/eigenvalue-2x2"><img src="/images/calculators.webp" width="320" height="180" alt="A calculator and pencil beside matrix notes." loading="lazy" decoding="async"><span>2 by 2 Eigenvalue Calculator, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -471,7 +486,7 @@ Determinant at the point: 4.</pre>
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

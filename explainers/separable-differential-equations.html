@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Separable Differential Equations, Higher Math Guide</title>
 <meta name="description" content="Separable differential equations: factor the slope, keep constant solutions, and name the interval where the formula stays valid.">
-<link rel="canonical" href="https://highermathguide.com/explainers/separable-differential-equations.html">
+<link rel="canonical" href="https://highermathguide.com/explainers/separable-differential-equations">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="Separable Differential Equations, Higher Math Guide">
 <meta property="og:description" content="Separable differential equations: factor the slope, keep constant solutions, and name the interval where the formula stays valid.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/separable-differential-equations.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/separable-differential-equations">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/hero-chalkboard.webp">
 <meta property="og:image:width" content="1280">
@@ -34,7 +34,7 @@
       "@type": "Article",
       "headline": "Separable Differential Equations Walkthrough",
       "description": "Separable differential equations: factor the slope, keep constant solutions, and name the interval where the formula stays valid.",
-      "url": "https://highermathguide.com/explainers/separable-differential-equations.html",
+      "url": "https://highermathguide.com/explainers/separable-differential-equations",
       "author": {
         "@type": "Organization",
         "@id": "https://highermathguide.com/#organization",
@@ -60,11 +60,11 @@
       "isAccessibleForFree": true,
       "inLanguage": "en",
       "datePublished": "2026-09-11",
-      "dateModified": "2026-10-27"
+      "dateModified": "2026-12-31"
     },
     {
       "@type": "FAQPage",
-      "url": "https://highermathguide.com/explainers/separable-differential-equations.html",
+      "url": "https://highermathguide.com/explainers/separable-differential-equations",
       "publisher": {
         "@type": "Organization",
         "@id": "https://highermathguide.com/#organization",
@@ -126,7 +126,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/explainers/separable-differential-equations.html#breadcrumb",
+  "@id": "https://highermathguide.com/explainers/separable-differential-equations#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -144,7 +144,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "Separable differential equations walkthrough",
-      "item": "https://highermathguide.com/explainers/separable-differential-equations.html"
+      "item": "https://highermathguide.com/explainers/separable-differential-equations"
     }
   ]
 }
@@ -154,7 +154,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -175,30 +174,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -227,8 +231,8 @@
 <article class="narrow">
 <header class="hero" style="border:none;margin:0;padding-bottom:0">
 <h1>Separable differential equations walkthrough</h1>
-<p class="byline">By the Higher Math Guide editorial team. Last reviewed: 21 September 2026.</p>
-<p class="article-meta">Explainer · Educational only · Updated 27 Oct 2026</p>
+<p class="byline">By the Higher Math Guide editorial team. Last reviewed: 23 December 2026.</p>
+<p class="article-meta">Explainer · Educational only · Updated 23 Dec 2026</p>
 </header>
 <p class="edu-note">Educational tool; results are estimates for learning, verify with your textbook or instructor.</p>
 <figure class="article-figure">
@@ -238,8 +242,30 @@
 <div class="article-body">
 <p>A first order equation is separable when you can write $\dfrac{dy}{dx}=g(x)h(y)$. Every factor that depends only on $x$ can move to one side. Every factor that depends only on $y$ can move to the other. Then both sides become integrals you already know how to attempt.</p>
 <p>The method is popular because so many first course models factor this way: exponential growth, cooling, some mixing problems, and the simplest autonomous equations. It is not a universal solvent. If the right hand side will not factor as $g(x)h(y)$, forcing the algebra invents a different equation.</p>
-<p>Zoom out on the <a href="../topics/differential-equations.html">differential equations</a> pillar. Refresh what a slope number means in <a href="what-a-derivative-measures.html">what a derivative actually measures</a>. This walkthrough is part of the <a href="./">explainer library</a>, and it is the differential equation step on the <a href="../pathways/ap-calc-ab-bridge.html">AP Calculus AB bridge</a>. The scalar growth equation below is also the one dimensional picture on <a href="eigenvalues-plain-language.html">eigenvalues in plain language</a>: the constant $k$ is the eigenvalue of a $1\times 1$ matrix.</p>
+<p>Zoom out on the <a href="../topics/differential-equations">differential equations</a> pillar. Refresh what a slope number means in <a href="what-a-derivative-measures">what a derivative actually measures</a>. This walkthrough is part of the <a href="./">explainer library</a>, and it is the differential equation step on the <a href="../pathways/ap-calc-ab-bridge">AP Calculus AB bridge</a>. The scalar growth equation below is also the one dimensional picture on <a href="eigenvalues-plain-language">eigenvalues in plain language</a>: the constant $k$ is the eigenvalue of a $1\times 1$ matrix.</p>
 
+<section class="hm23-sep" id="method-summary"><!--hm23--><h2>The method in brief</h2>
+<p>A first order equation is separable if you can write it as $\dfrac{dy}{dx}=g(x)h(y)$. Solve it like this:</p>
+<ol>
+<li>Find the constants $y_*$ where $h(y_*)=0$. Each one is a constant solution, so write them down before dividing by $h(y)$.</li>
+<li>Where $h(y)\neq 0$, move the $y$ terms to the left and the $x$ terms to the right: $\dfrac{1}{h(y)}\,dy=g(x)\,dx$.</li>
+<li>Integrate both sides and keep one constant $C$.</li>
+<li>Solve for $y$ if you can. If you can't, leave the answer as an implicit relation.</li>
+<li>Use the initial condition to find $C$, and check whether a constant solution was the one you needed.</li>
+<li>Say on which interval the solution is valid.</li>
+</ol>
+<h3>A complete worked example</h3>
+<p>Solve $\dfrac{dy}{dx}=\dfrac{x}{y}$ with $y(0)=1$.</p>
+<ol>
+<li><strong>Constant solutions.</strong> Here $g(x)=x$ and $h(y)=1/y$. Since $1/y$ is never zero, there are no constant solutions, and $y=0$ isn't allowed because the right hand side isn't defined there.</li>
+<li><strong>Separate.</strong> $y\,dy=x\,dx$.</li>
+<li><strong>Integrate.</strong> $\dfrac{y^2}{2}=\dfrac{x^2}{2}+C$, so $y^2-x^2=K$ with $K=2C$.</li>
+<li><strong>Initial condition.</strong> Put in $x=0$, $y=1$: $1-0=K$, so $K=1$ and $y^2-x^2=1$.</li>
+<li><strong>Solve for y.</strong> $y=\pm\sqrt{x^2+1}$. The condition $y(0)=1$ picks the positive root, so $y=\sqrt{x^2+1}$.</li>
+<li><strong>Interval.</strong> $x^2+1$ is always positive, so this solution works for every real $x$.</li>
+<li><strong>Check.</strong> At $x=0$, $y=1$. Differentiating, $y'=\dfrac{x}{\sqrt{x^2+1}}=\dfrac{x}{y}$, which matches the equation.</li>
+</ol>
+<p>The negative root $y=-\sqrt{x^2+1}$ solves the same equation through $(0,-1)$. It's a different initial value problem, so don't drop the sign by accident. For checking derivatives numerically, the <a href="../calculators/numerical-derivative">numerical derivative calculator</a> is on the <a href="../topics/differential-equations">differential equations topic page</a> with the other tools.</p></section>
 <h2>The steps, in the order that avoids lost solutions</h2>
 <ol>
 <li>Write $\dfrac{dy}{dx}=g(x)h(y)$, and pause. If $h(y_*)=0$ for a constant $y_*$, then $y(x)\equiv y_*$ has derivative $0$ and matches the equation. Those constants are solutions. Write them down before you divide.</li>
@@ -265,7 +291,7 @@
 <h2>A logistic style factor and a lost equilibrium</h2>
 <p><span class="example-label">Example</span> Consider $\dfrac{dy}{dx}=y(2-y)$. Then $g(x)=1$ and $h(y)=y(2-y)$. The roots $y=0$ and $y=2$ are constant solutions. They are equilibria of an autonomous equation. For other $y$,</p>
 <p>$$\frac{dy}{y(2-y)}=dx.$$</p>
-<p>Partial fractions give $\tfrac12\ln|y|-\tfrac12\ln|2-y|=x+C$, which rearranges to $\dfrac{y}{2-y}=Ae^{2x}$. Solving for $y$ produces a family of logistic looking curves that run from near $0$ toward $2$ when $A&gt;0$ and the start is between the equilibria. If you divided first and never listed $y=0$ and $y=2$, those two solutions would have vanished from your writeup even though they satisfy the original equation. The <a href="../calculators/partial-fractions.html">partial fraction decomposition calculator</a> writes $1/(y(2-y))$ as $(1/2)/y - (1/2)/(y-2)$ if you enter numerator $1$ and denominator $y(2-y)$. That is the same split: $2-y = -(y-2)$, so the minus sign sits on the second coefficient, and the integral is still $\tfrac12\ln|y|-\tfrac12\ln|2-y|$.</p>
+<p>Partial fractions give $\tfrac12\ln|y|-\tfrac12\ln|2-y|=x+C$, which rearranges to $\dfrac{y}{2-y}=Ae^{2x}$. Solving for $y$ produces a family of logistic looking curves that run from near $0$ toward $2$ when $A&gt;0$ and the start is between the equilibria. If you divided first and never listed $y=0$ and $y=2$, those two solutions would have vanished from your writeup even though they satisfy the original equation. The <a href="../calculators/partial-fractions">partial fraction decomposition calculator</a> writes $1/(y(2-y))$ as $(1/2)/y - (1/2)/(y-2)$ if you enter numerator $1$ and denominator $y(2-y)$. That is the same split: $2-y = -(y-2)$, so the minus sign sits on the second coefficient, and the integral is still $\tfrac12\ln|y|-\tfrac12\ln|2-y|$.</p>
 <p><span class="example-label">Example</span> Add the initial condition $y(0)=1$. Then $1/(2-1)=A$, so $A=1$ and $y/(2-y)=e^{2x}$. Solving for $y$ gives</p>
 <p>$$y=\frac{2e^{2x}}{1+e^{2x}}.$$</p>
 <p>At $x=0$ this is $2/2=1$. As $x$ grows, $y$ approaches $2$ from below and never reaches it. As $x$ runs to $-\infty$, $y$ approaches $0$ from above. The constant solutions are fences. This formula lives on the whole line because the denominator $1+e^{2x}$ never vanishes. That is a fact about this solution, not a general license. The next examples show a formula that stays smooth forever and a formula that does not.</p>
@@ -282,7 +308,7 @@
 <h2>Cooling toward a constant you must not lose</h2>
 <p><span class="example-label">Example</span> Let $\dfrac{dT}{dt}=-0.1\,(T-20)$ with $T(0)=80$. The number $20$ is a fixed room temperature in this classroom model, and $0.1$ is a positive rate constant. Set $u=T-20$. Then $u'=-0.1\,u$ and $u(0)=60$. This is the exponential equation already solved, with $k=-0.1$. The constant $u\equiv 0$, meaning $T\equiv 20$, solves the differential equation and does not meet the initial condition. For the initial value we want,</p>
 <p>$$T=20+60e^{-0.1 t}.$$</p>
-<p>Check it. The derivative is $60\cdot(-0.1)e^{-0.1 t}=-0.1\,(T-20)$, which is the original right hand side. And $T(0)=80$. At $t=10$, the formula gives $20+60e^{-1}$, about $42.1$. The slope there is $-0.1$ times about $22.1$, so about $-2.2$. The explicit derivative $-6e^{-1}$ is the same number. The <a href="../calculators/numerical-derivative.html">numerical derivative calculator</a> should land near that slope if you enter the explicit formula and a modest step.</p>
+<p>Check it. The derivative is $60\cdot(-0.1)e^{-0.1 t}=-0.1\,(T-20)$, which is the original right hand side. And $T(0)=80$. At $t=10$, the formula gives $20+60e^{-1}$, about $42.1$. The slope there is $-0.1$ times about $22.1$, so about $-2.2$. The explicit derivative $-6e^{-1}$ is the same number. The <a href="../calculators/numerical-derivative">numerical derivative calculator</a> should land near that slope if you enter the explicit formula and a modest step.</p>
 <p>As $t$ grows, $T$ falls toward $20$ and does not cross it. The constant solution you would have lost by dividing is the horizontal asymptote of the solution you kept. The formula is valid for every real $t$, because the exponential never breaks. Name that domain in the writeup. "Valid for all $t$" is a conclusion you earned here, not a default.</p>
 
 <h2>A formula that stops at a vertical wall</h2>
@@ -301,7 +327,7 @@
 <li>List the roots of $h$. Each root is a constant solution. Compare those constants with the initial condition before you divide.</li>
 <li>Separate, integrate, and keep a single constant $C$.</li>
 <li>Apply the initial condition to the whole family, including the constant solutions. Plug the point into the integrated relation, not into an unfinished integral.</li>
-<li>If you cannot solve for $y$, keep the implicit relation. Check it by <a href="implicit-differentiation-intuition.html">implicit differentiation</a>, the way the hyperbola example recovered $y'=x/y$.</li>
+<li>If you cannot solve for $y$, keep the implicit relation. Check it by <a href="implicit-differentiation-intuition">implicit differentiation</a>, the way the hyperbola example recovered $y'=x/y$.</li>
 <li>Differentiate an explicit answer and substitute back into the original equation.</li>
 <li>Name the interval. Equilibria of an autonomous equation are fences. A blowup, as in $y=1/(1-x)$, ends the solution that started on the other side of the wall.</li>
 </ol>
@@ -321,14 +347,14 @@
 <p>Before you integrate, a slope field is worth a sketch. At each point $(x,y)$ draw a short segment with slope $f(x,y)$. Solution curves must thread those segments. Equilibria where $y'=0$, and whether nearby solutions approach or flee them, often matter more than a closed form.</p>
 
 <h2>Try it with practice tools</h2>
-<p>This page does not separate an equation for you. Two calculus tools still let you practice the pieces of the method. After you separate, you integrate. The <a href="../calculators/integral-riemann.html">Riemann sum calculator</a> estimates definite integrals by adding rectangle areas. That is a numerical cousin of the antiderivative step, useful when you want to see accumulation rather than guess an antiderivative. After you have an explicit $y(x)$, the <a href="../calculators/numerical-derivative.html">numerical derivative calculator</a> estimates $y'(x_0)$. You can compare that slope with $g(x_0)h(y(x_0))$ from the original equation.</p>
-<div class="callout"><strong>Try it.</strong> For $y=2e^{0.5x}$, which solves $y'=0.5y$ with $y(0)=2$, open the <a href="../calculators/numerical-derivative.html">numerical derivative calculator</a> near $x=0$ and confirm the slope is about $1$. Then check $0.5\cdot y(0)=1$. Next, on the <a href="../calculators/integral-riemann.html">Riemann sum calculator</a>, estimate $\int_0^1 0.5\,dx$ as a reminder that the separated $x$ side really is an ordinary integral. The tools do not replace the algebra. They audit the calculus you used.</div>
+<p>This page does not separate an equation for you. Two calculus tools still let you practice the pieces of the method. After you separate, you integrate. The <a href="../calculators/integral-riemann">Riemann sum calculator</a> estimates definite integrals by adding rectangle areas. That is a numerical cousin of the antiderivative step, useful when you want to see accumulation rather than guess an antiderivative. After you have an explicit $y(x)$, the <a href="../calculators/numerical-derivative">numerical derivative calculator</a> estimates $y'(x_0)$. You can compare that slope with $g(x_0)h(y(x_0))$ from the original equation.</p>
+<div class="callout"><strong>Try it.</strong> For $y=2e^{0.5x}$, which solves $y'=0.5y$ with $y(0)=2$, open the <a href="../calculators/numerical-derivative">numerical derivative calculator</a> near $x=0$ and confirm the slope is about $1$. Then check $0.5\cdot y(0)=1$. Next, on the <a href="../calculators/integral-riemann">Riemann sum calculator</a>, estimate $\int_0^1 0.5\,dx$ as a reminder that the separated $x$ side really is an ordinary integral. The tools do not replace the algebra. They audit the calculus you used.</div>
 <div class="cta-panel">
 <p>Audit a proposed explicit solution by estimating its slope, then compare that number with the original right hand side.</p>
-<a class="btn" href="../calculators/numerical-derivative.html">Open the derivative calculator</a>
+<a class="btn" href="../calculators/numerical-derivative">Open the derivative calculator</a>
 </div>
 <h2>Next step, when the order is two</h2>
-<p>Separation is a first order method. A constant-coefficient equation $a y''+b y'+c y=0$ is a different family. The characteristic equation $a r^2+b r+c=0$ sorts it into two real roots, one repeated root, or a complex pair. The <a href="../calculators/second-order-ode.html">second order differential equation calculator</a> writes that algebra and, when you give $y(x_0)$ and $y'(x_0)$, solves for the two constants. If you already have two or three candidate solutions, the <a href="../calculators/wronskian.html">Wronskian calculator</a> builds the determinant that tests linear independence. A zero at one point is not, by itself, a proof of dependence. A different route, once those initial values are known, is the Laplace transform. The <a href="../calculators/laplace-transform.html">Laplace transform calculator</a> applies the table and inverts the transform of y. It is not a separation method.</p>
+<p>Separation is a first order method. A constant-coefficient equation $a y''+b y'+c y=0$ is a different family. The characteristic equation $a r^2+b r+c=0$ sorts it into two real roots, one repeated root, or a complex pair. The <a href="../calculators/second-order-ode">second order differential equation calculator</a> writes that algebra and, when you give $y(x_0)$ and $y'(x_0)$, solves for the two constants. If you already have two or three candidate solutions, the <a href="../calculators/wronskian">Wronskian calculator</a> builds the determinant that tests linear independence. A zero at one point is not, by itself, a proof of dependence. A different route, once those initial values are known, is the Laplace transform. The <a href="../calculators/laplace-transform">Laplace transform calculator</a> applies the table and inverts the transform of y. It is not a separation method.</p>
 
 <h2>How to practice</h2>
 <ol>
@@ -347,7 +373,7 @@
 <li>Paul’s Online Math Notes, separable differential equations. <a href="https://tutorial.math.lamar.edu/Classes/DE/Separable.aspx" rel="noopener">tutorial.math.lamar.edu</a></li>
 <li>Khan Academy, separable equations. <a href="https://www.khanacademy.org/math/differential-equations" rel="noopener">khanacademy.org</a></li>
 </ul>
-<p>Last reviewed: 21 September 2026.</p>
+<p>Last reviewed: 23 December 2026.</p>
 </div>
 
 <h2>Common questions</h2>
@@ -361,11 +387,11 @@
 </section>
 <section class="faq-item" id="how-to-check">
 <h2>How can I check a proposed solution without a DE solver?</h2>
-<p>Differentiate the formula and substitute back. The <a href="../calculators/numerical-derivative.html">numerical derivative calculator</a> estimates slope of an explicit solution. The <a href="../calculators/integral-riemann.html">Riemann sum calculator</a> practices the integral that appears after you separate.</p>
+<p>Differentiate the formula and substitute back. The <a href="../calculators/numerical-derivative">numerical derivative calculator</a> estimates slope of an explicit solution. The <a href="../calculators/integral-riemann">Riemann sum calculator</a> practices the integral that appears after you separate.</p>
 </section>
 <section class="faq-item" id="implicit-ok">
 <h2>Does an implicit relation count as a solution?</h2>
-<p>Yes, when you cannot solve for $y$ cleanly. An implicit relation $F(x,y)=C$ still describes solution curves, on a domain where the algebra and the original equation both make sense. The check is <a href="implicit-differentiation-intuition.html">implicit differentiation</a>.</p>
+<p>Yes, when you cannot solve for $y$ cleanly. An implicit relation $F(x,y)=C$ still describes solution curves, on a domain where the algebra and the original equation both make sense. The check is <a href="implicit-differentiation-intuition">implicit differentiation</a>.</p>
 </section>
 <section class="faq-item" id="how-far">
 <h2>How far does a separated formula stay valid?</h2>
@@ -373,18 +399,19 @@
 </section>
 
 <div class="related"><h2>Related</h2><ul>
-<li><a href="../calculators/numerical-derivative.html">Numerical derivative calculator</a></li>
-<li><a href="../calculators/integral-riemann.html">Riemann sum calculator</a></li>
-<li><a href="../calculators/partial-fractions.html">Partial fraction decomposition calculator</a></li>
-<li><a href="../calculators/second-order-ode.html">Second order differential equation calculator</a></li>
-<li><a href="../calculators/wronskian.html">Wronskian calculator</a></li>
-<li><a href="../calculators/laplace-transform.html">Laplace transform calculator</a></li>
-<li><a href="../topics/differential-equations.html">Differential equations first look</a></li>
-<li><a href="what-a-derivative-measures.html">What a derivative actually measures</a></li>
-<li><a href="implicit-differentiation-intuition.html">Implicit differentiation intuition</a></li>
-<li><a href="eigenvalues-plain-language.html">Eigenvalues in plain language</a></li>
-<li><a href="../topics/calculus-foundations.html">Calculus foundations</a></li>
-<li><a href="../pathways/ap-calc-ab-bridge.html">AP Calculus AB bridge</a></li>
+<li><a href="../calculators/numerical-derivative">Numerical derivative calculator</a></li>
+<li><a href="../calculators/integral-riemann">Riemann sum calculator</a></li>
+<li><a href="../calculators/separable-ode">Separable differential equation calculator</a></li>
+<li><a href="../calculators/partial-fractions">Partial fraction decomposition calculator</a></li>
+<li><a href="../calculators/second-order-ode">Second order differential equation calculator</a></li>
+<li><a href="../calculators/wronskian">Wronskian calculator</a></li>
+<li><a href="../calculators/laplace-transform">Laplace transform calculator</a></li>
+<li><a href="../topics/differential-equations">Differential equations first look</a></li>
+<li><a href="what-a-derivative-measures">What a derivative actually measures</a></li>
+<li><a href="implicit-differentiation-intuition">Implicit differentiation intuition</a></li>
+<li><a href="eigenvalues-plain-language">Eigenvalues in plain language</a></li>
+<li><a href="../topics/calculus-foundations">Calculus foundations</a></li>
+<li><a href="../pathways/ap-calc-ab-bridge">AP Calculus AB bridge</a></li>
 <li><a href="./">Explainer study library</a></li>
 <li><a href="../glossary/#differential-equation">Glossary: differential equation</a></li>
 <li><a href="../glossary/#initial-value-problem">Glossary: initial value problem</a></li>
@@ -394,6 +421,8 @@
 </article>
 </div>
 
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/topics/differential-equations"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten differential equations for this topic map." loading="lazy" decoding="async"><span>Differential Equations Topic Map, Higher Math Guide</span></a><a class="rr23c" href="/explainers/eigenvalues-plain-language"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard with handwritten matrices and linear algebra notes." loading="lazy" decoding="async"><span>Eigenvalues in Plain Language, Higher Math Guide</span></a><a class="rr23c" href="/explainers/implicit-differentiation-intuition"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard covered with handwritten curves and calculus equations." loading="lazy" decoding="async"><span>Implicit Differentiation Intuition, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -487,7 +516,7 @@
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

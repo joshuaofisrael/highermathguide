@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Implicit Differentiation Intuition, Higher Math Guide</title>
 <meta name="description" content="Learn why implicit differentiation works, how the chain rule finds slope on a curve given by an equation, and how to check a circle example.">
-<link rel="canonical" href="https://highermathguide.com/explainers/implicit-differentiation-intuition.html">
+<link rel="canonical" href="https://highermathguide.com/explainers/implicit-differentiation-intuition">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="Implicit Differentiation Intuition, Higher Math Guide">
 <meta property="og:description" content="Learn why implicit differentiation works, how the chain rule finds slope on a curve given by an equation, and how to check a circle example.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/implicit-differentiation-intuition.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/implicit-differentiation-intuition">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/hero-chalkboard.webp">
 <meta property="og:image:width" content="1280">
@@ -34,7 +34,7 @@
       "@type": "Article",
       "headline": "Implicit Differentiation Intuition",
       "description": "Learn why implicit differentiation works, how the chain rule finds slope on a curve given by an equation, and how to check a circle example.",
-      "url": "https://highermathguide.com/explainers/implicit-differentiation-intuition.html",
+      "url": "https://highermathguide.com/explainers/implicit-differentiation-intuition",
       "author": {
         "@type": "Organization",
         "@id": "https://highermathguide.com/#organization",
@@ -64,7 +64,7 @@
     },
     {
       "@type": "FAQPage",
-      "url": "https://highermathguide.com/explainers/implicit-differentiation-intuition.html",
+      "url": "https://highermathguide.com/explainers/implicit-differentiation-intuition",
       "publisher": {
         "@type": "Organization",
         "@id": "https://highermathguide.com/#organization",
@@ -126,7 +126,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/explainers/implicit-differentiation-intuition.html#breadcrumb",
+  "@id": "https://highermathguide.com/explainers/implicit-differentiation-intuition#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -144,7 +144,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "Implicit differentiation intuition",
-      "item": "https://highermathguide.com/explainers/implicit-differentiation-intuition.html"
+      "item": "https://highermathguide.com/explainers/implicit-differentiation-intuition"
     }
   ]
 }
@@ -154,7 +154,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -175,30 +174,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -237,7 +241,7 @@
 </figure>
 <div class="article-body">
 <p>Some curves arrive as an equation that mixes $x$ and $y$, not as a formula $y=f(x)$. A circle $x^2+y^2=1$ is the usual first picture. You can solve for $y$ on the upper half, then differentiate. <a href="../glossary/#implicit-differentiation">Implicit differentiation</a> skips that solve. It treats $y$ as a function of $x$ that the equation already constrains, then differentiates both sides and solves for the slope.</p>
-<p>The method looks like a trick until you hear the promise. If a smooth piece of the curve really is the graph of some $y(x)$, then every identity that holds along that piece remains an identity after you differentiate with respect to $x$. The <a href="../glossary/#derivative">derivative</a> $y'(x)$ is the unknown slope. Algebra isolates it. This page is in the calculus cluster of the <a href="./">explainer library</a>. The wider map is <a href="../topics/calculus-foundations.html">calculus foundations</a>. The meaning of the slope you are about to isolate is <a href="what-a-derivative-measures.html">what a derivative actually measures</a>. A course shaped path that includes this page is the <a href="../pathways/ap-calc-ab-bridge.html">AP Calculus AB bridge</a>.</p>
+<p>The method looks like a trick until you hear the promise. If a smooth piece of the curve really is the graph of some $y(x)$, then every identity that holds along that piece remains an identity after you differentiate with respect to $x$. The <a href="../glossary/#derivative">derivative</a> $y'(x)$ is the unknown slope. Algebra isolates it. This page is in the calculus cluster of the <a href="./">explainer library</a>. The wider map is <a href="../topics/calculus-foundations">calculus foundations</a>. The meaning of the slope you are about to isolate is <a href="what-a-derivative-measures">what a derivative actually measures</a>. A course shaped path that includes this page is the <a href="../pathways/ap-calc-ab-bridge">AP Calculus AB bridge</a>.</p>
 
 <h2>What implicit is naming</h2>
 <p>Explicit means you are given $y$ as a recipe in $x$. Implicit means you are given a relation $F(x,y)=0$ and you trust that, near a point you care about, there is a unique smooth $y(x)$ hiding inside that relation. You do not need the recipe in hand. You need the relation, the chain rule, and a point where the curve is not vertical.</p>
@@ -282,13 +286,13 @@
 <h2>Related rates are the same idea</h2>
 <p>If $x$ and $y$ both depend on time $t$, and a constraint $F(x,y)=0$ holds for all $t$ in an interval, differentiate the constraint with respect to $t$. You obtain a linear relation between $x'(t)$ and $y'(t)$. That is implicit differentiation with a new independent variable. The geometry is unchanged. A moving point is required to stay on the curve, so its velocity is tangent to the curve.</p>
 <p><span class="example-label">Example</span> Suppose a point stays on the circle $x^2+y^2=25$, and at the moment it passes through $(3,4)$ its horizontal rate is $x'=2$. Differentiate: $2xx'+2yy'=0$, so $y'=-xx'/y=-3\cdot 2/4=-3/2$ at that moment. The velocity vector is $\langle 2,-3/2\rangle$. It should be perpendicular to the radius $\langle 3,4\rangle$. The dot product is $3\cdot 2+4\cdot(-3/2)=6-6=0$. The rate you solved for really is tangent to the circle. If the dot product had not vanished, the differentiation or the arithmetic would be wrong. This is a model on a page, not a measurement from a lab.</p>
-<p>The same habit checks an implicit solution of a differential equation. If a problem claims that a relation $F(x,y)=0$ solves $dy/dx=f(x,y)$, differentiate the relation and see whether the slope you get matches $f$ on the curve. The walkthrough for a first separated equation is <a href="separable-differential-equations.html">separable differential equations</a>. Bring this page with you when the solution is not written as $y$ equal to a formula.</p>
+<p>The same habit checks an implicit solution of a differential equation. If a problem claims that a relation $F(x,y)=0$ solves $dy/dx=f(x,y)$, differentiate the relation and see whether the slope you get matches $f$ on the curve. The walkthrough for a first separated equation is <a href="separable-differential-equations">separable differential equations</a>. Bring this page with you when the solution is not written as $y$ equal to a formula.</p>
 
 <h2>What the method is not</h2>
 <ul>
 <li><strong>It is not a license to skip the point.</strong> A formula for $y'$ still needs a point on the curve before it becomes a number.</li>
 <li><strong>It is not the slope of $F$.</strong> The gradient of $F$ is normal to the level set. The slope of the tangent line is a different object. They are tied together by $y'=-F_x/F_y$, which is exactly "the tangent is perpendicular to the gradient."</li>
-<li><strong>It does not optimize under a constraint by itself.</strong> Finding a slope on a curve is not the same as finding a max of another function on that curve. That second job is <a href="lagrange-multipliers-intuition.html">Lagrange multipliers</a>, and it uses the gradient picture you just met.</li>
+<li><strong>It does not optimize under a constraint by itself.</strong> Finding a slope on a curve is not the same as finding a max of another function on that curve. That second job is <a href="lagrange-multipliers-intuition">Lagrange multipliers</a>, and it uses the gradient picture you just met.</li>
 <li><strong>A calculator that wants $y=f(x)$ cannot start the problem.</strong> It can audit a branch after you solve one.</li>
 </ul>
 
@@ -302,12 +306,12 @@
 </ol>
 
 <h2>Check a branch on the numerical derivative calculator</h2>
-<p>The <a href="../calculators/numerical-derivative.html">numerical derivative calculator</a> needs an explicit formula in $x$. It is a comparison tool after you solve a branch, not a replacement for the implicit step. The <a href="../calculators/limit-estimator.html">numerical limit estimator</a> can sample nearby values of that same explicit formula. Neither tool accepts $F(x,y)=0$.</p>
+<p>The <a href="../calculators/numerical-derivative">numerical derivative calculator</a> needs an explicit formula in $x$. It is a comparison tool after you solve a branch, not a replacement for the implicit step. The <a href="../calculators/limit-estimator">numerical limit estimator</a> can sample nearby values of that same explicit formula. Neither tool accepts $F(x,y)=0$.</p>
 <div class="callout"><strong>Try it.</strong> The upper unit semicircle is <code>sqrt(1-x^2)</code>. At $x=0.6$, the height is $0.8$, and the implicit slope is $-0.6/0.8=-0.75$. Open the numerical derivative calculator on that expression at $x_0=0.6$ with a small step such as $0.001$. A central difference should land near $-0.75$. If it does not, check the spelling of the square root before you distrust the algebra. Then try $x_0=0.99$. The slope $-0.99/\sqrt{1-0.99^2}$ is steep, about $-7$, and a sloppy large step will look worse because the graph is bending hard near the vertical tangent at $x=1$.</div>
-<p>The language of the limit under every difference quotient is <a href="epsilon-delta-intuition.html">epsilon delta intuition</a>. You do not need epsilon and delta to finish a homework slope. You do need them if you want to say what "the slopes settle" means. Several variables, when you are ready, replace this one slope by a whole matrix of partials. That page is <a href="jacobian-matrices-plain-language.html">Jacobian matrices in plain language</a>. The single quotient $y'=-F_x/F_y$ is the $1$ by $1$ preview.</p>
+<p>The language of the limit under every difference quotient is <a href="epsilon-delta-intuition">epsilon delta intuition</a>. You do not need epsilon and delta to finish a homework slope. You do need them if you want to say what "the slopes settle" means. Several variables, when you are ready, replace this one slope by a whole matrix of partials. That page is <a href="jacobian-matrices-plain-language">Jacobian matrices in plain language</a>. The single quotient $y'=-F_x/F_y$ is the $1$ by $1$ preview.</p>
 <div class="cta-panel">
 <p>After the implicit slope is in hand, check it on a branch you can type as a formula in x.</p>
-<a class="btn" href="../calculators/numerical-derivative.html">Open the numerical derivative calculator</a>
+<a class="btn" href="../calculators/numerical-derivative">Open the numerical derivative calculator</a>
 </div>
 
 <h2>Citations and further reading</h2>
@@ -339,19 +343,19 @@
 </section>
 <section class="faq-item" id="which-tool">
 <h2>Which calculator should I use with this page?</h2>
-<p>The <a href="../calculators/numerical-derivative.html">numerical derivative calculator</a>, and only after you have an explicit branch. For the upper unit semicircle, type <code>sqrt(1-x^2)</code> at $x=0.6$. The implicit slope is $-0.75$, and a small central difference should land near that. The calculator cannot see an equation $F(x,y)=0$. The <a href="../calculators/limit-estimator.html">limit estimator</a> is a picture of nearby values, not a replacement for the algebra.</p>
+<p>The <a href="../calculators/numerical-derivative">numerical derivative calculator</a>, and only after you have an explicit branch. For the upper unit semicircle, type <code>sqrt(1-x^2)</code> at $x=0.6$. The implicit slope is $-0.75$, and a small central difference should land near that. The calculator cannot see an equation $F(x,y)=0$. The <a href="../calculators/limit-estimator">limit estimator</a> is a picture of nearby values, not a replacement for the algebra.</p>
 </section>
 
 <div class="related"><h2>Related</h2><ul>
-<li><a href="../calculators/numerical-derivative.html">Numerical derivative calculator</a></li>
-<li><a href="../calculators/limit-estimator.html">Numerical limit estimator</a></li>
-<li><a href="what-a-derivative-measures.html">What a derivative actually measures</a></li>
-<li><a href="epsilon-delta-intuition.html">Epsilon delta intuition</a></li>
-<li><a href="lagrange-multipliers-intuition.html">Lagrange multipliers intuition</a></li>
-<li><a href="jacobian-matrices-plain-language.html">Jacobian matrices in plain language</a></li>
-<li><a href="separable-differential-equations.html">Separable differential equations</a></li>
-<li><a href="../topics/calculus-foundations.html">Calculus foundations</a></li>
-<li><a href="../pathways/ap-calc-ab-bridge.html">AP Calculus AB bridge</a></li>
+<li><a href="../calculators/numerical-derivative">Numerical derivative calculator</a></li>
+<li><a href="../calculators/limit-estimator">Numerical limit estimator</a></li>
+<li><a href="what-a-derivative-measures">What a derivative actually measures</a></li>
+<li><a href="epsilon-delta-intuition">Epsilon delta intuition</a></li>
+<li><a href="lagrange-multipliers-intuition">Lagrange multipliers intuition</a></li>
+<li><a href="jacobian-matrices-plain-language">Jacobian matrices in plain language</a></li>
+<li><a href="separable-differential-equations">Separable differential equations</a></li>
+<li><a href="../topics/calculus-foundations">Calculus foundations</a></li>
+<li><a href="../pathways/ap-calc-ab-bridge">AP Calculus AB bridge</a></li>
 <li><a href="./">Explainer study library</a></li>
 <li><a href="../glossary/#implicit-differentiation">Glossary: implicit differentiation</a></li>
 <li><a href="../glossary/#derivative">Glossary: derivative</a></li>
@@ -360,6 +364,8 @@
 </article>
 </div>
 
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/explainers/epsilon-delta-intuition"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten limit notation in a quiet study." loading="lazy" decoding="async"><span>Epsilon Delta Proofs, Step by Step, Higher Math Guide</span></a><a class="rr23c" href="/explainers/lagrange-multipliers-intuition"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten equations and curves for constrained optimization." loading="lazy" decoding="async"><span>Lagrange Multipliers Intuition, Higher Math Guide</span></a><a class="rr23c" href="/explainers/jacobian-matrices-plain-language"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten matrices used to introduce the Jacobian." loading="lazy" decoding="async"><span>Jacobian Matrices in Plain Language, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -453,7 +459,7 @@
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is Jordan Normal Form? Explained With Worked Examples</title>
+<meta name="description" content="Jordan normal form explained: what a Jordan block is, how to count blocks from ranks, a 2 by 2 and a 3 by 3 example checked by exact arithmetic, and powers of A.">
+<link rel="canonical" href="https://highermathguide.com/explainers/jordan-normal-form">
+<meta name="theme-color" content="#2f4a7a">
+<meta property="og:title" content="What Is Jordan Normal Form? Explained With Worked Examples">
+<meta property="og:description" content="Jordan normal form explained: what a Jordan block is, how to count blocks from ranks, a 2 by 2 and a 3 by 3 example checked by exact arithmetic, and powers of A.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://highermathguide.com/explainers/jordan-normal-form">
+<meta property="og:site_name" content="Higher Math Guide">
+<meta property="og:image" content="https://highermathguide.com/images/hero-chalkboard.webp">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="A chalkboard with handwritten matrices and linear algebra notes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Is Jordan Normal Form? Explained With Worked Examples">
+<meta name="twitter:description" content="Jordan normal form explained: what a Jordan block is, how to count blocks from ranks, a 2 by 2 and a 3 by 3 example checked by exact arithmetic, and powers of A.">
+<meta name="twitter:image" content="https://highermathguide.com/images/hero-chalkboard.webp">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+<script>
+/* hmg-consent */
+(function () {
+  var KEY = "hmg-consent";
+  var ID = "G-9MKRPRJMF5";
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  function read() {
+    try {
+      var value = localStorage.getItem(KEY) || "";
+      return value === "granted" || value === "denied" ? value : "";
+    } catch (err) {
+      return "";
+    }
+  }
+  function signals(value) {
+    return {
+      ad_storage: value,
+      ad_user_data: value,
+      ad_personalization: value,
+      analytics_storage: value
+    };
+  }
+  var stored = read();
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
+  }
+  gtag("js", new Date());
+  gtag("config", ID);
+  window.hmgSetConsent = function (choice) {
+    var next = choice === "granted" ? "granted" : "denied";
+    try { localStorage.setItem(KEY, next); } catch (err) {}
+    gtag("consent", "update", signals(next));
+    return next;
+  };
+  window.hmgConsent = function () { return read(); };
+})();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What is Jordan normal form? Explained with worked examples", "description": "Jordan normal form explained: what a Jordan block is, how to count blocks from ranks, a 2 by 2 and a 3 by 3 example checked by exact arithmetic, and powers of A.", "url": "https://highermathguide.com/explainers/jordan-normal-form", "author": {"@type": "Organization", "@id": "https://highermathguide.com/#organization", "name": "Higher Math Guide", "url": "https://highermathguide.com/", "brand": {"@type": "Brand", "name": "Higher Math Guide"}}, "publisher": {"@type": "Organization", "@id": "https://highermathguide.com/#organization", "name": "Higher Math Guide", "url": "https://highermathguide.com/", "brand": {"@type": "Brand", "name": "Higher Math Guide"}}, "image": "https://highermathguide.com/images/hero-chalkboard.webp", "isAccessibleForFree": true, "inLanguage": "en", "datePublished": "2026-11-29", "dateModified": "2026-11-29"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "url": "https://highermathguide.com/explainers/jordan-normal-form", "publisher": {"@type": "Organization", "@id": "https://highermathguide.com/#organization", "name": "Higher Math Guide", "url": "https://highermathguide.com/", "brand": {"@type": "Brand", "name": "Higher Math Guide"}}, "mainEntity": [{"@type": "Question", "name": "What is Jordan normal form in one sentence?", "acceptedAnswer": {"@type": "Answer", "text": "It is the simplest matrix similar to a given square matrix: block diagonal, each block having one eigenvalue repeated down its diagonal, 1s directly above the diagonal inside the block, and 0s everywhere else. A diagonal matrix is the special case where every block is 1 by 1."}}, {"@type": "Question", "name": "Does every matrix have a Jordan normal form?", "acceptedAnswer": {"@type": "Answer", "text": "Every square complex matrix does, and so does any real matrix whose characteristic polynomial splits into real linear factors. A real matrix with non-real eigenvalues, such as a rotation, needs complex numbers for its Jordan form. The form is unique up to the order of the blocks."}}, {"@type": "Question", "name": "How do I find the sizes of the Jordan blocks?", "acceptedAnswer": {"@type": "Answer", "text": "For each eigenvalue lambda, let N = A minus lambda I. The number of blocks for lambda is the dimension of the null space of N, which is n minus rank N. The number of blocks of size at least k is rank N^(k-1) minus rank N^k. Those rank differences fix every block size without finding any vectors."}}, {"@type": "Question", "name": "Is the matrix P in A = PJP^-1 unique?", "acceptedAnswer": {"@type": "Answer", "text": "No. J is unique up to block order, but P is not: any valid chain of generalized eigenvectors works, and scaling or recombining chains gives a different P with the same J. Always check a claimed answer by multiplying AP and PJ."}}, {"@type": "Question", "name": "How is Jordan form related to diagonalization?", "acceptedAnswer": {"@type": "Answer", "text": "A matrix is diagonalizable exactly when every Jordan block is 1 by 1, which happens exactly when each eigenvalue has as many independent eigenvectors as its algebraic multiplicity. Jordan form is what you get in the cases diagonalization cannot handle."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "@id": "https://highermathguide.com/explainers/jordan-normal-form#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://highermathguide.com/"}, {"@type": "ListItem", "position": 2, "name": "Explainers", "item": "https://highermathguide.com/explainers/"}, {"@type": "ListItem", "position": 3, "name": "Linear algebra", "item": "https://highermathguide.com/topics/linear-algebra"}, {"@type": "ListItem", "position": 4, "name": "Jordan normal form", "item": "https://highermathguide.com/explainers/jordan-normal-form"}]}</script></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="logo" href="../">Higher <span>Math</span> Guide</a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="site-nav" id="site-nav" aria-label="Primary">
+<ul>
+<li><a href="../">Home</a></li>
+<li><a href="../topics/">Topics</a></li>
+<li><a href="../explainers/" aria-current="page">Explainers</a></li>
+<li><a href="../glossary/">Glossary</a></li>
+<li><a href="../pathways/">Pathways</a></li>
+<li><a href="../calculators/">Calculators</a></li>
+<li><a href="../about/">About</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contact/" class="nav-cta">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="wrap">
+<article class="narrow">
+<header class="hero" style="border:none;margin:0;padding-bottom:0">
+<h1>What is Jordan normal form? Explained with worked examples</h1>
+<p class="byline">By the Higher Math Guide editorial team. Last reviewed: 29 November 2026.</p>
+<p class="article-meta">Explainer · Linear algebra · Educational only · Published 29 Nov 2026</p>
+</header>
+<figure class="article-photo">
+<img src="../images/jordan-blocks-diagram.svg" alt="A 5 by 5 Jordan matrix: a 3 by 3 block and a 1 by 1 block for eigenvalue 2, and a 1 by 1 block for eigenvalue 5, with 1s just above the diagonal inside the big block" width="640" height="300" loading="lazy" decoding="async">
+<figcaption>Original diagram by Higher Math Guide. Each coloured square is one Jordan block.</figcaption>
+</figure>
+<div class="article-body">
+<p><strong>Jordan normal form</strong> is the answer to the question <a href="diagonalization">diagonalization</a> leaves open: what is the simplest matrix you can reach when a matrix does <em>not</em> have a full basis of eigenvectors? The answer is a matrix that is diagonal except for some 1s sitting directly above the diagonal, grouped into square blocks. Each block belongs to one eigenvalue, and the size of the block tells you how many eigenvectors are "missing". This page states the theorem, shows how to read block sizes straight from ranks, and checks a 2 by 2 and a 3 by 3 example by exact arithmetic.</p>
+
+<nav class="article-meta" aria-label="Breadcrumb">
+<a href="../">Home</a>
+ · <a href="./">Explainers</a>
+ · <a href="../topics/linear-algebra">Linear algebra</a>
+ · <span aria-current="page">Jordan normal form</span>
+</nav>
+
+<h2>The statement</h2>
+<p>A <strong>Jordan block</strong> $J_k(\lambda)$ is the $k$ by $k$ matrix with $\lambda$ on every diagonal entry, $1$ on every entry directly above the diagonal, and $0$ everywhere else. For example</p>
+<p>$$J_1(\lambda) = (\lambda), \qquad J_2(\lambda) = \begin{pmatrix}\lambda & 1\\ 0 & \lambda\end{pmatrix}, \qquad J_3(\lambda) = \begin{pmatrix}\lambda & 1 & 0\\ 0 & \lambda & 1\\ 0 & 0 & \lambda\end{pmatrix}.$$</p>
+<div class="callout"><strong>Jordan normal form.</strong>
+<p>Every $n$ by $n$ complex matrix $A$ can be written $A = PJP^{-1}$, where $P$ is invertible and $J$ is block diagonal with Jordan blocks $J_{k_1}(\lambda_1), \ldots, J_{k_p}(\lambda_p)$ on its diagonal. The eigenvalues $\lambda_i$ need not be distinct, and $J$ is unique apart from the order of the blocks.</p></div>
+<p>Sheldon Axler's open access <a href="https://linear.axler.net/" rel="noopener noreferrer">Linear Algebra Done Right, fourth edition</a> (PDF opened 29 Nov 2026) proves this in Section 8C as result 8.46: for an operator on a finite-dimensional complex vector space there is a basis, called a <em>Jordan basis</em> (definition 8.44), in which the matrix has exactly this shape. Axler notes that Camille Jordan published a proof in 1870. Gilbert Strang's <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-28-similar-matrices-and-jordan-form/" rel="noopener noreferrer">MIT 18.06 Lecture 28, "Similar matrices and Jordan form"</a> (opened 29 Nov 2026) puts it the practical way: matrices group into families of <em>similar</em> matrices $M^{-1}AM$, and each family has one "nicest" member, its Jordan form, which shows at a glance the eigenvalues and the number of eigenvectors.</p>
+<p>Why complex? A real rotation by 90 degrees has eigenvalues $\pm i$ and no real eigenvector at all, so no real Jordan basis exists. If every root of the characteristic polynomial is real, the same theorem works over the reals.</p>
+
+<h2>What a block means: chains instead of eigenvectors</h2>
+<p>Read the columns of $AP = PJ$ the same way as on the <a href="diagonalization">diagonalization</a> page. For one block $J_3(\lambda)$ with columns $\mathbf v_1, \mathbf v_2, \mathbf v_3$ of $P$, the equation says</p>
+<p>$$A\mathbf v_1 = \lambda\mathbf v_1, \qquad A\mathbf v_2 = \lambda\mathbf v_2 + \mathbf v_1, \qquad A\mathbf v_3 = \lambda\mathbf v_3 + \mathbf v_2.$$</p>
+<p>Write $N = A - \lambda I$. Then $N\mathbf v_3 = \mathbf v_2$, $N\mathbf v_2 = \mathbf v_1$ and $N\mathbf v_1 = \mathbf 0$. So a block is a <strong>chain</strong>: start at $\mathbf v_3$, apply $N$ repeatedly, and you step down to an honest <a href="eigenvalues-plain-language">eigenvector</a> $\mathbf v_1$ and then to zero. Only the bottom of each chain is an eigenvector; the others are <em>generalized eigenvectors</em>. That is why every block contributes exactly one eigenvector, and why a matrix is diagonalizable exactly when every block is 1 by 1.</p>
+
+<h2>Counting blocks from ranks</h2>
+<p>You can find $J$ without finding $P$. For each eigenvalue $\lambda$ of an $n$ by $n$ matrix, set $N = A - \lambda I$ and compute ranks.</p>
+<ul>
+<li><strong>Number of blocks</strong> for $\lambda$ = number of independent eigenvectors = $\dim\operatorname{null} N = n - \operatorname{rank} N$, by the <a href="rank-nullity-theorem">rank nullity theorem</a>. (Axler's exercise 13 in Section 8C makes the same point: the number of chains equals $\dim\operatorname{null} T$ for a nilpotent $T$.)</li>
+<li><strong>Number of blocks of size at least $k$</strong> = $\operatorname{rank} N^{k-1} - \operatorname{rank} N^{k}$, with $N^0 = I$.</li>
+<li><strong>Total size</strong> of the blocks for $\lambda$ = its algebraic multiplicity (how many times it is a root of the characteristic polynomial).</li>
+</ul>
+<p>The three 3 by 3 matrices below all have characteristic polynomial $(\lambda - 2)^3$, yet they are not similar. The ranks of $N = A - 2I$ tell them apart. These were computed by exact arithmetic.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Jordan form</th><th>rank $N$</th><th>rank $N^2$</th><th>Blocks</th><th>Eigenvectors</th></tr></thead>
+<tbody>
+<tr><td>$2I$ (diagonal)</td><td>0</td><td>0</td><td>three 1 by 1</td><td>3</td></tr>
+<tr><td>$J_2(2) \oplus J_1(2)$</td><td>1</td><td>0</td><td>one 2 by 2, one 1 by 1</td><td>2</td></tr>
+<tr><td>$J_3(2)$</td><td>2</td><td>1</td><td>one 3 by 3</td><td>1</td></tr>
+</tbody></table></div>
+<p>Rank is the number of pivots after <a href="row-reduction-rref-intuition">row reduction</a>; the <a href="../calculators/rref">RREF calculator</a> does that step for you.</p>
+
+<section aria-label="Related reading mid page">
+<h2>Read alongside</h2>
+<div class="card-grid">
+<article class="card">
+<img class="card-thumb" src="../images/diagonalization-brass-key-notebook.webp" width="1280" height="720" alt="A brass key resting on an open notebook with blank pages" loading="lazy" decoding="async">
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="diagonalization">Diagonalization explained</a></h3>
+<p>The case where every block is 1 by 1.</p>
+</article>
+<article class="card">
+<img class="card-thumb" src="../images/hero-chalkboard.webp" width="1280" height="720" alt="A chalkboard with handwritten matrices and linear algebra notes" loading="lazy" decoding="async">
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="eigenvalues-plain-language">Eigenvalues in plain language</a></h3>
+<p>Stretch factors on lines the map keeps.</p>
+</article>
+<article class="card">
+<img class="card-thumb" src="../images/rank-nullity-lecture-hall.webp" width="1280" height="720" alt="An empty lecture hall with rows of desks" loading="lazy" decoding="async">
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="rank-nullity-theorem">The rank nullity theorem</a></h3>
+<p>The dimension count behind block counting.</p>
+</article>
+</div>
+</section>
+
+<h2>Worked example 1: a 2 by 2 that will not diagonalize</h2>
+<p>Take $A = \begin{pmatrix}3 & 1\\ -1 & 1\end{pmatrix}$. The characteristic polynomial is $\lambda^2 - 4\lambda + 4 = (\lambda - 2)^2$, so $2$ is the only eigenvalue, with algebraic multiplicity 2. (The <a href="../calculators/eigenvalue-2x2">2 by 2 eigenvalue calculator</a> gives the repeated root.)</p>
+<p>Now $N = A - 2I = \begin{pmatrix}1 & 1\\ -1 & -1\end{pmatrix}$ has rank 1, so there is only $2 - 1 = 1$ eigenvector and one block: $J = J_2(2) = \begin{pmatrix}2 & 1\\ 0 & 2\end{pmatrix}$.</p>
+<p>Build the chain. Pick any $\mathbf v_2$ with $N\mathbf v_2 \ne \mathbf 0$; $\mathbf v_2 = (1, 0)$ works. Then $\mathbf v_1 = N\mathbf v_2 = (1, -1)$, and $N\mathbf v_1 = (1 - 1, -1 + 1) = \mathbf 0$, so $\mathbf v_1$ is the eigenvector. Put the chain in order, bottom first:</p>
+<p>$$P = \begin{pmatrix}1 & 1\\ -1 & 0\end{pmatrix}, \qquad P^{-1} = \begin{pmatrix}0 & -1\\ 1 & 1\end{pmatrix}, \qquad \det P = 1.$$</p>
+<p><strong>Check.</strong> $AP = \begin{pmatrix}3 - 1 & 3\\ -1 - 1 & -1\end{pmatrix} = \begin{pmatrix}2 & 3\\ -2 & -1\end{pmatrix}$ and $PJ = \begin{pmatrix}2 & 1 + 2\\ -2 & -1\end{pmatrix} = \begin{pmatrix}2 & 3\\ -2 & -1\end{pmatrix}$. They match, so $A = PJP^{-1}$.</p>
+
+<h2>Worked example 2: a 3 by 3 with two blocks</h2>
+<p>Take $A = \begin{pmatrix}2 & 1 & 0\\ 0 & 2 & 0\\ 0 & 1 & 2\end{pmatrix}$. Its characteristic polynomial is $(\lambda - 2)^3$ (expand along the first column). Then</p>
+<p>$$N = A - 2I = \begin{pmatrix}0 & 1 & 0\\ 0 & 0 & 0\\ 0 & 1 & 0\end{pmatrix}, \qquad N^2 = 0.$$</p>
+<p>Rank $N = 1$, so there are $3 - 1 = 2$ blocks. Rank $N^2 = 0$, so the number of blocks of size at least 2 is $1 - 0 = 1$. The sizes must add to 3, so $J = J_2(2) \oplus J_1(2)$, the middle row of the table above.</p>
+<p>Chain for the 2 by 2 block: $\mathbf v_2 = (0, 1, 0)$ has $N\mathbf v_2 = (1, 0, 1) = \mathbf v_1 \ne \mathbf 0$. For the 1 by 1 block we need a second eigenvector not parallel to $\mathbf v_1$. The null space of $N$ is spanned by $(1, 0, 0)$ and $(0, 0, 1)$; take $\mathbf w = (1, 0, 0)$. So</p>
+<p>$$P = \begin{pmatrix}1 & 0 & 1\\ 0 & 1 & 0\\ 1 & 0 & 0\end{pmatrix}, \qquad J = \begin{pmatrix}2 & 1 & 0\\ 0 & 2 & 0\\ 0 & 0 & 2\end{pmatrix}.$$</p>
+<p><strong>Check.</strong> $\det P = -1 \ne 0$. $AP = \begin{pmatrix}2 & 1 & 2\\ 0 & 2 & 0\\ 2 & 1 & 0\end{pmatrix}$, and $PJ$ has columns $2\mathbf v_1$, $\mathbf v_1 + 2\mathbf v_2$, $2\mathbf w$, which is the same matrix. The <a href="../calculators/matrix-3x3">3 by 3 matrix calculator</a> confirms $\det P$ if you want a second opinion.</p>
+
+<h2>Why bother: powers and differential equations</h2>
+<p>A Jordan block splits as $\lambda I + N$ with $N$ nilpotent, and the two parts commute, so the binomial theorem stops after a few terms. For a 2 by 2 block, $N^2 = 0$ gives</p>
+<p>$$J_2(\lambda)^k = \begin{pmatrix}\lambda^k & k\lambda^{k-1}\\ 0 & \lambda^k\end{pmatrix}.$$</p>
+<p>So in example 1, $A^{10} = PJ^{10}P^{-1}$ with $J^{10} = \begin{pmatrix}1024 & 5120\\ 0 & 1024\end{pmatrix}$, which gives $A^{10} = \begin{pmatrix}6144 & 5120\\ -5120 & -4096\end{pmatrix}$. Multiplying $A$ by itself ten times gives the same matrix. The extra factor $k$ is the signature of a missing eigenvector: growth is $k\lambda^k$, not just $\lambda^k$.</p>
+<p>The same thing happens with the matrix exponential: $e^{tJ_2(\lambda)} = e^{\lambda t}\begin{pmatrix}1 & t\\ 0 & 1\end{pmatrix}$. That factor $t$ is exactly the $te^{rt}$ solution you meet for a repeated root of a second-order linear ODE; try a repeated root on the <a href="../calculators/second-order-ode">second-order ODE calculator</a>.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Reading block sizes from the characteristic polynomial alone.</strong> $(\lambda - 2)^3$ fits all three rows of the table. You need ranks, or the minimal polynomial.</li>
+<li><strong>Putting the chain in the wrong order.</strong> With the 1s above the diagonal, the eigenvector goes first in each block's columns. Reverse the order and you get 1s below the diagonal, the convention some books use.</li>
+<li><strong>Using any eigenvector for $\mathbf v_1$.</strong> The bottom of a chain must be $N\mathbf v_2$ for the $\mathbf v_2$ you chose, not any vector in the eigenspace. Start from the top of the chain and apply $N$.</li>
+<li><strong>Trusting floating point.</strong> Jordan form is not stable under tiny perturbations: change one entry of $J_2(2)$ by $10^{-10}$ and the eigenvalues split, so the form jumps to diagonal. Use exact arithmetic for hand problems; numerical software prefers the Schur decomposition for this reason.</li>
+</ul>
+
+<h2>Where this fits</h2>
+<p>This explainer follows <a href="diagonalization">diagonalization explained</a> in the linear algebra cluster, after <a href="eigenvalues-plain-language">eigenvalues in plain language</a> and <a href="change-of-basis">change of basis explained</a>. The wider map is the <a href="../topics/linear-algebra">linear algebra topic</a>, and a study order is the <a href="../pathways/linear-algebra-first-course">linear algebra first course</a> pathway. Definitions of <a href="../glossary/#eigenvalue">eigenvalue</a> and <a href="../glossary/#eigenvector">eigenvector</a> are in the glossary.</p>
+
+<h2>Sources and further reading</h2>
+<ul>
+<li>Sheldon Axler, Linear Algebra Done Right, fourth edition (open access, CC BY-NC), Section 8C: definition 8.44 (Jordan basis), result 8.46 (Jordan form), exercise 13. <a href="https://linear.axler.net/" rel="noopener noreferrer">linear.axler.net</a> (PDF accessed 29 Nov 2026)</li>
+<li>Gilbert Strang, MIT OpenCourseWare 18.06 Linear Algebra (Spring 2010), Lecture 28: Similar matrices and Jordan form. <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-28-similar-matrices-and-jordan-form/" rel="noopener noreferrer">ocw.mit.edu</a> (accessed 29 Nov 2026)</li>
+<li>Jim Hefferon, Linear Algebra (free open textbook), chapter on similarity and Jordan form. <a href="https://hefferon.net/linearalgebra/" rel="noopener noreferrer">hefferon.net/linearalgebra</a> (accessed 29 Nov 2026)</li>
+</ul>
+<p>Every matrix product, rank and power on this page was checked by exact rational arithmetic on 29 November 2026.</p>
+<p>Last reviewed: 29 November 2026.</p>
+
+<h2 id="faq">Common questions</h2>
+<section class="faq-item" id="q1">
+<h3>What is Jordan normal form in one sentence?</h3>
+<p>It is the simplest matrix similar to a given square matrix: block diagonal, each block having one eigenvalue repeated down its diagonal, 1s directly above the diagonal inside the block, and 0s everywhere else. A diagonal matrix is the special case where every block is 1 by 1.</p>
+</section>
+<section class="faq-item" id="q2">
+<h3>Does every matrix have a Jordan normal form?</h3>
+<p>Every square complex matrix does, and so does any real matrix whose characteristic polynomial splits into real linear factors. A real matrix with non-real eigenvalues, such as a rotation, needs complex numbers for its Jordan form. The form is unique up to the order of the blocks.</p>
+</section>
+<section class="faq-item" id="q3">
+<h3>How do I find the sizes of the Jordan blocks?</h3>
+<p>For each eigenvalue lambda, let N = A minus lambda I. The number of blocks for lambda is the dimension of the null space of N, which is n minus rank N. The number of blocks of size at least k is rank N^(k-1) minus rank N^k. Those rank differences fix every block size without finding any vectors.</p>
+</section>
+<section class="faq-item" id="q4">
+<h3>Is the matrix P in A = PJP^-1 unique?</h3>
+<p>No. J is unique up to block order, but P is not: any valid chain of generalized eigenvectors works, and scaling or recombining chains gives a different P with the same J. Always check a claimed answer by multiplying AP and PJ.</p>
+</section>
+<section class="faq-item" id="q5">
+<h3>How is Jordan form related to diagonalization?</h3>
+<p>A matrix is diagonalizable exactly when every Jordan block is 1 by 1, which happens exactly when each eigenvalue has as many independent eigenvectors as its algebraic multiplicity. Jordan form is what you get in the cases diagonalization cannot handle.</p>
+</section>
+
+<h2>Related reading</h2>
+<div class="card-grid" aria-label="Related reading at end">
+<article class="card">
+<img class="card-thumb" src="../images/change-of-basis-two-maps.webp" width="1280" height="720" alt="Two printed copies of the same coloured map at different angles on a table" loading="lazy" decoding="async">
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="change-of-basis">Change of basis explained</a></h3>
+<p>Why $P^{-1}AP$ is the same map in new coordinates.</p>
+</article>
+<article class="card">
+<img class="card-thumb" src="../images/diagonalization-brass-key-notebook.webp" width="1280" height="720" alt="A brass key resting on an open notebook with blank pages" loading="lazy" decoding="async">
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="diagonalization">Diagonalization explained</a></h3>
+<p>When $A = PDP^{-1}$ exists and how to check it.</p>
+</article>
+<article class="card">
+<img class="card-thumb" src="../images/basis-dimension-light-strands.webp" width="1280" height="720" alt="Glowing light strands suggesting coordinate directions" loading="lazy" decoding="async">
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="basis-and-dimension">Basis and dimension explained</a></h3>
+<p>Why a Jordan basis has exactly $n$ vectors.</p>
+</article>
+<article class="card">
+<img class="card-thumb" src="../images/rank-nullity-lecture-hall.webp" width="1280" height="720" alt="An empty lecture hall with rows of desks" loading="lazy" decoding="async">
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="rank-nullity-theorem">The rank nullity theorem</a></h3>
+<p>Null space dimension equals $n$ minus rank.</p>
+</article>
+</div>
+<ul>
+<li><a href="../topics/linear-algebra">Linear algebra topic map</a> and <a href="../pathways/linear-algebra-first-course">linear algebra first course</a></li>
+<li><a href="./">All explainers</a> and the <a href="../sources/">sources</a> page</li>
+</ul>
+</div>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<div>
+<a class="logo" href="../" style="color:#fff;text-decoration:none">Higher <span style="color:#a8b8d4">Math</span> Guide</a>
+<p style="margin:0.6rem 0 0;max-width:28rem">Higher mathematics, explained without the fog. A free learning resource.</p>
+</div>
+<div>
+<h2>Explore</h2>
+<ul>
+<li><a href="../topics/">Topics</a></li>
+<li><a href="../explainers/">Explainers</a></li>
+<li><a href="../glossary/">Glossary</a></li>
+<li><a href="../pathways/">Pathways</a></li>
+<li><a href="../calculators/">Calculators</a></li>
+<li><a href="../sources/">Sources</a></li>
+</ul>
+</div>
+<div>
+<h2>About</h2>
+<ul>
+<li><a href="../about/">About</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contact/">Contact</a></li>
+<li><a href="../disclaimer/">Disclaimer</a></li>
+<li><a href="../terms/">Terms</a></li>
+<li><a href="../privacy/">Privacy</a></li>
+<li><a href="../editorial/">Editorial policy</a></li>
+<li><a href="../image-policy/">Image policy</a></li>
+<li><a href="../contact/">Email</a></li>
+</ul>
+</div>
+<div class="footer-cta">
+<p>Questions, a correction, or a topic you want explained? This site is free and educational.</p>
+<a class="btn" href="../contact/">Write to Higher Math Guide</a>
+</div>
+<nav class="footer-legal" aria-label="Legal">
+<a href="../terms/">Terms</a>
+<a href="../disclaimer/">Disclaimer</a>
+<a href="../privacy/">Privacy</a>
+<a href="../image-policy/">Image policy</a>
+<a href="../contact/">Contact</a>
+<a href="../copyright/">Copyright</a>
+<a href="#cookie-settings" id="cookie-settings" class="js-cookie-settings">Cookie settings</a>
+</nav>
+</div>
+</footer>
+<script src="../js/main.js"></script>
+<script>
+/* hmg-consent-ui */
+(function () {
+  function banner() { return document.getElementById("hmg-consent"); }
+  function current() { return window.hmgConsent ? window.hmgConsent() : ""; }
+  function paint(box) {
+    var stored = current();
+    var buttons = box.querySelectorAll("button[data-consent]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-consent") === stored ? "true" : "false");
+    }
+  }
+  function links() { return document.querySelectorAll(".js-cookie-settings"); }
+  function syncLinks(open) {
+    var nodes = links();
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].setAttribute("aria-controls", "hmg-consent");
+      nodes[i].setAttribute("aria-expanded", open ? "true" : "false");
+    }
+  }
+  function show(moveFocus) {
+    var box = banner();
+    if (!box) return;
+    box.hidden = false;
+    paint(box);
+    syncLinks(true);
+    if (moveFocus) box.focus();
+  }
+  function hide() {
+    var box = banner();
+    if (!box) return;
+    box.hidden = true;
+    syncLinks(false);
+  }
+  function build() {
+    if (banner()) return;
+    var box = document.createElement("div");
+    box.id = "hmg-consent";
+    box.className = "consent-banner";
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", "Cookie choices");
+    box.tabIndex = -1;
+    box.hidden = true;
+    var text = document.createElement("p");
+    text.id = "hmg-consent-text";
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
+    var policy = document.createElement("a");
+    policy.href = "https://highermathguide.com/privacy/";
+    policy.textContent = "Read the privacy policy";
+    text.appendChild(policy);
+    text.appendChild(document.createTextNode("."));
+    var actions = document.createElement("div");
+    actions.className = "consent-actions";
+    [["Reject", "denied"], ["Accept", "granted"]].forEach(function (pair) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("data-consent", pair[1]);
+      btn.textContent = pair[0];
+      actions.appendChild(btn);
+    });
+    box.appendChild(text);
+    box.appendChild(actions);
+    box.addEventListener("click", function (event) {
+      var target = event.target;
+      if (!target || !target.getAttribute) return;
+      var value = target.getAttribute("data-consent");
+      if (value !== "granted" && value !== "denied") return;
+      if (window.hmgSetConsent) window.hmgSetConsent(value);
+      hide();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || box.hidden) return;
+      if (!current()) return;
+      hide();
+    });
+    var skip = document.querySelector(".skip-link");
+    if (skip && skip.parentNode) skip.parentNode.insertBefore(box, skip.nextSibling);
+    else document.body.appendChild(box);
+  }
+  function openSettings(event) {
+    if (event && event.preventDefault) event.preventDefault();
+    build();
+    show(true);
+  }
+  window.hmgOpenConsent = openSettings;
+  function boot() {
+    build();
+    var nodes = links();
+    for (var i = 0; i < nodes.length; i++) nodes[i].addEventListener("click", openSettings);
+    var stored = current();
+    if (!stored) show(false);
+    else if (location.hash === "#cookie-settings") show(true);
+    else syncLinks(false);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2a796980ec83472687c1d36c60177e23"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "$", right: "$", display: false},
+      {left: "\\(", right: "\\)", display: false}
+    ]});
+  }
+});
+</script>
+</body>
+</html>

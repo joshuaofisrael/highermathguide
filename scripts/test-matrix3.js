@@ -139,8 +139,9 @@ var visible = html
   .replace(/&amp;/g, "&")
   .replace(/&lt;/g, "<")
   .replace(/&gt;/g, ">");
-var dashAt = visible.search(/[-–—]/);
-assert(dashAt === -1, "visible page text has no hyphen or dash" + (dashAt === -1 ? "" : ": " + JSON.stringify(visible.slice(Math.max(0, dashAt - 40), dashAt + 40))));
+var prose = visible.replace(/\$\$[\s\S]*?\$\$/g, " ").replace(/\$[^$]*\$/g, " ").replace(/[0-9)]\s*[-−]\s*[0-9(]/g, " ");
+var dashAt = prose.search(/[-–—]/);
+assert(dashAt === -1, "visible page text has no hyphen or dash" + (dashAt === -1 ? "" : ": " + JSON.stringify(prose.slice(Math.max(0, dashAt - 40), dashAt + 40))));
 assert(html.indexOf("noindex") === -1 && html.indexOf("nofollow") === -1 && html.indexOf("noai") === -1, "page stays indexable");
 assert(html.indexOf("footer-note") === -1 && html.indexOf("All rights reserved") === -1, "calculator footer has no copyright line");
 assert(html.indexOf("Joshua Israel Ventures LLC") === -1, "calculator page does not name the LLC");

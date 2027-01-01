@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Multivariable and Vector Calculus, Higher Math Guide</title>
-<meta name="description" content="What multivariable calculus covers, and how it differs from vector calculus: partials, gradients, Jacobian matrices, and vector fields.">
-<link rel="canonical" href="https://highermathguide.com/topics/multivariable-vector-calculus.html">
+<title>Is Vector Calculus the Same as Multivariable Calculus? Higher Math Guide</title>
+<meta name="description" content="Vector calculus vs multivariable calculus: often one course, not one idea. Multivariable covers partials, gradients and Jacobians; vector calculus adds fields, divergence, curl and Stokes.">
+<link rel="canonical" href="https://highermathguide.com/topics/multivariable-vector-calculus">
 <meta name="theme-color" content="#2f4a7a">
-<meta property="og:title" content="Multivariable and Vector Calculus, Higher Math Guide">
-<meta property="og:description" content="What multivariable calculus covers, and how it differs from vector calculus: partials, gradients, Jacobian matrices, and vector fields.">
+<meta property="og:title" content="Is Vector Calculus the Same as Multivariable Calculus? Higher Math Guide">
+<meta property="og:description" content="Vector calculus vs multivariable calculus: often one course, not one idea. Multivariable covers partials, gradients and Jacobians; vector calculus adds fields, divergence, curl and Stokes.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://highermathguide.com/topics/multivariable-vector-calculus.html">
+<meta property="og:url" content="https://highermathguide.com/topics/multivariable-vector-calculus">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/hero-chalkboard.webp">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta property="og:image:alt" content="A chalkboard of handwritten vector calculus notes for the multivariable map.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Multivariable and Vector Calculus, Higher Math Guide">
-<meta name="twitter:description" content="What multivariable calculus covers, and how it differs from vector calculus: partials, gradients, Jacobian matrices, and vector fields.">
+<meta name="twitter:title" content="Is Vector Calculus the Same as Multivariable Calculus? Higher Math Guide">
+<meta name="twitter:description" content="Vector calculus vs multivariable calculus: often one course, not one idea. Multivariable covers partials, gradients and Jacobians; vector calculus adds fields, divergence, curl and Stokes.">
 <meta name="twitter:image" content="https://highermathguide.com/images/hero-chalkboard.webp">
 <meta name="twitter:image:alt" content="A chalkboard of handwritten vector calculus notes for the multivariable map.">
 <link rel="stylesheet" href="../css/styles.css">
@@ -31,8 +31,8 @@
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "Multivariable and Vector Calculus",
-  "description": "What multivariable calculus covers, and how it differs from vector calculus: partials, gradients, Jacobian matrices, and vector fields.",
-  "url": "https://highermathguide.com/topics/multivariable-vector-calculus.html",
+  "description": "Vector calculus vs multivariable calculus: often one course, not one idea. Multivariable covers partials, gradients and Jacobians; vector calculus adds fields, divergence, curl and Stokes.",
+  "url": "https://highermathguide.com/topics/multivariable-vector-calculus",
   "datePublished": "2026-09-11",
   "dateModified": "2026-11-17",
   "publisher": {
@@ -53,7 +53,7 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "name": "Multivariable calculus questions",
-  "url": "https://highermathguide.com/topics/multivariable-vector-calculus.html",
+  "url": "https://highermathguide.com/topics/multivariable-vector-calculus",
   "publisher": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -121,7 +121,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/topics/multivariable-vector-calculus.html#breadcrumb",
+  "@id": "https://highermathguide.com/topics/multivariable-vector-calculus#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -139,7 +139,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "Multivariable and vector calculus",
-      "item": "https://highermathguide.com/topics/multivariable-vector-calculus.html"
+      "item": "https://highermathguide.com/topics/multivariable-vector-calculus"
     }
   ]
 }
@@ -149,8 +149,8 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Multivariable and vector calculus",
-  "description": "What multivariable calculus covers, and how it differs from vector calculus: partials, gradients, Jacobian matrices, and vector fields.",
-  "url": "https://highermathguide.com/topics/multivariable-vector-calculus.html",
+  "description": "Vector calculus vs multivariable calculus: often one course, not one idea. Multivariable covers partials, gradients and Jacobians; vector calculus adds fields, divergence, curl and Stokes.",
+  "url": "https://highermathguide.com/topics/multivariable-vector-calculus",
   "author": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -184,7 +184,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -205,30 +204,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -265,14 +269,14 @@
 <figcaption>Vector calculus written out by hand, the territory of this map. <a class="src" href="../image-policy/">Source</a></figcaption>
 </figure>
 <div class="article-body">
-<div class="callout"><strong>Short answer.</strong> Vector calculus and multivariable calculus are often the same course, and they are not the same idea. Multivariable calculus studies functions of several inputs, including partial derivatives and gradients. Vector calculus organizes fields of arrows, including divergence, curl, and the theorems that move a derivative to the boundary. Estimate the scalar side on the <a href="../calculators/gradient-directional-derivative.html">gradient and directional derivative calculator</a>, and the field side on the <a href="../calculators/divergence-curl.html">divergence and curl calculator</a>.</div>
+<div class="callout"><strong>Short answer.</strong> Vector calculus and multivariable calculus are often the same course, and they are not the same idea. Multivariable calculus studies functions of several inputs, including partial derivatives and gradients. Vector calculus organizes fields of arrows, including divergence, curl, and the theorems that move a derivative to the boundary. Estimate the scalar side on the <a href="../calculators/gradient-directional-derivative">gradient and directional derivative calculator</a>, and the field side on the <a href="../calculators/divergence-curl">divergence and curl calculator</a>.</div>
 <p>Once a quantity depends on more than one input, single variable calculus is only the local tool. Height can depend on two map coordinates. Temperature in a room depends on three. A map can send a point in the plane to another point in the plane. Multivariable calculus extends derivatives and integrals to several inputs. Vector calculus organizes those ideas when the output, or the domain, lives in the plane or in space. This pillar answers whether the two names are the same subject, then maps who it helps, what the core pictures are, and which pages already on this site to open in order.</p>
 
 <h2 id="same">Are multivariable calculus and vector calculus the same?</h2>
 <p>They overlap heavily and are often taught in one course sequence, and departments use the names interchangeably for a third semester calculus course, which is why people ask whether vector calculus is the same as multivariable calculus. Multivariable calculus is the broader move from one input to several inputs: partial derivatives, multiple integrals, and constrained optimization. Vector calculus is the part that organizes fields, line integrals, surface integrals, divergence, curl, and Green's theorem, Stokes theorem, and the divergence theorem, when vectors live in the plane or in space.</p>
 <p>Treat the catalog title as a label, not as a wall. A multivariable syllabus often still includes the vector theorems, and a vector calculus syllabus often still teaches partial derivatives, because divergence and curl are built from them. A few schools split the material across two terms. The calendar changes. The ideas still lock together.</p>
-<div class="callout"><strong>Multivariable calculus.</strong> The main object is a number that depends on several inputs. A <a href="../glossary/#partial-derivative">partial derivative</a> lets one input move. The <a href="../glossary/#gradient">gradient</a> packs those rates into the direction of steepest increase. Estimate one on the <a href="../calculators/gradient-directional-derivative.html">gradient and directional derivative calculator</a>. When there are several outputs, the <a href="../glossary/#jacobian">Jacobian</a> is the matrix of all first partial derivatives, which is the story on <a href="../explainers/jacobian-matrices-plain-language.html">Jacobian matrices in plain language</a>. Constrained optimization, on <a href="../explainers/lagrange-multipliers-intuition.html">Lagrange multipliers intuition</a>, asks where two gradients are parallel.</div>
-<div class="callout"><strong>Vector calculus.</strong> The main object is a <a href="../glossary/#vector-field">vector field</a>, an arrow at each point. Divergence measures spreading. Curl measures circulation. <a href="../glossary/#stokes-theorem">Stokes theorem</a> equates circulation on a rim with the flux of the curl, and <a href="../explainers/stokes-theorem-intuition.html">Stokes theorem intuition</a> works that picture. The orderly preparation for both columns is the <a href="../pathways/linear-algebra-first-course.html">linear algebra first course</a>. After you set a problem up by hand, the <a href="../calculators/vector-ops.html">vector operations calculator</a> and the <a href="../calculators/matrix-2x2.html">2 by 2 matrix calculator</a> check the arithmetic.</div>
+<div class="callout"><strong>Multivariable calculus.</strong> The main object is a number that depends on several inputs. A <a href="../glossary/#partial-derivative">partial derivative</a> lets one input move. The <a href="../glossary/#gradient">gradient</a> packs those rates into the direction of steepest increase. Estimate one on the <a href="../calculators/gradient-directional-derivative">gradient and directional derivative calculator</a>. When there are several outputs, the <a href="../glossary/#jacobian">Jacobian</a> is the matrix of all first partial derivatives, which is the story on <a href="../explainers/jacobian-matrices-plain-language">Jacobian matrices in plain language</a>. Constrained optimization, on <a href="../explainers/lagrange-multipliers-intuition">Lagrange multipliers intuition</a>, asks where two gradients are parallel.</div>
+<div class="callout"><strong>Vector calculus.</strong> The main object is a <a href="../glossary/#vector-field">vector field</a>, an arrow at each point. Divergence measures spreading. Curl measures circulation. <a href="../glossary/#stokes-theorem">Stokes theorem</a> equates circulation on a rim with the flux of the curl, and <a href="../explainers/stokes-theorem-intuition">Stokes theorem intuition</a> works that picture. The orderly preparation for both columns is the <a href="../pathways/linear-algebra-first-course">linear algebra first course</a>. After you set a problem up by hand, the <a href="../calculators/vector-ops">vector operations calculator</a> and the <a href="../calculators/matrix-2x2">2 by 2 matrix calculator</a> check the arithmetic.</div>
 <p>The gradient is the bridge that makes the names feel interchangeable. It is a vector computed from a scalar function, so the technique is still multivariable calculus. The vector half starts when a field is given to you and you do not yet know that it is a gradient: line integrals, curl, and the theorems that move a derivative to the boundary.</p>
 
 <h2 id="weather">Temperature on a map, wind over the map</h2>
@@ -281,11 +285,11 @@
 <p>The pictures meet, and they are not the same question. The gradient of temperature is a field you built from a scalar. This wind is a field the map gave you directly, and it is not the gradient of any temperature. The test uses the matrix of partial derivatives of $\mathbf{F}$, the Jacobian developed below. The columns are $(0,1)$ and $(-1,0)$, so the matrix is $\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}$. When the mixed partial derivatives agree, the Jacobian of a gradient is symmetric. The entries off the main diagonal here are $-1$ and $1$, which are not equal, so the matrix is not symmetric. The wind circulates. It does not come from a scalar temperature. The practice section checks the magnitude, the dot product, and the determinant after you write them.</p>
 
 <h2 id="who">Who this pillar is for</h2>
-<p>Start here if a course in several variables is in front of you, or if partial derivative symbols have appeared and the pictures have not. You should already be able to differentiate and integrate in one variable, and to say what a derivative measures. If that sentence is shaky, repair it on <a href="calculus-foundations.html">calculus foundations</a> and <a href="../explainers/what-a-derivative-measures.html">what a derivative actually measures</a> before you add inputs.</p>
-<p>If matrices still feel like grids to grind, do the <a href="../pathways/linear-algebra-first-course.html">linear algebra first course</a> first. Gradients, Jacobians, and divergence are much shorter once a matrix is a geometric machine. This page assumes you want the map of ideas. The pathway is the ordered route through the linear algebra pages that make the later steps possible.</p>
+<p>Start here if a course in several variables is in front of you, or if partial derivative symbols have appeared and the pictures have not. You should already be able to differentiate and integrate in one variable, and to say what a derivative measures. If that sentence is shaky, repair it on <a href="calculus-foundations">calculus foundations</a> and <a href="../explainers/what-a-derivative-measures">what a derivative actually measures</a> before you add inputs.</p>
+<p>If matrices still feel like grids to grind, do the <a href="../pathways/linear-algebra-first-course">linear algebra first course</a> first. Gradients, Jacobians, and divergence are much shorter once a matrix is a geometric machine. This page assumes you want the map of ideas. The pathway is the ordered route through the linear algebra pages that make the later steps possible.</p>
 
 <h2 id="prereq">Prerequisites</h2>
-<p>You need single variable limits (the <a href="../explainers/epsilon-delta-intuition.html">epsilon delta definition</a>), derivatives, and a picture of the definite integral as signed accumulation. You need coordinates in the plane. Dot products help immediately: a positive dot product means a similar direction, zero means a right angle (or a zero vector), and a negative dot product means an obtuse angle.</p>
+<p>You need single variable limits (the <a href="../explainers/epsilon-delta-intuition">epsilon delta definition</a>), derivatives, and a picture of the definite integral as signed accumulation. You need coordinates in the plane. Dot products help immediately: a positive dot product means a similar direction, zero means a right angle (or a zero vector), and a negative dot product means an obtuse angle.</p>
 <p>Read <a href="../glossary/#partial-derivative">partial derivative</a>, <a href="../glossary/#gradient">gradient</a>, <a href="../glossary/#vector">vector</a>, and <a href="../glossary/#vector-field">vector field</a> when you want the short form of a word. OpenStax Calculus and MIT OpenCourseWare are on the <a href="../sources/">sources</a> page if you want a full development of line integrals and the big theorems. This pillar will not replace that book. It will tell you which idea to hold while you read it.</p>
 
 <h2 id="outcomes">What you should be able to do</h2>
@@ -295,7 +299,7 @@
 <li>Compute a partial derivative by holding the other inputs fixed, and say which input was allowed to move.</li>
 <li>Build a <a href="../glossary/#gradient">gradient</a> and say that it points toward steepest increase, perpendicular to a level curve.</li>
 <li>Write the linear approximation in several variables, and name a <a href="../glossary/#jacobian">Jacobian</a> as the matrix of that approximation when there are several outputs.</li>
-<li>Set up a constrained optimization as "gradients parallel," and know where to read the method: <a href="../explainers/lagrange-multipliers-intuition.html">Lagrange multipliers intuition</a>.</li>
+<li>Set up a constrained optimization as "gradients parallel," and know where to read the method: <a href="../explainers/lagrange-multipliers-intuition">Lagrange multipliers intuition</a>.</li>
 <li>Distinguish a scalar field, a vector field, divergence, and curl in words, and state what <a href="../glossary/#stokes-theorem">Stokes theorem</a> equates.</li>
 </ul>
 
@@ -306,46 +310,50 @@
 
 <h2 id="partials">Partial derivatives and the gradient</h2>
 <p>A partial derivative holds every variable but one fixed and differentiates with respect to the free one. For $z=f(x,y)$, the symbol $\partial f/\partial x$ asks how $z$ changes when $x$ moves and $y$ stays put. It is an ordinary derivative along a line parallel to the $x$ axis. The other partial derivative is the ordinary derivative along a line parallel to the $y$ axis.</p>
-<p>If the curve is given by an equation and you have not solved for one variable, you still want that slope. That is implicit differentiation. <a href="../explainers/implicit-differentiation-intuition.html">Implicit differentiation intuition</a> writes the chain rule for a single input. Partial derivatives are the same idea once more than one input can move.</p>
+<p>The limit, a polynomial worked from the difference quotient and again from the shortcut, and a one parameter chain rule checked by substituting first, are on <a href="../explainers/partial-derivatives-explained">partial derivatives, one input at a time</a>. Read that before the Jacobian if the curly d is still a new symbol. The gradient example on this page, $x^{2}y$ at $(1,2)$, is a different function from the one worked there, so the arithmetic does not repeat.</p>
+<p>If the curve is given by an equation and you have not solved for one variable, you still want that slope. That is implicit differentiation. <a href="../explainers/implicit-differentiation-intuition">Implicit differentiation intuition</a> writes the chain rule for a single input. Partial derivatives are the same idea once more than one input can move.</p>
 <p>The gradient $\nabla f$ packages the first partials into one vector. Under the usual Euclidean geometry it points in the direction of steepest increase, and its length is that steepest slope. Walking along a level curve keeps $f$ constant, so the gradient is perpendicular to the level curve. Walking with the gradient changes $f$ fastest.</p>
 <div class="callout"><strong>Picture.</strong> Let $f(x,y)=x^{2}y$. Then $\partial f/\partial x = 2xy$ and $\partial f/\partial y = x^{2}$. At $(1,2)$ the gradient is $(4,1)$. Moving a little in the direction of $(4,1)$ increases $f$ faster than moving the same distance in any other direction. Moving perpendicular to $(4,1)$ keeps $f$ nearly constant, which is the level curve idea in a single point.</div>
-<p>The <a href="../calculators/gradient-directional-derivative.html">gradient and directional derivative calculator</a> estimates the same objects with a central difference. For $f(x,y)=x^{2}+y^{2}$ at $(1,2)$, the gradient is $(2,4)$, the magnitude is $\sqrt{20}$, and the directional derivative in the direction $(3,4)$ is $4.4$. The algebra on this page is still the authority. The calculator labels its output as an approximation.</p>
+<p>The <a href="../calculators/gradient-directional-derivative">gradient and directional derivative calculator</a> estimates the same objects with a central difference. For $f(x,y)=x^{2}+y^{2}$ at $(1,2)$, the gradient is $(2,4)$, the magnitude is $\sqrt{20}$, and the directional derivative in the direction $(3,4)$ is $4.4$. The algebra on this page is still the authority. The calculator labels its output as an approximation.</p>
 
 <h2 id="linear">Linear approximation and the Jacobian</h2>
 <p>Near a point where the partial derivatives behave well, a scalar function looks like its tangent plane:</p>
 <p>$$f(\mathbf{x}) \approx f(\mathbf{a}) + \nabla f(\mathbf{a})\cdot(\mathbf{x}-\mathbf{a}).$$</p>
 <p>That is the several variable cousin of $f(a)+f'(a)(x-a)$. The dot product with the gradient is the whole first order correction.</p>
 <p>When the output is itself a vector, the derivative is a matrix. The <a href="../glossary/#jacobian">Jacobian</a> is the matrix of all first partial derivatives. Its columns say how the output moves when you nudge one input at a time. For a square map, the determinant of that matrix scales local area. A zero determinant means the approximation flattens area, so nearby outputs are squeezed onto a thinner set.</p>
-<p>Read <a href="../explainers/jacobian-matrices-plain-language.html">Jacobian matrices in plain language</a> for the full story. A small check you can do before that page: let $F(x,y)=(x+y,\, xy)$. At $(1,1)$ every partial derivative equals $1$, so the Jacobian is $\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}$. The determinant is $0$. The two columns are the same vector, so the linear approximation collapses the plane onto the line through $(1,1)$. Confirm the determinant on the <a href="../calculators/matrix-2x2.html">2 by 2 matrix calculator</a> after you have written the matrix yourself. That calculator multiplies and finds determinants. It does not compute partial derivatives. The <a href="../calculators/jacobian.html">Jacobian matrix calculator</a> does, for formulas in x, y, and z.</p>
+<p>Read <a href="../explainers/jacobian-matrices-plain-language">Jacobian matrices in plain language</a> for the full story. A small check you can do before that page: let $F(x,y)=(x+y,\, xy)$. At $(1,1)$ every partial derivative equals $1$, so the Jacobian is $\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}$. The determinant is $0$. The two columns are the same vector, so the linear approximation collapses the plane onto the line through $(1,1)$. Confirm the determinant on the <a href="../calculators/matrix-2x2">2 by 2 matrix calculator</a> after you have written the matrix yourself. That calculator multiplies and finds determinants. It does not compute partial derivatives. The <a href="../calculators/jacobian">Jacobian matrix calculator</a> does, for formulas in x, y, and z.</p>
 
 <h2 id="constrained">Constrained optimization</h2>
-<p>An unconstrained local maximum in the interior occurs where the gradient is the zero vector. A <a href="../glossary/#constraint">constraint</a> $g(x,y)=c$ leaves only the directions tangent to that curve. At a constrained max or min, $\nabla f$ is parallel to $\nabla g$, written $\nabla f = \lambda \nabla g$ when $\nabla g$ is not zero. The number $\lambda$ measures how the optimal value responds if you nudge the allowed level of $g$. Read <a href="../explainers/lagrange-multipliers-intuition.html">Lagrange multipliers intuition</a> once gradients are comfortable, with the <a href="../glossary/#lagrange-multiplier">Lagrange multiplier</a> glossary line.</p>
+<p>An unconstrained local maximum in the interior occurs where the gradient is the zero vector. A <a href="../glossary/#constraint">constraint</a> $g(x,y)=c$ leaves only the directions tangent to that curve. At a constrained max or min, $\nabla f$ is parallel to $\nabla g$, written $\nabla f = \lambda \nabla g$ when $\nabla g$ is not zero. The number $\lambda$ measures how the optimal value responds if you nudge the allowed level of $g$. Read <a href="../explainers/lagrange-multipliers-intuition">Lagrange multipliers intuition</a> once gradients are comfortable, with the <a href="../glossary/#lagrange-multiplier">Lagrange multiplier</a> glossary line.</p>
 <p>A geometry check, separate from the explainer's product example: the point on the line $x+y=1$ closest to the origin minimizes $f(x,y)=x^{2}+y^{2}$. Then $\nabla f=(2x,2y)$ and $\nabla g=(1,1)$ for $g=x+y$. Parallelism forces $x=y$, and the line forces $x=y=1/2$. The closest point is the place where the growing circle $x^{2}+y^{2}=r^{2}$ first touches the line, so the normals agree. That touch is the picture behind the algebra.</p>
 
 <h2 id="fields">Vector fields, divergence, curl, and Stokes</h2>
 <p>A <a href="../glossary/#vector-field">vector field</a> assigns a vector to each point: wind, fluid velocity, or a force. A scalar field assigns a number. Writing "grad," "div," and "curl" in words is often clearer than a page of $\nabla$ symbols while you learn.</p>
-<p>Divergence measures local expansion or compression. Curl measures local rotation. A line integral asks how much the field pushes along a path. A flux integral asks how much crosses a surface. <a href="../glossary/#stokes-theorem">Stokes theorem</a> equates circulation around the oriented boundary of a surface with the flux of the curl through the surface. Green's theorem is the flat special case. <a href="../explainers/stokes-theorem-intuition.html">Stokes theorem intuition</a> works one example and explains why a kinder surface with the same rim gives the same circulation. The closed surface counterpart is <a href="../explainers/divergence-theorem-intuition.html">the divergence theorem explained</a>, which equates outward flux through a closed surface with the triple integral of divergence over the solid it encloses.</p>
-<p>The <a href="../calculators/vector-ops.html">vector operations calculator</a> checks a dot product, a cross product, a magnitude, or a unit vector. A cross product's length is the area of the parallelogram the inputs span. That page does not compute a curl. For divergence and curl at a point, with each partial derivative shown and a picture of the arrows, use the <a href="../calculators/divergence-curl.html">divergence and curl calculator</a>.</p>
+<p>Divergence measures local expansion or compression. Curl measures local rotation. A line integral asks how much the field pushes along a path. A flux integral asks how much crosses a surface. <a href="../glossary/#stokes-theorem">Stokes theorem</a> equates circulation around the oriented boundary of a surface with the flux of the curl through the surface. Green's theorem is the flat special case. <a href="../explainers/stokes-theorem-intuition">Stokes theorem intuition</a> works one example and explains why a kinder surface with the same rim gives the same circulation. The closed surface counterpart is <a href="../explainers/divergence-theorem-intuition">the divergence theorem explained</a>, which equates outward flux through a closed surface with the triple integral of divergence over the solid it encloses.</p>
+<p>The <a href="../calculators/vector-ops">vector operations calculator</a> checks a dot product, a cross product, a magnitude, or a unit vector. A cross product's length is the area of the parallelogram the inputs span. That page does not compute a curl. For divergence and curl at a point, with each partial derivative shown and a picture of the arrows, use the <a href="../calculators/divergence-curl">divergence and curl calculator</a>.</p>
 
 <h2 id="order">Suggested learning order</h2>
 <p>The naming answer above is the first checkpoint. Work in this order after it. If a step uses a word you cannot define, stop and read the glossary line before the next explainer.</p>
 <ol>
-<li>If a derivative is still only a rule, refresh <a href="calculus-foundations.html">calculus foundations</a> and <a href="../explainers/what-a-derivative-measures.html">what a derivative measures</a>.</li>
-<li>If matrices are new, follow the <a href="../pathways/linear-algebra-first-course.html">linear algebra first course</a> through eigenvalues before the Jacobian.</li>
-<li>Glossary: <a href="../glossary/#partial-derivative">partial derivative</a> and <a href="../glossary/#gradient">gradient</a>. Compute $\nabla(x^{2}y)$ at $(1,2)$. You should get $(4,1)$. Then check $x^{2}+y^{2}$ at $(1,2)$ on the <a href="../calculators/gradient-directional-derivative.html">gradient and directional derivative calculator</a>.</li>
-<li><a href="../explainers/jacobian-matrices-plain-language.html">Jacobian matrices in plain language</a>. Write a 2 by 2 Jacobian, compare it on the <a href="../calculators/jacobian.html">Jacobian matrix calculator</a>, then check its determinant on the <a href="../calculators/matrix-2x2.html">matrix calculator</a>.</li>
-<li><a href="../explainers/lagrange-multipliers-intuition.html">Lagrange multipliers</a> with <a href="../glossary/#constraint">constraint</a>. Do the closest point on $x+y=1$ as a second check.</li>
-<li><a href="../glossary/#vector-field">Vector field</a>, then <a href="../explainers/stokes-theorem-intuition.html">Stokes theorem intuition</a>. State the theorem in one sentence before the worked circle.</li>
-<li><a href="../explainers/divergence-theorem-intuition.html">The divergence theorem explained</a>. The closed surface counterpart to Stokes theorem, with two worked examples checked by exact arithmetic.</li>
+<li>If a derivative is still only a rule, refresh <a href="calculus-foundations">calculus foundations</a> and <a href="../explainers/what-a-derivative-measures">what a derivative measures</a>.</li>
+<li>If matrices are new, follow the <a href="../pathways/linear-algebra-first-course">linear algebra first course</a> through eigenvalues before the Jacobian.</li>
+<li>Glossary: <a href="../glossary/#partial-derivative">partial derivative</a> and <a href="../glossary/#gradient">gradient</a>. Compute $\nabla(x^{2}y)$ at $(1,2)$. You should get $(4,1)$. Then check $x^{2}+y^{2}$ at $(1,2)$ on the <a href="../calculators/gradient-directional-derivative">gradient and directional derivative calculator</a>.</li>
+<li><a href="../explainers/jacobian-matrices-plain-language">Jacobian matrices in plain language</a>. Write a 2 by 2 Jacobian, compare it on the <a href="../calculators/jacobian">Jacobian matrix calculator</a>, then check its determinant on the <a href="../calculators/matrix-2x2">matrix calculator</a>.</li>
+<li><a href="../explainers/lagrange-multipliers-intuition">Lagrange multipliers</a> with <a href="../glossary/#constraint">constraint</a>. Do the closest point on $x+y=1$ as a second check.</li>
+<li><a href="../glossary/#vector-field">Vector field</a>, then <a href="../explainers/stokes-theorem-intuition">Stokes theorem intuition</a>. State the theorem in one sentence before the worked circle.</li>
+<li><a href="../explainers/line-integrals">What a line integral measures</a>. Scalar and vector line integrals, with checked examples, before Green or Stokes.</li>
+<li><a href="../explainers/greens-theorem-intuition">Green's theorem explained</a>. The flat case of Stokes and divergence, with the area trick.</li>
+<li><a href="../explainers/divergence-theorem-intuition">The divergence theorem explained</a>. The closed surface counterpart to Stokes theorem, with two worked examples checked by exact arithmetic.</li>
 <li>A full exercise set is on the <a href="../sources/">sources</a> page. This order is the cluster on this site.</li>
 </ol>
 
 <h2 id="practice">Checkpoints and practice habits</h2>
 <div class="callout"><strong>Practice habit.</strong> Every time you differentiate in several variables, write the sentence "I am letting this input move, and holding these inputs fixed." If you cannot name the frozen inputs, the partial derivative is not finished.</div>
-<p><strong>Gradient check.</strong> For $f(x,y)=x^{2}+y^{2}$, the gradient is $(2x,2y)$, which points straight away from the origin. Level curves are circles. The radius is perpendicular to the circle. That is the gradient picture on the simplest hill. At $(1,2)$ the gradient is $(2,4)$. The <a href="../calculators/gradient-directional-derivative.html">gradient and directional derivative calculator</a> should agree, and the directional derivative in the direction $(3,4)$ should be $4.4$.</p>
-<p><strong>Jacobian check.</strong> For $F(x,y)=(x+y,\, xy)$ at $(1,1)$, the Jacobian is $\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}$ and the determinant is $0$. Confirm the partials on the <a href="../calculators/jacobian.html">Jacobian matrix calculator</a>, then the determinant on the <a href="../calculators/matrix-2x2.html">matrix calculator</a> after the matrix is on your paper.</p>
-<p><strong>Dot product check.</strong> The vectors $(4,1)$ and $(1,-4)$ have dot product $4\cdot 1 + 1\cdot(-4) = 0$, so they are perpendicular. Use the <a href="../calculators/vector-ops.html">vector operations calculator</a> only to confirm the zero. A zero dot product is the algebraic form of "this direction stays on the level curve to first order."</p>
-<p><strong>Wind check.</strong> At $(1,0)$ the field $\mathbf{F}(x,y)=(-y,x)$ equals $(0,1)$. The magnitude is $1$. The dot product with $(1,0)$ is $0$, so the arrow is perpendicular to the radius and the air is circling. The Jacobian is $\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}$ and the determinant is $1$. Divergence is $0$ and the scalar curl is $2$. Confirm the magnitude and the dot product on the <a href="../calculators/vector-ops.html">vector operations calculator</a>, the determinant on the <a href="../calculators/matrix-2x2.html">2 by 2 matrix calculator</a>, and the divergence and curl on the <a href="../calculators/divergence-curl.html">divergence and curl calculator</a>, after the numbers are on your paper. Use the symmetry test from the weather section to decide whether the wind is a gradient.</p>
+<p><strong>Gradient check.</strong> For $f(x,y)=x^{2}+y^{2}$, the gradient is $(2x,2y)$, which points straight away from the origin. Level curves are circles. The radius is perpendicular to the circle. That is the gradient picture on the simplest hill. At $(1,2)$ the gradient is $(2,4)$. The <a href="../calculators/gradient-directional-derivative">gradient and directional derivative calculator</a> should agree, and the directional derivative in the direction $(3,4)$ should be $4.4$.</p>
+<p><strong>Jacobian check.</strong> For $F(x,y)=(x+y,\, xy)$ at $(1,1)$, the Jacobian is $\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}$ and the determinant is $0$. Confirm the partials on the <a href="../calculators/jacobian">Jacobian matrix calculator</a>, then the determinant on the <a href="../calculators/matrix-2x2">matrix calculator</a> after the matrix is on your paper.</p>
+<p><strong>Error check.</strong> A polar Jacobian that drops the factor $r$ is one item in <a href="../practice/spot-the-error/">find the first mathematical mistake</a>.</p>
+<p><strong>Dot product check.</strong> The vectors $(4,1)$ and $(1,-4)$ have dot product $4\cdot 1 + 1\cdot(-4) = 0$, so they are perpendicular. Use the <a href="../calculators/vector-ops">vector operations calculator</a> only to confirm the zero. A zero dot product is the algebraic form of "this direction stays on the level curve to first order."</p>
+<p><strong>Wind check.</strong> At $(1,0)$ the field $\mathbf{F}(x,y)=(-y,x)$ equals $(0,1)$. The magnitude is $1$. The dot product with $(1,0)$ is $0$, so the arrow is perpendicular to the radius and the air is circling. The Jacobian is $\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}$ and the determinant is $1$. Divergence is $0$ and the scalar curl is $2$. Confirm the magnitude and the dot product on the <a href="../calculators/vector-ops">vector operations calculator</a>, the determinant on the <a href="../calculators/matrix-2x2">2 by 2 matrix calculator</a>, and the divergence and curl on the <a href="../calculators/divergence-curl">divergence and curl calculator</a>, after the numbers are on your paper. Use the symmetry test from the weather section to decide whether the wind is a gradient.</p>
 
 <h2 id="understood">How to know you understood</h2>
 <ol>
@@ -353,19 +361,19 @@
 <li>From the weather picture, point to temperature as the scalar example and wind as the field example. Say which arrow you computed and which arrow the map already stored.</li>
 <li>For $T(x,y)=70+2x-y$, state the gradient $(2,-1)$ and say that it points toward hotter air.</li>
 <li>For $\mathbf{F}(x,y)=(-y,x)$, write the Jacobian $\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}$ and say why the entries off the main diagonal show that the wind is not a gradient.</li>
-<li>Name the next page for a Jacobian, for a constrained gradient, and for circulation: <a href="../explainers/jacobian-matrices-plain-language.html">Jacobian matrices in plain language</a>, <a href="../explainers/lagrange-multipliers-intuition.html">Lagrange multipliers intuition</a>, and <a href="../explainers/stokes-theorem-intuition.html">Stokes theorem intuition</a>.</li>
+<li>Name the next page for a Jacobian, for a constrained gradient, and for circulation: <a href="../explainers/jacobian-matrices-plain-language">Jacobian matrices in plain language</a>, <a href="../explainers/lagrange-multipliers-intuition">Lagrange multipliers intuition</a>, and <a href="../explainers/stokes-theorem-intuition">Stokes theorem intuition</a>.</li>
 </ol>
 
 <h2 id="pitfalls">Common pitfalls</h2>
 <div class="callout pitfall"><strong>Pitfall.</strong> A partial derivative is a derivative along one coordinate direction. If you forget which input was held fixed, the number can be right and the meaning wrong. The Jacobian determinant scales area for the linear approximation. Area and volume integrals still need their own setup.</div>
-<p>Lagrange multipliers find candidates. You still compare values, and you still watch places where $\nabla g$ vanishes. A sign error in Stokes theorem is usually an orientation error. <a href="../explainers/stokes-theorem-intuition.html">The Stokes explainer</a> treats that with care.</p>
+<p>Lagrange multipliers find candidates. You still compare values, and you still watch places where $\nabla g$ vanishes. A sign error in Stokes theorem is usually an orientation error. <a href="../explainers/stokes-theorem-intuition">The Stokes explainer</a> treats that with care.</p>
 <p>A naming pitfall sits beside those. A double integral of a scalar density is still the scalar side, even in the plane or in space. Flux of a field is the vector side. Calling every gradient a reason to skip the field theorems mixes the two names again.</p>
 
 <h2 id="next">Related reading</h2>
-<p>The algebra under this page is <a href="linear-algebra.html">linear algebra</a> and its <a href="../pathways/linear-algebra-first-course.html">first course pathway</a>. Single variable repair is <a href="calculus-foundations.html">calculus foundations</a>. Proof habits are <a href="real-analysis-proofs.html">real analysis</a>. Compare routes on the <a href="../pathways/">pathways hub</a>.</p>
+<p>The algebra under this page is <a href="linear-algebra">linear algebra</a> and its <a href="../pathways/linear-algebra-first-course">first course pathway</a>. Single variable repair is <a href="calculus-foundations">calculus foundations</a>. Proof habits are <a href="real-analysis-proofs">real analysis</a>. Compare routes on the <a href="../pathways/">pathways hub</a>.</p>
 <div class="cta-panel">
 <p>If derivative language is solid and matrices are the gap, open the linear algebra pathway. If both are solid, open the Jacobian explainer.</p>
-<a class="btn" href="../explainers/jacobian-matrices-plain-language.html">Read Jacobian matrices</a>
+<a class="btn" href="../explainers/jacobian-matrices-plain-language">Read Jacobian matrices</a>
 </div>
 <div class="callout warning"><strong>Disclaimer.</strong> Educational only. This page is not a course and not a substitute for a text. See the <a href="../disclaimer/">disclaimer</a>.</div>
 </div>
@@ -377,7 +385,7 @@
 </section>
 <section class="faq-item" id="linalg">
 <h2>Do I need linear algebra before this pillar?</h2>
-<p>You can meet partial derivatives with only single variable calculus. Gradients, Jacobians, and vector operations get much shorter if you already read a matrix as a geometric machine. The <a href="../pathways/linear-algebra-first-course.html">linear algebra first course</a> is the orderly way to get that picture. Do it before the <a href="../explainers/jacobian-matrices-plain-language.html">Jacobian explainer</a> if columns and determinants are still new.</p>
+<p>You can meet partial derivatives with only single variable calculus. Gradients, Jacobians, and vector operations get much shorter if you already read a matrix as a geometric machine. The <a href="../pathways/linear-algebra-first-course">linear algebra first course</a> is the orderly way to get that picture. Do it before the <a href="../explainers/jacobian-matrices-plain-language">Jacobian explainer</a> if columns and determinants are still new.</p>
 </section>
 <section class="faq-item" id="grad-jac">
 <h2>What is the difference between a gradient and a Jacobian?</h2>
@@ -385,30 +393,30 @@
 </section>
 <section class="faq-item" id="lagrange">
 <h2>When should I study Lagrange multipliers?</h2>
-<p>After you can compute a gradient and say that it is perpendicular to a level curve. Lagrange multipliers find candidates where the gradient of the objective is parallel to the gradient of the constraint. Read the <a href="../explainers/lagrange-multipliers-intuition.html">explainer</a> once those two sentences are easy, and use the glossary entries for <a href="../glossary/#gradient">gradient</a>, <a href="../glossary/#constraint">constraint</a>, and <a href="../glossary/#lagrange-multiplier">Lagrange multiplier</a>.</p>
+<p>After you can compute a gradient and say that it is perpendicular to a level curve. Lagrange multipliers find candidates where the gradient of the objective is parallel to the gradient of the constraint. Read the <a href="../explainers/lagrange-multipliers-intuition">explainer</a> once those two sentences are easy, and use the glossary entries for <a href="../glossary/#gradient">gradient</a>, <a href="../glossary/#constraint">constraint</a>, and <a href="../glossary/#lagrange-multiplier">Lagrange multiplier</a>.</p>
 </section>
 <section class="faq-item" id="stokes">
 <h2>Is Stokes theorem a different subject from single variable calculus?</h2>
-<p>It is the same idea of a fundamental theorem, moved to curves and surfaces. Circulation around the oriented boundary of a surface equals the flux of the curl through the surface. Green's theorem is the flat special case. Read the <a href="../explainers/stokes-theorem-intuition.html">Stokes explainer</a> after you can say what a line integral and a curl are asking.</p>
+<p>It is the same idea of a fundamental theorem, moved to curves and surfaces. Circulation around the oriented boundary of a surface equals the flux of the curl through the surface. Green's theorem is the flat special case. Read the <a href="../explainers/stokes-theorem-intuition">Stokes explainer</a> after you can say what a line integral and a curl are asking.</p>
 </section>
 <section class="faq-item" id="whichcalc">
 <h2>Which calculator on this site helps with several variables?</h2>
-<p>The <a href="../calculators/gradient-directional-derivative.html">gradient and directional derivative calculator</a> estimates partial derivatives, the gradient, and a directional derivative with central differences. The <a href="../calculators/jacobian.html">Jacobian matrix calculator</a> differentiates a formula and writes the determinant. The <a href="../calculators/divergence-curl.html">divergence and curl calculator</a> estimates divergence and curl for a field with two or three components, and it draws the arrows. The <a href="../calculators/vector-ops.html">vector operations calculator</a> checks a dot product, a cross product, a magnitude, or a unit vector. The <a href="../calculators/matrix-2x2.html">2 by 2 matrix calculator</a> checks a determinant or a product after you have written a Jacobian by hand. Predict the number, then compare.</p>
+<p>The <a href="../calculators/gradient-directional-derivative">gradient and directional derivative calculator</a> estimates partial derivatives, the gradient, and a directional derivative with central differences. The <a href="../calculators/jacobian">Jacobian matrix calculator</a> differentiates a formula and writes the determinant. The <a href="../calculators/divergence-curl">divergence and curl calculator</a> estimates divergence and curl for a field with two or three components, and it draws the arrows. The <a href="../calculators/vector-ops">vector operations calculator</a> checks a dot product, a cross product, a magnitude, or a unit vector. The <a href="../calculators/matrix-2x2">2 by 2 matrix calculator</a> checks a determinant or a product after you have written a Jacobian by hand. Predict the number, then compare.</p>
 </section>
 
 <div class="related"><h2>Related</h2><ul>
-<li><a href="calculus-foundations.html">Calculus foundations</a></li>
-<li><a href="linear-algebra.html">Linear algebra</a></li>
-<li><a href="../pathways/linear-algebra-first-course.html">Linear algebra first course</a></li>
-<li><a href="../explainers/jacobian-matrices-plain-language.html">Jacobian matrices in plain language</a></li>
-<li><a href="../explainers/lagrange-multipliers-intuition.html">Lagrange multipliers intuition</a></li>
-<li><a href="../explainers/stokes-theorem-intuition.html">Stokes theorem intuition</a></li>
-<li><a href="../explainers/divergence-theorem-intuition.html">The divergence theorem explained</a></li>
-<li><a href="../calculators/gradient-directional-derivative.html">Gradient and directional derivative calculator</a></li>
-<li><a href="../calculators/jacobian.html">Jacobian matrix calculator</a></li>
-<li><a href="../calculators/divergence-curl.html">Divergence and curl calculator</a></li>
-<li><a href="../calculators/vector-ops.html">Vector operations calculator</a></li>
-<li><a href="../calculators/matrix-2x2.html">2 by 2 matrix calculator</a></li>
+<li><a href="calculus-foundations">Calculus foundations</a></li>
+<li><a href="linear-algebra">Linear algebra</a></li>
+<li><a href="../pathways/linear-algebra-first-course">Linear algebra first course</a></li>
+<li><a href="../explainers/jacobian-matrices-plain-language">Jacobian matrices in plain language</a></li>
+<li><a href="../explainers/lagrange-multipliers-intuition">Lagrange multipliers intuition</a></li>
+<li><a href="../explainers/stokes-theorem-intuition">Stokes theorem intuition</a></li>
+<li><a href="../explainers/divergence-theorem-intuition">The divergence theorem explained</a></li>
+<li><a href="../calculators/gradient-directional-derivative">Gradient and directional derivative calculator</a></li>
+<li><a href="../calculators/jacobian">Jacobian matrix calculator</a></li>
+<li><a href="../calculators/divergence-curl">Divergence and curl calculator</a></li>
+<li><a href="../calculators/vector-ops">Vector operations calculator</a></li>
+<li><a href="../calculators/matrix-2x2">2 by 2 matrix calculator</a></li>
 <li><a href="../glossary/#gradient">Glossary: gradient</a></li>
 <li><a href="../glossary/#jacobian">Glossary: Jacobian</a></li>
 <li><a href="./">All topics</a></li>
@@ -416,6 +424,8 @@
 </article>
 </div>
 
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/topics/calculus-foundations"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten derivatives and integrals for the calculus foundations map." loading="lazy" decoding="async"><span>Calculus Foundations Topic Map, Higher Math Guide</span></a><a class="rr23c" href="/topics/linear-algebra"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard showing handwritten matrices and equations for the linear algebra map." loading="lazy" decoding="async"><span>Linear Algebra Topic Map, Higher Math Guide</span></a><a class="rr23c" href="/topics/real-analysis-proofs"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of careful handwritten mathematics for the analysis and proofs map." loading="lazy" decoding="async"><span>Real Analysis and Proofs Topic Map, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -509,7 +519,7 @@
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

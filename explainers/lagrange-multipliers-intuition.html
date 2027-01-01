@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lagrange Multipliers Intuition, Higher Math Guide</title>
 <meta name="description" content="Why Lagrange multipliers work, how a level set meets a constraint curve, and what that multiplier number is telling you.">
-<link rel="canonical" href="https://highermathguide.com/explainers/lagrange-multipliers-intuition.html">
+<link rel="canonical" href="https://highermathguide.com/explainers/lagrange-multipliers-intuition">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="Lagrange Multipliers Intuition, Higher Math Guide">
 <meta property="og:description" content="Why Lagrange multipliers work, how a level set meets a constraint curve, and what that multiplier number is telling you.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/lagrange-multipliers-intuition.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/lagrange-multipliers-intuition">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/hero-chalkboard.webp">
 <meta property="og:image:width" content="1280">
@@ -34,7 +34,7 @@
       "@type": "Article",
       "headline": "Lagrange Multipliers Intuition",
       "description": "Why Lagrange multipliers work, how a level set meets a constraint curve, and what that multiplier number is telling you.",
-      "url": "https://highermathguide.com/explainers/lagrange-multipliers-intuition.html",
+      "url": "https://highermathguide.com/explainers/lagrange-multipliers-intuition",
       "author": {
         "@type": "Organization",
         "@id": "https://highermathguide.com/#organization",
@@ -64,7 +64,7 @@
     },
     {
       "@type": "FAQPage",
-      "url": "https://highermathguide.com/explainers/lagrange-multipliers-intuition.html",
+      "url": "https://highermathguide.com/explainers/lagrange-multipliers-intuition",
       "publisher": {
         "@type": "Organization",
         "@id": "https://highermathguide.com/#organization",
@@ -126,7 +126,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/explainers/lagrange-multipliers-intuition.html#breadcrumb",
+  "@id": "https://highermathguide.com/explainers/lagrange-multipliers-intuition#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -144,7 +144,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "Lagrange multipliers intuition",
-      "item": "https://highermathguide.com/explainers/lagrange-multipliers-intuition.html"
+      "item": "https://highermathguide.com/explainers/lagrange-multipliers-intuition"
     }
   ]
 }
@@ -154,7 +154,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -175,30 +174,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -239,14 +243,14 @@
 <p>Unconstrained optimization hunts for places where the <a href="../glossary/#gradient">gradient</a> of an objective $f$ is zero. A <a href="../glossary/#constraint">constraint</a> $g(\mathbf{x})=c$ changes the hunt. You may only travel on the level set of $g$. The best value of $f$ on that set usually occurs where you can no longer climb $f$ without leaving the set. That is a tangency picture, not a new kind of calculus. The number that records the tangency is a <a href="../glossary/#lagrange-multiplier">Lagrange multiplier</a>.</p>
 <p>At a constrained local max or min, when $\nabla g$ is not zero, $\nabla f$ is parallel to $\nabla g$. So there is a number $\lambda$ with</p>
 <p>$$\nabla f=\lambda\nabla g, \qquad g=c.$$</p>
-<p>The vector equation says the two gradients line up. The scalar equation says you stayed on the constraint. Together they are usually $n+1$ equations in $n+1$ unknowns when $\mathbf{x}$ lives in $\mathbb{R}^n$. This page sits in the multivariable cluster of the <a href="./">explainer library</a>, after gradients. The topic map is <a href="../topics/multivariable-vector-calculus.html">multivariable and vector calculus</a>. The pathway that this site uses before that cluster is the <a href="../pathways/linear-algebra-first-course.html">linear algebra first course</a>, because a gradient is a vector and a Jacobian of two gradients is a matrix.</p>
+<p>The vector equation says the two gradients line up. The scalar equation says you stayed on the constraint. Together they are usually $n+1$ equations in $n+1$ unknowns when $\mathbf{x}$ lives in $\mathbb{R}^n$. This page sits in the multivariable cluster of the <a href="./">explainer library</a>, after gradients. The topic map is <a href="../topics/multivariable-vector-calculus">multivariable and vector calculus</a>. The pathway that this site uses before that cluster is the <a href="../pathways/linear-algebra-first-course">linear algebra first course</a>, because a gradient is a vector and a Jacobian of two gradients is a matrix.</p>
 
 <h2>Why parallelism is the right demand</h2>
 <p>On the constraint, allowed motions are tangent to $g=c$. Those tangent directions are exactly the directions orthogonal to $\nabla g$, provided $\nabla g\neq\mathbf{0}$. If $\nabla f$ still has a piece along an allowed tangent, you can slide a little and change $f$. At an interior optimum on the constraint, $\nabla f$ must have no tangent component left. The only remaining possibility is that $\nabla f$ is a multiple of $\nabla g$.</p>
 <p>Read the same fact with a dot product. Let $\mathbf{t}$ be any tangent vector to the constraint at the point. Then $\nabla g\cdot\mathbf{t}=0$. Parallelism says $\nabla f\cdot\mathbf{t}=0$ as well. The directional derivative of $f$ along every allowed direction is zero. That is the constrained version of "the derivative is zero," and it is weaker than $\nabla f=\mathbf{0}$. You are not required to be flat in the directions that the constraint forbids.</p>
-<p>You can estimate that slope on the <a href="../calculators/gradient-directional-derivative.html">gradient and directional derivative calculator</a>. Type the objective, the point, and a tangent to the constraint. At a candidate the directional derivative along that tangent should come out near zero, because the gradient of $f$ is parallel to the gradient of $g$ and the tangent is perpendicular to both.</p>
+<p>You can estimate that slope on the <a href="../calculators/gradient-directional-derivative">gradient and directional derivative calculator</a>. Type the objective, the point, and a tangent to the constraint. At a candidate the directional derivative along that tangent should come out near zero, because the gradient of $f$ is parallel to the gradient of $g$ and the tangent is perpendicular to both.</p>
 <p>Level sets of $f$ make the same point in a drawing. You want the highest or lowest contour of $f$ that still touches $g=c$. Two curves that touch and do not cross share a tangent line. Their normals, which are the gradients, therefore line up. If the contours crossed, you could step onto a better contour of $f$ while remaining on $g=c$. Crossing is a failure of optimality. Tangency is the picture of a candidate.</p>
-<p>This is the same geometry as on the <a href="../topics/multivariable-vector-calculus.html">multivariable pillar</a>. A gradient is normal to a level set. Lagrange adds one rule. At the optimum, the level set of $f$ and the level set of $g$ should be tangent to each other.</p>
+<p>This is the same geometry as on the <a href="../topics/multivariable-vector-calculus">multivariable pillar</a>. A gradient is normal to a level set. Lagrange adds one rule. At the optimum, the level set of $f$ and the level set of $g$ should be tangent to each other.</p>
 
 <h2>A line you can also do by substitution</h2>
 <p><span class="example-label">Example</span> Maximize $f(x,y)=xy$ on the line $x+y=1$. Set $g(x,y)=x+y$, so $c=1$. Then $\nabla f=\langle y,x\rangle$ and $\nabla g=\langle 1,1\rangle$. Parallelism says $y=\lambda$ and $x=\lambda$, so $x=y$. The constraint then gives $x=y=1/2$, and $f=1/4$. There is one candidate.</p>
@@ -271,9 +275,9 @@
 <div class="callout pitfall"><strong>Pitfall.</strong> Solving $\nabla f=\lambda\nabla g$ without $g=c$ finds a family of points that need not lie on the constraint. Always include the constraint equation. Also, $\lambda=0$ is allowed. It means $\nabla f=\mathbf{0}$ already, so an unconstrained critical point happens to lie on $g=c$. Dropping $\lambda=0$ because it "looks trivial" can drop the answer.</div>
 
 <h2>How this connects to derivatives you already know</h2>
-<p>If you can solve the constraint for $y=h(x)$, the problem becomes ordinary one variable calculus. <a href="implicit-differentiation-intuition.html">Implicit differentiation</a> is the engine when you need $h'(x)$ without a full formula for $h$. On the line example, $y=1-x$ is explicit, so implicit work is unnecessary. On the circle $x^2+y^2=1$, implicit differentiation gives $y'=-x/y$ when $y\neq 0$. The slope of $f(x,y)=xy$ along the curve is then an ordinary derivative of $x\,y(x)$. Lagrange is what you use when you would rather not solve, and when you want $\lambda$ as well as the point. Both methods, when they apply and the constraint is smooth, describe the same tangency.</p>
-<p>The two gradients are parallel exactly when the matrix with rows $\nabla f$ and $\nabla g$ has determinant zero. That determinant is a $2$ by $2$ Jacobian of the map $(f,g)$. See <a href="jacobian-matrices-plain-language.html">Jacobian matrices in plain language</a>. A zero determinant says the two gradient rows are dependent, which is the Lagrange condition in one line, still paired with $g=c$. It does not say which candidate wins.</p>
-<p>Partials are the entries of those gradients. If a single partial feels shaky, hold the other variable fixed and read <a href="../glossary/#partial-derivative">partial derivative</a> before you build $\nabla f$. The single variable meaning of a derivative, as a best local rate, is <a href="what-a-derivative-measures.html">what a derivative actually measures</a>. A multiplier is not that rate. It is the rate of the optimal value with respect to the constraint level.</p>
+<p>If you can solve the constraint for $y=h(x)$, the problem becomes ordinary one variable calculus. <a href="implicit-differentiation-intuition">Implicit differentiation</a> is the engine when you need $h'(x)$ without a full formula for $h$. On the line example, $y=1-x$ is explicit, so implicit work is unnecessary. On the circle $x^2+y^2=1$, implicit differentiation gives $y'=-x/y$ when $y\neq 0$. The slope of $f(x,y)=xy$ along the curve is then an ordinary derivative of $x\,y(x)$. Lagrange is what you use when you would rather not solve, and when you want $\lambda$ as well as the point. Both methods, when they apply and the constraint is smooth, describe the same tangency.</p>
+<p>The two gradients are parallel exactly when the matrix with rows $\nabla f$ and $\nabla g$ has determinant zero. That determinant is a $2$ by $2$ Jacobian of the map $(f,g)$. See <a href="jacobian-matrices-plain-language">Jacobian matrices in plain language</a>. A zero determinant says the two gradient rows are dependent, which is the Lagrange condition in one line, still paired with $g=c$. It does not say which candidate wins.</p>
+<p>Partials are the entries of those gradients. If a single partial feels shaky, hold the other variable fixed and read <a href="../glossary/#partial-derivative">partial derivative</a> before you build $\nabla f$. The single variable meaning of a derivative, as a best local rate, is <a href="what-a-derivative-measures">what a derivative actually measures</a>. A multiplier is not that rate. It is the rate of the optimal value with respect to the constraint level.</p>
 
 <h2>How to know you understood</h2>
 <ol>
@@ -286,13 +290,13 @@
 
 <h2>Check the geometry with the nearby tools</h2>
 <p>Nothing on this site solves a Lagrange system for you. That is deliberate. The algebra is the understanding. The calculators audit a vector fact you already set up.</p>
-<div class="callout"><strong>Try it.</strong> At $(1/2,1/2)$ on the line $x+y=1$, the gradient of $f$ is $\langle 1/2,1/2\rangle$ and an allowed tangent is $\langle 1,-1\rangle$. Their dot product is $0$. Open the <a href="../calculators/vector-ops.html">vector operations calculator</a> in two dimensions and confirm that dot product. Then put the two gradients $\langle 1/2,1/2\rangle$ and $\langle 1,1\rangle$ in as rows of a matrix on the <a href="../calculators/matrix-2x2.html">2 by 2 matrix calculator</a>. The determinant should be $0$, which is parallelism. On the unit circle at $(1/\sqrt{2},1/\sqrt{2})$, the same two checks work with $\nabla f=\langle 1/\sqrt{2},1/\sqrt{2}\rangle$ and a tangent $\langle -1,1\rangle$.</div>
-<p>If you only want a numerical slope after you have solved for $y$ explicitly, the <a href="../calculators/numerical-derivative.html">numerical derivative calculator</a> can audit that one variable function. It cannot see a constraint. Use it as a check of substitution, not as a search for $\lambda$.</p>
+<div class="callout"><strong>Try it.</strong> At $(1/2,1/2)$ on the line $x+y=1$, the gradient of $f$ is $\langle 1/2,1/2\rangle$ and an allowed tangent is $\langle 1,-1\rangle$. Their dot product is $0$. Open the <a href="../calculators/vector-ops">vector operations calculator</a> in two dimensions and confirm that dot product. Then put the two gradients $\langle 1/2,1/2\rangle$ and $\langle 1,1\rangle$ in as rows of a matrix on the <a href="../calculators/matrix-2x2">2 by 2 matrix calculator</a>. The determinant should be $0$, which is parallelism. On the unit circle at $(1/\sqrt{2},1/\sqrt{2})$, the same two checks work with $\nabla f=\langle 1/\sqrt{2},1/\sqrt{2}\rangle$ and a tangent $\langle -1,1\rangle$.</div>
+<p>If you only want a numerical slope after you have solved for $y$ explicitly, the <a href="../calculators/numerical-derivative">numerical derivative calculator</a> can audit that one variable function. It cannot see a constraint. Use it as a check of substitution, not as a search for $\lambda$.</p>
 <div class="cta-panel">
 <p>After you have a candidate, check that the objective gradient is perpendicular to an allowed tangent.</p>
-<a class="btn" href="../calculators/vector-ops.html">Open the vector operations calculator</a>
+<a class="btn" href="../calculators/vector-ops">Open the vector operations calculator</a>
 </div>
-<p>A normal shows up again when a surface has an oriented boundary. That is a different theorem. Read <a href="stokes-theorem-intuition.html">Stokes theorem intuition</a> only after line integrals and curl are already in your vocabulary. If you are still on a single variable path, stay with the <a href="../pathways/ap-calc-ab-bridge.html">AP Calculus AB bridge</a> and return to multipliers when gradients are ordinary.</p>
+<p>A normal shows up again when a surface has an oriented boundary. That is a different theorem. Read <a href="stokes-theorem-intuition">Stokes theorem intuition</a> only after line integrals and curl are already in your vocabulary. If you are still on a single variable path, stay with the <a href="../pathways/ap-calc-ab-bridge">AP Calculus AB bridge</a> and return to multipliers when gradients are ordinary.</p>
 
 <h2>Citations and further reading</h2>
 <ul class="source-list">
@@ -319,22 +323,22 @@
 </section>
 <section class="faq-item" id="substitute">
 <h2>When should I substitute instead of using a multiplier?</h2>
-<p>Substitute when the constraint solves cleanly for one variable. Then ordinary one variable calculus finishes the job, and <a href="implicit-differentiation-intuition.html">implicit differentiation</a> is the engine if you only need a slope. Use Lagrange when solving the constraint is messy, or when you want the sensitivity $\lambda$ as well as the point. On the unit circle, both routes are available, which makes it a good check.</p>
+<p>Substitute when the constraint solves cleanly for one variable. Then ordinary one variable calculus finishes the job, and <a href="implicit-differentiation-intuition">implicit differentiation</a> is the engine if you only need a slope. Use Lagrange when solving the constraint is messy, or when you want the sensitivity $\lambda$ as well as the point. On the unit circle, both routes are available, which makes it a good check.</p>
 </section>
 <section class="faq-item" id="which-tool">
 <h2>Which calculator should I use with this page?</h2>
-<p>There is no Lagrange solver here. Use the <a href="../calculators/gradient-directional-derivative.html">gradient and directional derivative calculator</a> to estimate both gradients and to check that the directional derivative along an allowed tangent is about zero. Use the <a href="../calculators/vector-ops.html">vector operations calculator</a> to check that $\nabla f$ is perpendicular to an allowed tangent. Use the <a href="../calculators/matrix-2x2.html">2 by 2 matrix calculator</a> to confirm that the matrix with rows $\nabla f$ and $\nabla g$ has determinant zero.</p>
+<p>There is no Lagrange solver here. Use the <a href="../calculators/gradient-directional-derivative">gradient and directional derivative calculator</a> to estimate both gradients and to check that the directional derivative along an allowed tangent is about zero. Use the <a href="../calculators/vector-ops">vector operations calculator</a> to check that $\nabla f$ is perpendicular to an allowed tangent. Use the <a href="../calculators/matrix-2x2">2 by 2 matrix calculator</a> to confirm that the matrix with rows $\nabla f$ and $\nabla g$ has determinant zero.</p>
 </section>
 
 <div class="related"><h2>Related</h2><ul>
-<li><a href="../calculators/gradient-directional-derivative.html">Gradient and directional derivative calculator</a></li>
-<li><a href="../calculators/vector-ops.html">Vector operations calculator</a></li>
-<li><a href="../calculators/matrix-2x2.html">2 by 2 matrix calculator</a></li>
-<li><a href="implicit-differentiation-intuition.html">Implicit differentiation intuition</a></li>
-<li><a href="jacobian-matrices-plain-language.html">Jacobian matrices in plain language</a></li>
-<li><a href="stokes-theorem-intuition.html">Stokes theorem intuition</a></li>
-<li><a href="../topics/multivariable-vector-calculus.html">Multivariable and vector calculus</a></li>
-<li><a href="../pathways/linear-algebra-first-course.html">Linear algebra first course</a></li>
+<li><a href="../calculators/gradient-directional-derivative">Gradient and directional derivative calculator</a></li>
+<li><a href="../calculators/vector-ops">Vector operations calculator</a></li>
+<li><a href="../calculators/matrix-2x2">2 by 2 matrix calculator</a></li>
+<li><a href="implicit-differentiation-intuition">Implicit differentiation intuition</a></li>
+<li><a href="jacobian-matrices-plain-language">Jacobian matrices in plain language</a></li>
+<li><a href="stokes-theorem-intuition">Stokes theorem intuition</a></li>
+<li><a href="../topics/multivariable-vector-calculus">Multivariable and vector calculus</a></li>
+<li><a href="../pathways/linear-algebra-first-course">Linear algebra first course</a></li>
 <li><a href="./">Explainer study library</a></li>
 <li><a href="../glossary/#lagrange-multiplier">Glossary: Lagrange multiplier</a></li>
 <li><a href="../glossary/#gradient">Glossary: gradient</a></li>
@@ -344,6 +348,8 @@
 </article>
 </div>
 
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/explainers/implicit-differentiation-intuition"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard covered with handwritten curves and calculus equations." loading="lazy" decoding="async"><span>Implicit Differentiation Intuition, Higher Math Guide</span></a><a class="rr23c" href="/explainers/stokes-theorem-intuition"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten vector calculus, including integrals and field notes." loading="lazy" decoding="async"><span>Stokes Theorem Intuition, Higher Math Guide</span></a><a class="rr23c" href="/explainers/jacobian-matrices-plain-language"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten matrices used to introduce the Jacobian." loading="lazy" decoding="async"><span>Jacobian Matrices in Plain Language, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -437,7 +443,7 @@
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

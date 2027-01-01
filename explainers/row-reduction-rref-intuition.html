@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Row Reduction and RREF Intuition, Higher Math Guide</title>
 <meta name="description" content="Row reduction in plain language: why row operations keep the same solutions, how to read RREF, and how to spot one, none or infinitely many solutions.">
-<link rel="canonical" href="https://highermathguide.com/explainers/row-reduction-rref-intuition.html">
+<link rel="canonical" href="https://highermathguide.com/explainers/row-reduction-rref-intuition">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="Row Reduction and RREF Intuition, Higher Math Guide">
 <meta property="og:description" content="Row reduction in plain language: why row operations keep the same solutions, how to read RREF, and how to spot one, none or infinitely many solutions.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/row-reduction-rref-intuition.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/row-reduction-rref-intuition">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/hero-chalkboard.webp">
 <meta property="og:image:width" content="1280">
@@ -34,7 +34,7 @@
       "@type": "Article",
       "headline": "Row reduction and RREF intuition",
       "description": "Row reduction in plain language: why row operations keep the same solutions, how to read RREF, and how to spot one, none or infinitely many solutions.",
-      "url": "https://highermathguide.com/explainers/row-reduction-rref-intuition.html",
+      "url": "https://highermathguide.com/explainers/row-reduction-rref-intuition",
       "author": {
         "@type": "Organization",
         "@id": "https://highermathguide.com/#organization",
@@ -64,7 +64,7 @@
     },
     {
       "@type": "FAQPage",
-      "url": "https://highermathguide.com/explainers/row-reduction-rref-intuition.html",
+      "url": "https://highermathguide.com/explainers/row-reduction-rref-intuition",
       "publisher": {
         "@type": "Organization",
         "@id": "https://highermathguide.com/#organization",
@@ -126,7 +126,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/explainers/row-reduction-rref-intuition.html#breadcrumb",
+  "@id": "https://highermathguide.com/explainers/row-reduction-rref-intuition#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -144,7 +144,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "Row reduction and RREF intuition",
-      "item": "https://highermathguide.com/explainers/row-reduction-rref-intuition.html"
+      "item": "https://highermathguide.com/explainers/row-reduction-rref-intuition"
     }
   ]
 }
@@ -154,7 +154,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -175,30 +174,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -232,11 +236,11 @@
 <p class="edu-note">Educational tool; results are estimates for learning, verify with your textbook or instructor.</p>
 <figure class="article-figure">
 <img src="../images/hero-chalkboard.webp" srcset="../images/hero-chalkboard-800.webp 800w, ../images/hero-chalkboard.webp 1280w" sizes="(max-width: 760px) 100vw, 720px" width="1280" height="720" alt="A chalkboard with handwritten matrices and linear algebra notes." class="crop-2" loading="lazy" decoding="async">
-<figcaption>Matrices written out by hand, before the row operations start. <small>AI-generated image</small> <a class="src" href="../image-policy/">Source</a></figcaption>
+<figcaption>Matrices written out by hand, before the row operations start. <a class="src" href="../image-policy/">Source</a></figcaption>
 </figure>
 <div class="article-body">
 <p>Row reduction is a bookkeeping method for solving a system of linear equations. You write the system as an augmented matrix, then use three safe moves until the matrix is in reduced row echelon form, or RREF. In that form the answer can be read off directly: one solution, no solution, or infinitely many.</p>
-<p>The idea is the same elimination you met in school algebra. The matrix just drops the letters so you can see the pattern. Zoom out on the <a href="../topics/linear-algebra.html">linear algebra</a> pillar, follow the <a href="../pathways/linear-algebra-first-course.html">linear algebra first course</a>, and check each example below on the <a href="../calculators/rref.html">RREF calculator</a>.</p>
+<p>The idea is the same elimination you met in school algebra. The matrix just drops the letters so you can see the pattern. Zoom out on the <a href="../topics/linear-algebra">linear algebra</a> pillar, follow the <a href="../pathways/linear-algebra-first-course">linear algebra first course</a>, and check each example below on the <a href="../calculators/rref">RREF calculator</a>.</p>
 
 <h2>The three safe moves</h2>
 <ol>
@@ -265,7 +269,7 @@
 <p>Take $x+y=2$ and $2x+2y=4$. The same move turns row 2 into all zeros, which says $0=0$ and adds nothing. Only one pivot remains, in the $x$ column, so $y$ is a free variable. Write $y=t$ and $x=2-t$ for any number $t$. Both equations describe the same line.</p>
 
 <h2>Pivots, rank and free variables</h2>
-<p>The number of pivots is the rank of the matrix. For a consistent system with $n$ unknowns, the number of free variables is $n$ minus the rank. A square coefficient matrix whose RREF is the identity has full rank, so the system has exactly one solution for every right hand side. That same matrix is invertible and has a nonzero determinant, which links row reduction to the <a href="../calculators/matrix-3x3.html">3 by 3 matrix calculator</a> and to <a href="eigenvalues-plain-language.html">eigenvalues in plain language</a>.</p>
+<p>The number of pivots is the rank of the matrix. For a consistent system with $n$ unknowns, the number of free variables is $n$ minus the rank. A square coefficient matrix whose RREF is the identity has full rank, so the system has exactly one solution for every right hand side. That same matrix is invertible and has a nonzero determinant, which links row reduction to the <a href="../calculators/matrix-3x3">3 by 3 matrix calculator</a> and to <a href="eigenvalues-plain-language">eigenvalues in plain language</a>.</p>
 
 <h2>Common mistakes</h2>
 <ul>
@@ -276,10 +280,10 @@
 </ul>
 
 <h2>Try it with practice tools</h2>
-<div class="callout"><strong>Try it.</strong> Enter the first example into the <a href="../calculators/rref.html">RREF calculator</a> and compare its steps with yours. Then change the 6 to a value that makes the rows proportional and watch a pivot disappear. For factoring the same matrix into triangular pieces, try the <a href="../calculators/lu-decomposition.html">LU decomposition calculator</a>. A calculator check is not a proof; substitute your answer back into the original equations.</div>
+<div class="callout"><strong>Try it.</strong> Enter the first example into the <a href="../calculators/rref">RREF calculator</a> and compare its steps with yours. Then change the 6 to a value that makes the rows proportional and watch a pivot disappear. For factoring the same matrix into triangular pieces, try the <a href="../calculators/lu-decomposition">LU decomposition calculator</a>. A calculator check is not a proof; substitute your answer back into the original equations.</div>
 <div class="cta-panel">
 <p>Row reduce any matrix with exact fractions and every step shown.</p>
-<a class="btn" href="../calculators/rref.html">Open the RREF calculator</a>
+<a class="btn" href="../calculators/rref">Open the RREF calculator</a>
 </div>
 
 <h2>Citations and further reading</h2>
@@ -315,19 +319,21 @@
 </section>
 
 <div class="related"><h2>Related tools and explainers</h2><ul>
-<li><a href="../calculators/rref.html">RREF calculator</a></li>
-<li><a href="../calculators/matrix-2x2.html">2 by 2 matrix calculator</a></li>
-<li><a href="../calculators/matrix-3x3.html">3 by 3 matrix calculator</a></li>
-<li><a href="../calculators/lu-decomposition.html">LU decomposition calculator</a></li>
-<li><a href="../calculators/gram-schmidt.html">Gram Schmidt calculator</a></li>
-<li><a href="eigenvalues-plain-language.html">Eigenvalues in plain language</a></li>
-<li><a href="../topics/linear-algebra.html">Linear algebra</a></li>
-<li><a href="../pathways/linear-algebra-first-course.html">Linear algebra first course</a></li>
+<li><a href="../calculators/rref">RREF calculator</a></li>
+<li><a href="../calculators/matrix-2x2">2 by 2 matrix calculator</a></li>
+<li><a href="../calculators/matrix-3x3">3 by 3 matrix calculator</a></li>
+<li><a href="../calculators/lu-decomposition">LU decomposition calculator</a></li>
+<li><a href="../calculators/gram-schmidt">Gram Schmidt calculator</a></li>
+<li><a href="eigenvalues-plain-language">Eigenvalues in plain language</a></li>
+<li><a href="../topics/linear-algebra">Linear algebra</a></li>
+<li><a href="../pathways/linear-algebra-first-course">Linear algebra first course</a></li>
 <li><a href="./">Explainer study library</a></li>
 </ul></div>
 </article>
 </div>
 
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/explainers/eigenvalues-plain-language"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard with handwritten matrices and linear algebra notes." loading="lazy" decoding="async"><span>Eigenvalues in Plain Language, Higher Math Guide</span></a><a class="rr23c" href="/calculators/rref"><img src="/images/calculators.webp" width="320" height="180" alt="A notebook of rows and a calculator on a wooden desk." loading="lazy" decoding="async"><span>RREF Calculator with Steps, Higher Math Guide</span></a><a class="rr23c" href="/explainers/central-limit-theorem-intuition"><img src="/images/central-limit-theorem-coins.webp" width="320" height="180" alt="A small pile of blank silver coins scattered on black velvet" loading="lazy" decoding="async"><span>The Central Limit Theorem Explained with Intuition: Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -421,7 +427,7 @@
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

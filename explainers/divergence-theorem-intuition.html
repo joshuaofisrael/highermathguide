@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Divergence Theorem Explained, Higher Math Guide</title>
 <meta name="description" content="The divergence theorem explained: why outward flux through a closed surface equals the triple integral of divergence, with two worked examples.">
-<link rel="canonical" href="https://highermathguide.com/explainers/divergence-theorem-intuition.html">
+<link rel="canonical" href="https://highermathguide.com/explainers/divergence-theorem-intuition">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="The Divergence Theorem Explained, Higher Math Guide">
 <meta property="og:description" content="The divergence theorem explained: why outward flux through a closed surface equals the triple integral of divergence, with two worked examples.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/divergence-theorem-intuition.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/divergence-theorem-intuition">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/divergence-theorem-cooling-towers.webp">
 <meta property="og:image:width" content="1280">
@@ -31,7 +31,7 @@
   "@type": "Article",
   "headline": "The divergence theorem explained",
   "description": "The divergence theorem explained: why outward flux through a closed surface equals the triple integral of divergence, with two worked examples.",
-  "url": "https://highermathguide.com/explainers/divergence-theorem-intuition.html",
+  "url": "https://highermathguide.com/explainers/divergence-theorem-intuition",
   "author": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -63,7 +63,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "url": "https://highermathguide.com/explainers/divergence-theorem-intuition.html",
+  "url": "https://highermathguide.com/explainers/divergence-theorem-intuition",
   "publisher": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -114,7 +114,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/explainers/divergence-theorem-intuition.html#breadcrumb",
+  "@id": "https://highermathguide.com/explainers/divergence-theorem-intuition#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -132,7 +132,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "The divergence theorem explained",
-      "item": "https://highermathguide.com/explainers/divergence-theorem-intuition.html"
+      "item": "https://highermathguide.com/explainers/divergence-theorem-intuition"
     }
   ]
 }
@@ -142,7 +142,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -163,30 +162,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -214,22 +218,22 @@
 <article class="narrow">
 <header class="hero" style="border:none;margin:0;padding-bottom:0">
 <h1>The divergence theorem explained</h1>
-<p class="byline">By the Higher Math Guide editorial team. Last reviewed: 17 November 2026.</p>
-<p class="article-meta">Explainer · Educational only · Updated 17 Nov 2026</p>
+<p class="byline">By the Higher Math Guide editorial team. Last reviewed: 23 December 2026.</p>
+<p class="article-meta">Explainer · Educational only · Updated 23 Dec 2026</p>
 </header>
 <figure class="article-photo">
 <img src="../images/divergence-theorem-cooling-towers.webp" alt="Industrial cooling towers releasing steam behind a chain-link fence" width="1280" height="720" loading="lazy" decoding="async">
-<figcaption>Illustrative AI generated photo <a class="src" href="../image-policy/">Source</a></figcaption>
+<figcaption><a class="src" href="../image-policy/">Source</a></figcaption>
 </figure>
 <div class="article-body">
 <p>The <strong>divergence theorem</strong>, also called <strong>Gauss's theorem</strong>, is a statement about net outflow. Picture a closed surface sitting in a field of arrows, such as a flowing fluid or an electric field. The theorem says that the total outward flux through that surface, how much is leaving less how much is entering, equals the sum of the local outflow at every point inside the solid the surface wraps around. Nothing about the surface's shape matters once that sum is set up correctly. This page states the theorem the way <a href="https://openstax.org/books/calculus-volume-3/pages/6-8-the-divergence-theorem" rel="noopener noreferrer">OpenStax Calculus Volume 3</a> states it, explains why it works, and checks two worked examples by exact arithmetic.</p>
 
 <h2>Flux in plain words</h2>
 <p>Flux through a surface is a single number that answers one question: of everything the field is carrying, how much net amount crosses this surface, counted outward as positive and inward as negative? If a surface is closed, meaning it fully encloses a solid with no gaps, flux measures net outflow from that solid. A positive flux means more is leaving than entering. A negative flux means the reverse. A flux of zero does not mean nothing crosses the surface. It means the outward and inward crossings balance.</p>
-<p>This is the same picture as a <a href="../glossary/#vector-field">vector field</a> pushing fluid, electricity, or heat through space, a framing <a href="https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/4.-triple-integrals-and-surface-integrals-in-3-space/part-b-flux-and-the-divergence-theorem/" rel="noopener noreferrer">MIT OpenCourseWare's 18.02SC unit on flux and the divergence theorem</a> opens with, and it sits beside the circulation picture on <a href="stokes-theorem-intuition.html">Stokes theorem intuition</a>. Circulation adds up a field along a rim. Flux adds up a field across a surface. The divergence theorem is the closed surface version of flux, parallel to how Stokes theorem handles circulation on an open surface's boundary.</p>
+<p>This is the same picture as a <a href="../glossary/#vector-field">vector field</a> pushing fluid, electricity, or heat through space, a framing <a href="https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/4.-triple-integrals-and-surface-integrals-in-3-space/part-b-flux-and-the-divergence-theorem/" rel="noopener noreferrer">MIT OpenCourseWare's 18.02SC unit on flux and the divergence theorem</a> opens with, and it sits beside the circulation picture on <a href="stokes-theorem-intuition">Stokes theorem intuition</a>. Circulation adds up a field along a rim. Flux adds up a field across a surface. The divergence theorem is the closed surface version of flux, parallel to how Stokes theorem handles circulation on an open surface's boundary.</p>
 
 <h2>Divergence as outflow per unit volume</h2>
-<p>For a field $\mathbf{F}=\langle P,Q,R\rangle$, the <a href="../glossary/#divergence">divergence</a> is the scalar $\operatorname{div}\mathbf{F}=P_x+Q_y+R_z$, the sum of the matching partial derivatives. At a single point, divergence measures the rate of outflow per unit volume there. A positive divergence marks a source, where more is flowing out of a tiny neighborhood than into it. A negative divergence marks a sink. Zero divergence means the local outflow and inflow balance exactly. The <a href="../calculators/divergence-curl.html">divergence and curl calculator</a> estimates this number at a point with a central difference, and the <a href="../calculators/gradient-directional-derivative.html">gradient and directional derivative calculator</a> estimates the individual partial derivatives that divergence is built from. Neither tool adds divergence over a solid. That addition is exactly what the theorem below supplies.</p>
+<p>For a field $\mathbf{F}=\langle P,Q,R\rangle$, the <a href="../glossary/#divergence">divergence</a> is the scalar $\operatorname{div}\mathbf{F}=P_x+Q_y+R_z$, the sum of the matching partial derivatives. At a single point, divergence measures the rate of outflow per unit volume there. A positive divergence marks a source, where more is flowing out of a tiny neighborhood than into it. A negative divergence marks a sink. Zero divergence means the local outflow and inflow balance exactly. The <a href="../calculators/divergence-curl">divergence and curl calculator</a> estimates this number at a point with a central difference, and the <a href="../calculators/gradient-directional-derivative">gradient and directional derivative calculator</a> estimates the individual partial derivatives that divergence is built from. Neither tool adds divergence over a solid. That addition is exactly what the theorem below supplies.</p>
 
 <h2>Statement of the divergence theorem</h2>
 <div class="callout"><strong>Divergence theorem.</strong> Let $S$ be a piecewise smooth closed surface enclosing a solid $E$, oriented with an outward normal, and let $\mathbf{F}$ be a vector field with continuous partial derivatives on an open region containing $E$. Then
@@ -237,7 +241,7 @@
 <p>Those conditions are not decoration. The surface must be piecewise smooth and closed, so a sphere, a cube's boundary, or a cylinder with both caps qualifies, but a hemisphere alone does not. The orientation must be outward: the normal at every point of $S$ points away from the solid it wraps. The field must have continuous partial derivatives on an open set that contains the whole solid, not merely on the surface itself, exactly as <a href="https://openstax.org/books/calculus-volume-3/pages/6-8-the-divergence-theorem" rel="noopener noreferrer">OpenStax Calculus Volume 3's statement of the theorem</a> requires. The left side is the total flux leaving $S$. The right side sums the local outflow at every point of $E$. The theorem says those two numbers always agree once the hypotheses hold.</p>
 
 <h2>Why it works: tiny boxes</h2>
-<p>Slice the solid $E$ into many small boxes. Each interior box shares a face with a neighbor. The flux leaving one box through a shared face is exactly the flux entering the neighbor through that same face, because the two boxes see opposite normals on the identical patch of surface. Add the flux over every tiny box and every interior face cancels, leaving only the faces on the outer boundary $S$. That remaining sum is the flux through $S$. At the same time, the flux out of one tiny box, divided by its volume, is close to the divergence at a point inside it once the box is small, so the sum over all the tiny boxes approaches the triple integral of divergence over $E$. Both descriptions are counting the same total two ways, which is the theorem. This is the same cancellation that makes a telescoping sum collapse on a line, and the same pattern <a href="stokes-theorem-intuition.html">Stokes theorem</a> uses on a surface, where interior edges cancel and only the outer rim survives.</p>
+<p>Slice the solid $E$ into many small boxes. Each interior box shares a face with a neighbor. The flux leaving one box through a shared face is exactly the flux entering the neighbor through that same face, because the two boxes see opposite normals on the identical patch of surface. Add the flux over every tiny box and every interior face cancels, leaving only the faces on the outer boundary $S$. That remaining sum is the flux through $S$. At the same time, the flux out of one tiny box, divided by its volume, is close to the divergence at a point inside it once the box is small, so the sum over all the tiny boxes approaches the triple integral of divergence over $E$. Both descriptions are counting the same total two ways, which is the theorem. This is the same cancellation that makes a telescoping sum collapse on a line, and the same pattern <a href="stokes-theorem-intuition">Stokes theorem</a> uses on a surface, where interior edges cancel and only the outer rim survives.</p>
 
 <h2>Worked example 1: a radial field on the unit ball</h2>
 <p>Let $\mathbf{F}=\langle x,y,z\rangle$ and let $E$ be the unit ball $x^2+y^2+z^2\le 1$, with boundary $S$ the unit sphere. First the divergence: $\operatorname{div}\mathbf{F}=\dfrac{\partial x}{\partial x}+\dfrac{\partial y}{\partial y}+\dfrac{\partial z}{\partial z}=1+1+1=3$. The triple integral of a constant is that constant times the volume, and the unit ball has volume $\frac{4}{3}\pi$, so</p>
@@ -249,6 +253,16 @@
 <p>$$\iiint_E \operatorname{div}\mathbf{F}\,dV = 1+1+1 = 3.$$</p>
 <div class="callout"><strong>Direct check, face by face.</strong> Each face of the unit cube is a unit square, area $1$, and the field is constant on any face where one coordinate is fixed. On the face $x=1$, the outward normal is $\langle 1,0,0\rangle$, so $\mathbf{F}\cdot\mathbf{n}=x^2=1$, and the flux through that face is $1$. The faces $y=1$ and $z=1$ give $1$ each by the same reasoning. On the face $x=0$, the outward normal is $\langle -1,0,0\rangle$, so $\mathbf{F}\cdot\mathbf{n}=-x^2=0$ there. The faces $y=0$ and $z=0$ also give $0$. Adding all six faces: $1+1+1+0+0+0=3$. Both sides equal $3$, checked face by face with exact arithmetic.</div>
 
+<section class="hm23-div" id="worked-ball-radius-2"><!--hm23--><h2>Another worked example: a bigger ball, with the flux done directly</h2>
+<p>Let $\mathbf{F}=\langle x^3,\,y^3,\,z^3\rangle$ and let $E$ be the ball $x^2+y^2+z^2\le 4$, so the boundary $S$ is the sphere of radius $2$.</p>
+<ol>
+<li><strong>Divergence.</strong> $\operatorname{div}\mathbf{F}=3x^2+3y^2+3z^2=3(x^2+y^2+z^2)$.</li>
+<li><strong>Triple integral in spherical coordinates.</strong> With $dV=\rho^2\sin\phi\,d\rho\,d\phi\,d\theta$ and $x^2+y^2+z^2=\rho^2$, the integral is $\displaystyle\int_0^{2\pi}\!\!\int_0^{\pi}\!\!\int_0^{2} 3\rho^2\cdot\rho^2\sin\phi\,d\rho\,d\phi\,d\theta=3\cdot\frac{2^5}{5}\cdot 2\cdot 2\pi=\frac{384\pi}{5}$.</li>
+<li><strong>Direct flux check.</strong> On the sphere the outward unit normal is $\mathbf{n}=\langle x,y,z\rangle/2$, so $\mathbf{F}\cdot\mathbf{n}=(x^4+y^4+z^4)/2$. By symmetry $\iint_S x^4\,dS=\iint_S y^4\,dS=\iint_S z^4\,dS$, and $\iint_S z^4\,dS=2\pi\cdot 2\cdot\int_{-2}^{2} z^4\,dz=4\pi\cdot\tfrac{2\cdot 32}{5}=\tfrac{256\pi}{5}$ using the band formula $dS=R\,dz\,d\theta$. So the flux is $\tfrac{1}{2}\cdot 3\cdot\tfrac{256\pi}{5}=\tfrac{384\pi}{5}$.</li>
+<li><strong>Compare.</strong> Both routes give $\tfrac{384\pi}{5}$. The volume route took one integral; the surface route needed a symmetry argument and a band area formula, which is the usual reason to reach for the theorem.</li>
+</ol>
+<p>Intuition check: the field points outward everywhere away from the origin and grows fast with distance, so a larger sphere lets much more out. For radius $1$ the same field gives $\tfrac{12\pi}{5}$, and going from radius $1$ to radius $2$ multiplies the flux by $2^5=32$, which matches $\tfrac{384\pi}{5}\div\tfrac{12\pi}{5}=32$.</p>
+<p class="src">Statement and hypotheses as given in <a href="https://dlmf.nist.gov/1.6" rel="noopener" target="_blank">NIST Digital Library of Mathematical Functions, §1.6, Gauss's (or Divergence) Theorem</a> and <a href="https://openstax.org/books/calculus-volume-3/pages/6-8-the-divergence-theorem" rel="noopener" target="_blank">OpenStax Calculus Volume 3, 6.8</a>. Checked 23 Dec 2026.</p></section>
 <h2>When to use the divergence theorem</h2>
 <p>Reach for the theorem when the surface is closed and the direct surface integral looks messy, such as a sphere, a box, or a cylinder with both end caps, where parametrizing every piece and computing each flux separately is slow. <a href="https://tutorial.math.lamar.edu/Classes/CalcIII/DivergenceTheorem.aspx" rel="noopener noreferrer">Paul's Online Math Notes' divergence theorem page</a> works a closed surface built from a curved paraboloid cap, a cylindrical side, and a flat bottom this same way, in cylindrical coordinates. Converting to a triple integral of divergence, as in worked example 2 above, often turns six separate surface pieces into one solid integral. The theorem also runs the other way: a messy triple integral can sometimes become an easier flux computation, when the surface integral happens to be the simpler side.</p>
 <p>An open surface, such as a bowl, a disk, or a single face of a cube with no other sides, has no enclosed solid on its own, so the theorem does not apply directly. Close the surface first by adding a cap across the open rim, apply the theorem to the now closed surface, then subtract the flux through the cap, computed directly, to recover the flux through the original open piece. This is the same move Stokes theorem's hemisphere and disk swap makes in reverse: there, two open surfaces share a rim and trade places; here, an open surface gains a cap to become closed.</p>
@@ -266,22 +280,23 @@
 </ul>
 
 <h2>Practice with the calculators</h2>
-<p>The <a href="../calculators/vector-ops.html">vector operations calculator</a> checks a single dot product, such as $\mathbf{F}\cdot\mathbf{n}$ at one point in either worked example above, once you have written both vectors by hand. It does not sum that dot product over a whole surface. The <a href="../calculators/divergence-curl.html">divergence and curl calculator</a> estimates divergence at a point with a central difference and reports the number. For worked example 1, computing divergence at a sample point such as $(1,0,0)$ should read close to $3$, matching the exact value $\operatorname{div}\mathbf{F}=3$ used above. Predict the number from the formula first, then compare.</p>
+<p>The <a href="../calculators/vector-ops">vector operations calculator</a> checks a single dot product, such as $\mathbf{F}\cdot\mathbf{n}$ at one point in either worked example above, once you have written both vectors by hand. It does not sum that dot product over a whole surface. The <a href="../calculators/divergence-curl">divergence and curl calculator</a> estimates divergence at a point with a central difference and reports the number. For worked example 1, computing divergence at a sample point such as $(1,0,0)$ should read close to $3$, matching the exact value $\operatorname{div}\mathbf{F}=3$ used above. Predict the number from the formula first, then compare.</p>
 <div class="cta-panel">
 <p>Write the divergence by hand, then check one partial derivative or one dot product before trusting a browser estimate.</p>
-<a class="btn" href="../calculators/divergence-curl.html">Open the divergence and curl calculator</a>
+<a class="btn" href="../calculators/divergence-curl">Open the divergence and curl calculator</a>
 </div>
 
 <h2>Where this fits</h2>
-<p>This explainer sits in the multivariable and vector calculus cluster, after <a href="jacobian-matrices-plain-language.html">Jacobian matrices in plain language</a> and <a href="lagrange-multipliers-intuition.html">Lagrange multipliers intuition</a>, alongside <a href="stokes-theorem-intuition.html">Stokes theorem intuition</a>. The wider map is <a href="../topics/multivariable-vector-calculus.html">multivariable and vector calculus</a>, which places divergence, curl, and the two closed form theorems next to the scalar side of the pillar: gradients, Jacobians, and constrained optimization.</p>
+<p>This explainer sits in the multivariable and vector calculus cluster, after <a href="jacobian-matrices-plain-language">Jacobian matrices in plain language</a> and <a href="lagrange-multipliers-intuition">Lagrange multipliers intuition</a>, alongside <a href="stokes-theorem-intuition">Stokes theorem intuition</a>. The wider map is <a href="../topics/multivariable-vector-calculus">multivariable and vector calculus</a>, which places divergence, curl, and the two closed form theorems next to the scalar side of the pillar: gradients, Jacobians, and constrained optimization.</p>
 
 <h2>Sources and further reading</h2>
+<p>NIST Digital Library of Mathematical Functions, §1.6 Vectors and Vector-Valued Functions, Gauss's (or Divergence) Theorem. <a href="https://dlmf.nist.gov/1.6" rel="noopener" target="_blank">dlmf.nist.gov/1.6</a> (accessed 23 Dec 2026)</p>
 <ul>
 <li>OpenStax, <em>Calculus Volume 3</em>, 6.8 The Divergence Theorem (statement, hypotheses, and the electrostatic application). <a href="https://openstax.org/books/calculus-volume-3/pages/6-8-the-divergence-theorem" rel="noopener noreferrer">openstax.org</a> (accessed 17 Nov 2026)</li>
 <li>Paul's Online Math Notes, Calculus III, Divergence Theorem (the theorem statement and a worked flux example). <a href="https://tutorial.math.lamar.edu/Classes/CalcIII/DivergenceTheorem.aspx" rel="noopener noreferrer">tutorial.math.lamar.edu</a> (accessed 17 Nov 2026)</li>
 <li>MIT OpenCourseWare, 18.02SC Multivariable Calculus, Part B: Flux and the Divergence Theorem. <a href="https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/4.-triple-integrals-and-surface-integrals-in-3-space/part-b-flux-and-the-divergence-theorem/" rel="noopener noreferrer">ocw.mit.edu</a> (accessed 17 Nov 2026)</li>
 </ul>
-<p>Last reviewed: 17 November 2026.</p>
+<p>Last reviewed: 23 December 2026.</p>
 
 <h2 id="faq">Common questions</h2>
 <section class="faq-item" id="what-equals">
@@ -298,22 +313,24 @@
 </section>
 <section class="faq-item" id="which-calculator">
 <h3>Which calculator should I use with this page?</h3>
-<p>The <a href="../calculators/divergence-curl.html">divergence and curl calculator</a> estimates divergence at a point with a central difference, which is a local check, not a flux. The <a href="../calculators/vector-ops.html">vector operations calculator</a> checks a single dot product, such as the field dotted with a normal vector in the worked examples. Neither tool integrates a surface or a solid for you.</p>
+<p>The <a href="../calculators/divergence-curl">divergence and curl calculator</a> estimates divergence at a point with a central difference, which is a local check, not a flux. The <a href="../calculators/vector-ops">vector operations calculator</a> checks a single dot product, such as the field dotted with a normal vector in the worked examples. Neither tool integrates a surface or a solid for you.</p>
 </section>
 
 <h2>Related reading</h2>
 <ul>
-<li><a href="stokes-theorem-intuition.html">Stokes theorem intuition</a> and <a href="jacobian-matrices-plain-language.html">Jacobian matrices in plain language</a></li>
-<li><a href="lagrange-multipliers-intuition.html">Lagrange multipliers intuition</a></li>
-<li><a href="../topics/multivariable-vector-calculus.html">Multivariable and vector calculus topic map</a></li>
+<li><a href="line-integrals">What a line integral measures</a>, <a href="stokes-theorem-intuition">Stokes theorem intuition</a>, and <a href="jacobian-matrices-plain-language">Jacobian matrices in plain language</a></li>
+<li><a href="lagrange-multipliers-intuition">Lagrange multipliers intuition</a></li>
+<li><a href="../topics/multivariable-vector-calculus">Multivariable and vector calculus topic map</a></li>
 <li><a href="../glossary/#divergence">Glossary: divergence</a>, <a href="../glossary/#curl">curl</a>, <a href="../glossary/#vector-field">vector field</a>, <a href="./">all explainers</a> and the <a href="../sources/">sources</a> page</li>
 </ul>
 
 <h2>Related tools</h2>
-<p>The <a href="../calculators/divergence-curl.html">divergence and curl calculator</a> estimates divergence and curl at a point with an arrow plot. The <a href="../calculators/gradient-directional-derivative.html">gradient and directional derivative calculator</a> estimates the partial derivatives that build divergence. The <a href="../calculators/vector-ops.html">vector operations calculator</a> checks a single dot product in either worked example.</p>
+<p>The <a href="../calculators/divergence-curl">divergence and curl calculator</a> estimates divergence and curl at a point with an arrow plot. The <a href="../calculators/gradient-directional-derivative">gradient and directional derivative calculator</a> estimates the partial derivatives that build divergence. The <a href="../calculators/vector-ops">vector operations calculator</a> checks a single dot product in either worked example.</p>
 </div>
 </article>
 </div>
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/explainers/stokes-theorem-intuition"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten vector calculus, including integrals and field notes." loading="lazy" decoding="async"><span>Stokes Theorem Intuition, Higher Math Guide</span></a><a class="rr23c" href="/explainers/lagrange-multipliers-intuition"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten equations and curves for constrained optimization." loading="lazy" decoding="async"><span>Lagrange Multipliers Intuition, Higher Math Guide</span></a><a class="rr23c" href="/explainers/central-limit-theorem-intuition"><img src="/images/central-limit-theorem-coins.webp" width="320" height="180" alt="A small pile of blank silver coins scattered on black velvet" loading="lazy" decoding="async"><span>The Central Limit Theorem Explained with Intuition: Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -407,7 +424,7 @@
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

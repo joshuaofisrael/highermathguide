@@ -215,6 +215,24 @@
       "source": "original AI-generated, owned",
       "licence": "original AI-generated, owned",
       "notes": "1280x720 WebP evergreen image for computer-checked-proofs, converted from the JI Ventures image bank original /workspace/image-bank/ai-news/ai-lab-office.png (original AI-generated photo of an empty daylight office with desks, laptops, and whiteboards of diagrams; original image owned by the publisher; this use already marked in the 21 Nov 2026 image bank index, not incremented again). Added 2026-11-21. No identifiable faces, no logos, no legible text."
+    },
+    {
+      "file": "images/loewner-order-ellipses.svg",
+      "source": "original diagram, owned",
+      "licence": "original diagram, owned",
+      "notes": "Original SVG teaching diagram already published on the live Loewner order explainer. Nested ellipses for two positive definite 2 by 2 matrices. Owned by the publisher. No photograph, no real people."
+    },
+    {
+      "file": "images/jordan-blocks-diagram.svg",
+      "source": "original diagram, owned",
+      "licence": "original diagram, owned",
+      "notes": "Original SVG teaching diagram already published on the live Jordan normal form explainer. A 5 by 5 matrix with three Jordan blocks. Owned by the publisher. No photograph, no real people."
+    },
+    {
+      "file": "images/line-integrals-path.svg",
+      "source": "original diagram, owned",
+      "licence": "original diagram, owned",
+      "notes": "Original SVG teaching diagram for the line integrals explainer. A plane curve with a tangent arrow and a vector field arrow. Owned by the publisher. No photograph, no real people."
     }
   ]
 }

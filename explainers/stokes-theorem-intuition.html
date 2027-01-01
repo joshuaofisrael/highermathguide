@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stokes Theorem Intuition, Higher Math Guide</title>
-<meta name="description" content="Stokes theorem for undergraduates: circulation on a boundary, curl on a surface, and how this sits with the fundamental theorem family.">
-<link rel="canonical" href="https://highermathguide.com/explainers/stokes-theorem-intuition.html">
+<title>Stokes Theorem Orientation and Boundary, Higher Math Guide</title>
+<meta name="description" content="Stokes theorem equates circulation on the oriented boundary curve with the flux of curl. Right hand rule, a worked triangular surface, and the unit disk.">
+<link rel="canonical" href="https://highermathguide.com/explainers/stokes-theorem-intuition">
 <meta name="theme-color" content="#2f4a7a">
-<meta property="og:title" content="Stokes Theorem Intuition, Higher Math Guide">
-<meta property="og:description" content="Stokes theorem for undergraduates: circulation on a boundary, curl on a surface, and how this sits with the fundamental theorem family.">
+<meta property="og:title" content="Stokes Theorem Orientation and Boundary, Higher Math Guide">
+<meta property="og:description" content="Stokes theorem equates circulation on the oriented boundary curve with the flux of curl. Right hand rule, a worked triangular surface, and the unit disk.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/stokes-theorem-intuition.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/stokes-theorem-intuition">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/hero-chalkboard.webp">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta property="og:image:alt" content="A chalkboard of handwritten vector calculus, including integrals and field notes.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Stokes Theorem Intuition, Higher Math Guide">
-<meta name="twitter:description" content="Stokes theorem for undergraduates: circulation on a boundary, curl on a surface, and how this sits with the fundamental theorem family.">
+<meta name="twitter:title" content="Stokes Theorem Orientation and Boundary, Higher Math Guide">
+<meta name="twitter:description" content="Stokes theorem equates circulation on the oriented boundary curve with the flux of curl. Right hand rule, a worked triangular surface, and the unit disk.">
 <meta name="twitter:image" content="https://highermathguide.com/images/hero-chalkboard.webp">
 <meta name="twitter:image:alt" content="A chalkboard of handwritten vector calculus, including integrals and field notes.">
 <link rel="stylesheet" href="../css/styles.css">
@@ -34,7 +34,7 @@
       "@type": "Article",
       "headline": "Stokes Theorem Intuition for Undergraduates",
       "description": "Stokes theorem for undergraduates: circulation on a boundary, curl on a surface, and how this sits with the fundamental theorem family.",
-      "url": "https://highermathguide.com/explainers/stokes-theorem-intuition.html",
+      "url": "https://highermathguide.com/explainers/stokes-theorem-intuition",
       "author": {
         "@type": "Organization",
         "@id": "https://highermathguide.com/#organization",
@@ -60,11 +60,11 @@
       "isAccessibleForFree": true,
       "inLanguage": "en",
       "datePublished": "2026-09-17",
-      "dateModified": "2026-11-17"
+      "dateModified": "2027-01-01"
     },
     {
       "@type": "FAQPage",
-      "url": "https://highermathguide.com/explainers/stokes-theorem-intuition.html",
+      "url": "https://highermathguide.com/explainers/stokes-theorem-intuition",
       "publisher": {
         "@type": "Organization",
         "@id": "https://highermathguide.com/#organization",
@@ -126,7 +126,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/explainers/stokes-theorem-intuition.html#breadcrumb",
+  "@id": "https://highermathguide.com/explainers/stokes-theorem-intuition#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -144,7 +144,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "Stokes theorem intuition for undergraduates",
-      "item": "https://highermathguide.com/explainers/stokes-theorem-intuition.html"
+      "item": "https://highermathguide.com/explainers/stokes-theorem-intuition"
     }
   ]
 }
@@ -154,7 +154,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -175,30 +174,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -227,8 +231,8 @@
 <article class="narrow">
 <header class="hero" style="border:none;margin:0;padding-bottom:0">
 <h1>Stokes theorem intuition for undergraduates</h1>
-<p class="byline">By the Higher Math Guide editorial team. Last reviewed: 17 November 2026.</p>
-<p class="article-meta">Explainer · Educational only · Updated 17 Nov 2026</p>
+<p class="byline">By the Higher Math Guide editorial team. Last reviewed: 1 January 2027.</p>
+<p class="article-meta">Explainer · Educational only · Updated 1 Jan 2027</p>
 </header>
 <p class="edu-note">Educational tool; results are estimates for learning, verify with your textbook or instructor.</p>
 <figure class="article-figure">
@@ -239,8 +243,19 @@
 <p>The fundamental theorem of calculus says a total change of $F$ on an interval equals the difference of $F$ at the two endpoints. Interior information, the derivative, is recovered from the boundary. Stokes theorem is that slogan for a surface. The circulation of a <a href="../glossary/#vector-field">vector field</a> $\mathbf{F}$ around the oriented edge of a surface equals the flux of $\operatorname{curl}\mathbf{F}$ through the surface. You are not learning a new kind of integral. You are learning that two integrals, which look unrelated, are the same number when the hypotheses hold.</p>
 <p>In symbols, if $S$ is an oriented surface with compatible boundary curve $\partial S$,</p>
 <p>$$\oint_{\partial S}\mathbf{F}\cdot d\mathbf{r}=\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S}.$$</p>
-<p>The left side adds how much $\mathbf{F}$ pushes along the rim. The right side adds how much the field swirls through the interior. Compute the side that is kinder. That is the practical gift, and it is available only after the orientations match and $\mathbf{F}$ is smooth on $S$. This page is a first undergraduate reading in the multivariable cluster of the <a href="./">explainer library</a>. It assumes you can already say what a line integral and a curl are asking. The wider map is <a href="../topics/multivariable-vector-calculus.html">multivariable and vector calculus</a>. The linear picture of $d\mathbf{S}$ lives on <a href="jacobian-matrices-plain-language.html">Jacobian matrices in plain language</a>. The study route this site uses before several variables is the <a href="../pathways/linear-algebra-first-course.html">linear algebra first course</a>.</p>
+<p>The left side adds how much $\mathbf{F}$ pushes along the rim. The right side adds how much the field swirls through the interior. Compute the side that is kinder. That is the practical gift, and it is available only after the orientations match and $\mathbf{F}$ is smooth on $S$. This page is a first undergraduate reading in the multivariable cluster of the <a href="./">explainer library</a>. It assumes you can already say what a <a href="line-integrals">line integral</a> and a curl are asking. The wider map is <a href="../topics/multivariable-vector-calculus">multivariable and vector calculus</a>. The linear picture of $d\mathbf{S}$ lives on <a href="jacobian-matrices-plain-language">Jacobian matrices in plain language</a>. The study route this site uses before several variables is the <a href="../pathways/linear-algebra-first-course">linear algebra first course</a>.</p>
 
+<section class="hm23-stokes" id="direct-statement"><!--hm23--><h2>Stokes theorem in plain English</h2>
+<p>Stokes theorem says that adding up how much a vector field pushes you around the edge of a surface gives the same number as adding up how much the field swirls through the surface itself. Walk the rim and total the push along your path; that's the circulation. Measure the rotation of the field at every point of the surface, in the direction of the surface's normal, and total that; that's the flux of the curl. When the field is smooth on the surface and the rim is oriented to match the normal by the right hand rule, the two totals are equal:</p>
+<p>$$\oint_{\partial S}\mathbf{F}\cdot d\mathbf{r}=\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S}.$$</p>
+<h3>A worked example: the unit disk</h3>
+<p>Take $\mathbf{F}=\langle -y,\,x,\,0\rangle$ and let $S$ be the unit disk $x^2+y^2\le 1$ in the plane $z=0$, with the upward normal. Its boundary is the unit circle, walked counterclockwise as seen from above.</p>
+<ol>
+<li><strong>Curl side.</strong> $\nabla\times\mathbf{F}=\langle 0,0,2\rangle$, because $\partial F_2/\partial x-\partial F_1/\partial y=1-(-1)=2$. With the upward normal, $(\nabla\times\mathbf{F})\cdot\mathbf{k}=2$, so the flux is $2$ times the area of the disk: $2\pi$.</li>
+<li><strong>Boundary side.</strong> Parametrize the circle by $\mathbf{r}(t)=\langle \cos t,\sin t,0\rangle$, $0\le t\le 2\pi$. Then $\mathbf{F}(\mathbf{r}(t))=\langle -\sin t,\cos t,0\rangle$ and $\mathbf{r}'(t)=\langle -\sin t,\cos t,0\rangle$, so the dot product is $\sin^2 t+\cos^2 t=1$ at every $t$. Integrating $1$ from $0$ to $2\pi$ gives $2\pi$.</li>
+<li><strong>Compare.</strong> Both sides give $2\pi$. If you flip the normal downward, the flux becomes $-2\pi$, and the matching boundary direction becomes clockwise, which also gives $-2\pi$.</li>
+</ol>
+<p>To check the curl arithmetic at a point, use the <a href="../calculators/divergence-curl">divergence and curl calculator</a>, and see where this sits among the other integral theorems on the <a href="../topics/multivariable-vector-calculus">multivariable and vector calculus topic map</a>.</p></section>
 <h2>What each side is counting</h2>
 <p>A line integral $\int_C\mathbf{F}\cdot d\mathbf{r}$ samples the field along a path and keeps only the part tangent to the path. If you walk the path and the field agrees with your direction, the integral grows. If the field fights you, the integral shrinks. On a closed rim the result is called circulation. It is a single number, not a vector. Units, if the field is a force, are work. If the field is a velocity, the number is a circulation of flow. The theorem does not know your units. You attach them after the integral is done.</p>
 <p>The surface integral $\iint_S(\nabla\times\mathbf{F})\cdot d\mathbf{S}$ does a different sampling. At each point of $S$ you take the curl, keep the part along the chosen normal, and add those pieces with respect to area. A positive contribution means the local swirl agrees with the normal. A negative contribution means it opposes the normal. Stokes theorem says the total of those local swirls equals the circulation on the rim. Nothing in the statement says the two integrands look alike. They usually do not. Equality of the totals is the claim.</p>
@@ -248,11 +263,34 @@
 <h2>Curl as microscopic circulation</h2>
 <p>At a point, $\nabla\times\mathbf{F}$ is a vector. Its direction is an axis of local rotation, in the right hand sense, for a smooth field. Its length is the strength of that swirl per unit area in the plane perpendicular to the axis. If you take a tiny oriented loop in a plane with unit normal $\mathbf{n}$, the circulation around that loop is about $(\nabla\times\mathbf{F})\cdot\mathbf{n}$ times the area of the loop.</p>
 <p><span class="example-label">Example</span> Let $\mathbf{F}=\langle -y,x,0\rangle$. Then $\nabla\times\mathbf{F}=\langle 0,0,2\rangle$. On a circle of radius $\varepsilon$ in the plane $z=0$, centered at the origin and traveled counterclockwise from above, the circulation is not a mystery. Parametrize $\mathbf{r}(t)=(\varepsilon\cos t,\varepsilon\sin t,0)$. Then $\mathbf{F}(\mathbf{r}(t))=(-\varepsilon\sin t,\varepsilon\cos t,0)$ and $\mathbf{r}'(t)=(-\varepsilon\sin t,\varepsilon\cos t,0)$, so the dot product is $\varepsilon^2$ at every $t$. Integrate from $0$ to $2\pi$ and the circulation is $2\pi\varepsilon^2$. The area inside the circle is $\pi\varepsilon^2$. Circulation divided by area equals $2$, which is exactly the $z$ component of the curl. The tiny loop has already met the theorem. The factor $2$ is a rate per unit area, not a circulation by itself.</p>
-<p>Stokes theorem says those microscopic swirls add up on a large surface. Tile $S$ with small patches. Each shared edge is traveled once in each direction, so the interior edges cancel. Only the outer boundary survives. The same cancellation is why a telescoping sum appears in the single variable fundamental theorem. If that single variable sentence is still foggy, repair it on <a href="what-a-derivative-measures.html">what a derivative actually measures</a> before you lean on the surface version.</p>
+<p>Stokes theorem says those microscopic swirls add up on a large surface. Tile $S$ with small patches. Each shared edge is traveled once in each direction, so the interior edges cancel. Only the outer boundary survives. The same cancellation is why a telescoping sum appears in the single variable fundamental theorem. If that single variable sentence is still foggy, repair it on <a href="what-a-derivative-measures">what a derivative actually measures</a> before you lean on the surface version.</p>
 
 <h2>Orientation is part of the data</h2>
 <p>A surface needs a continuous choice of normal, and the boundary needs a travel direction tied to that normal. The right hand rule is the tie. Point the thumb of your right hand along the normal. Your fingers curl in the direction you must walk the rim. Reverse the normal and you must reverse the walk. The two sides of the theorem both change sign, and the equality survives. Reverse only one of them and a minus sign appears. That minus sign is not a calculation error. It is a mismatched pair of orientations.</p>
-<p>A closed surface, such as a full sphere, has empty boundary. The circulation side is an empty sum, which is $0$. So the flux of $\operatorname{curl}\mathbf{F}$ through a closed surface is $0$ whenever $\mathbf{F}$ is smooth on and inside that surface. This is a useful check, and it is not the divergence theorem. The divergence theorem equates the flux of $\mathbf{F}$ itself, not of the curl, with a triple integral of $\operatorname{div}\mathbf{F}$. Mixing those two statements is a common way to "prove" a number that the problem never asked for. Read <a href="divergence-theorem-intuition.html">the divergence theorem explained</a> next for that closed surface statement, with two worked examples checked by exact arithmetic.</p>
+<p><a href="https://openstax.org/books/calculus-volume-3/pages/6-7-stokes-theorem" rel="noopener noreferrer">OpenStax Calculus Volume 3, section 6.7</a> (opened 1 January 2027) states the same rule in walking language. The orientation of $S$ induces the positive orientation of the boundary curve $C$ when you walk in the positive direction around $C$ with your head pointing along the chosen normal and the surface stays on your left. That sentence is the boundary curve rule. The curve $\partial S$ is not an extra decoration. It is the set of edge points of $S$, and it may be a single closed loop, a piecewise path made of several smooth edges, or empty.</p>
+<p>Three boundary shapes show up in a first course.</p>
+<ul>
+<li>A disk or a hemisphere has one closed rim. Walk it once, in the direction the normal chooses.</li>
+<li>A triangle or a rectangle has a piecewise smooth boundary. Integrate edge by edge, then add. Corners do not break the theorem if each edge is smooth.</li>
+<li>A closed surface such as a sphere has empty boundary. There is no rim to walk, so the circulation side is $0$.</li>
+</ul>
+<p>A closed surface, such as a full sphere, has empty boundary. The circulation side is an empty sum, which is $0$. So the flux of $\operatorname{curl}\mathbf{F}$ through a closed surface is $0$ whenever $\mathbf{F}$ is smooth on and inside that surface. This is a useful check, and it is not the divergence theorem. The divergence theorem equates the flux of $\mathbf{F}$ itself, not of the curl, with a triple integral of $\operatorname{div}\mathbf{F}$. Mixing those two statements is a common way to "prove" a number that the problem never asked for. Read <a href="divergence-theorem-intuition">the divergence theorem explained</a> next for that closed surface statement, with two worked examples checked by exact arithmetic.</p>
+
+<h2>Worked example: orientation on a triangular surface</h2>
+<p>Let $S$ be the graph $z=1-x-y$ over the triangle $x\ge 0$, $y\ge 0$, $x+y\le 1$. Parametrize by $\mathbf{r}(x,y)=\langle x,y,1-x-y\rangle$. Then $\mathbf{r}_x=\langle 1,0,-1\rangle$, $\mathbf{r}_y=\langle 0,1,-1\rangle$, and $\mathbf{r}_x\times\mathbf{r}_y=\langle 1,1,1\rangle$. That cross product points upward and outward from the origin, so it is the normal we choose. The projected triangle in the $xy$ plane is walked counterclockwise if the surface is to stay on the left when your head points along $\langle 1,1,1\rangle$. The three boundary edges are therefore</p>
+<ul>
+<li>from $(0,0,1)$ to $(1,0,0)$,</li>
+<li>from $(1,0,0)$ to $(0,1,0)$,</li>
+<li>from $(0,1,0)$ back to $(0,0,1)$.</li>
+</ul>
+<p>Take $\mathbf{F}=\langle -y,\,x,\,0\rangle$, so $\nabla\times\mathbf{F}=\langle 0,0,2\rangle$. The flux of the curl is $\iint_D \langle 0,0,2\rangle\cdot\langle 1,1,1\rangle\,dx\,dy=2$ times the area $1/2$ of the projected triangle, which is $1$.</p>
+<p>Now the boundary, edge by edge, with the orientation above.</p>
+<ul>
+<li>Edge 1: $\mathbf{r}(t)=\langle t,0,1-t\rangle$, $0\le t\le 1$. Then $\mathbf{F}=\langle 0,t,0\rangle$ and $\mathbf{r}'=\langle 1,0,-1\rangle$, so the integrand is $0$.</li>
+<li>Edge 2: $\mathbf{r}(t)=\langle 1-t,t,0\rangle$. Then $\mathbf{F}=\langle -t,1-t,0\rangle$ and $\mathbf{r}'=\langle -1,1,0\rangle$, so the integrand is $t+(1-t)=1$. The integral is $1$.</li>
+<li>Edge 3: $\mathbf{r}(t)=\langle 0,1-t,t\rangle$. Then $\mathbf{F}=\langle t-1,0,0\rangle$ and $\mathbf{r}'=\langle 0,-1,1\rangle$, so the integrand is $0$.</li>
+</ul>
+<p>The circulation is $1$, matching the flux. If you reverse only the walk, the line integral becomes $-1$ while the flux stays $1$. The theorem then looks false, and the mistake is the boundary direction, not the curl. How to set up the line integral itself is on <a href="line-integrals">the line integral explainer</a>.</p>
 
 <h2>Green in the plane is the flat case</h2>
 <p>If $S$ sits in the $xy$ plane and $\mathbf{F}=\langle P,Q,0\rangle$, Stokes theorem reduces to Green's theorem:</p>
@@ -295,15 +333,15 @@
 </ol>
 
 <h2>Practice with the vector calculator</h2>
-<p>This site does not hide a surface integrator, and it should not. Stokes theorem is a decision about which integral to set up, not a button. The nearby arithmetic is a dot product or a cross product. The <a href="../calculators/vector-ops.html">vector operations calculator</a> does those, in two or three components. It does not know your orientation, and it does not add the pieces of an integral.</p>
-<p>To see divergence and curl at one point, including the rotation field $\langle -y, x, 0\rangle$ and the shear field from the sign example, use the <a href="../calculators/divergence-curl.html">divergence and curl calculator</a>. It estimates each partial derivative with a central difference, reports the numbers, and draws the arrows in the plane or on a horizontal slice. It does not integrate a surface. The number it prints is a local check, not a flux.</p>
+<p>This site does not hide a surface integrator, and it should not. Stokes theorem is a decision about which integral to set up, not a button. The nearby arithmetic is a dot product or a cross product. The <a href="../calculators/vector-ops">vector operations calculator</a> does those, in two or three components. It does not know your orientation, and it does not add the pieces of an integral.</p>
+<p>To see divergence and curl at one point, including the rotation field $\langle -y, x, 0\rangle$ and the shear field from the sign example, use the <a href="../calculators/divergence-curl">divergence and curl calculator</a>. It estimates each partial derivative with a central difference, reports the numbers, and draws the arrows in the plane or on a horizontal slice. It does not integrate a surface. The number it prints is a local check, not a flux.</p>
 <div class="callout"><strong>Try it.</strong> For the disk example, the curl is $\langle 0,0,2\rangle$ and an upward normal direction is $\langle 0,0,1\rangle$. Their dot product is $2$, which is the integrand before you multiply by area. Separately, take two tangent vectors on a graph, such as $\mathbf{r}_u=\langle 1,0,0\rangle$ and $\mathbf{r}_v=\langle 0,1,1\rangle$. The cross product $\mathbf{r}_u\times\mathbf{r}_v$ should be $\langle 0,-1,1\rangle$. If you swap the order you get the opposite normal, and the flux changes sign. That swap is the orientation pitfall, seen as a single cross product.</div>
-<p>After a parametrization has collapsed to a one variable integral, a numerical picture of that integral can go to the <a href="../calculators/integral-riemann.html">Riemann sum calculator</a>. Use it only after the setup is finished by hand. A pretty Riemann sum of the wrong integrand is still the wrong integral. The short glossary forms are <a href="../glossary/#stokes-theorem">Stokes theorem</a>, <a href="../glossary/#vector-field">vector field</a>, and <a href="../glossary/#partial-derivative">partial derivative</a>, since every component of a curl is a partial derivative.</p>
+<p>After a parametrization has collapsed to a one variable integral, a numerical picture of that integral can go to the <a href="../calculators/integral-riemann">Riemann sum calculator</a>. Use it only after the setup is finished by hand. A pretty Riemann sum of the wrong integrand is still the wrong integral. The short glossary forms are <a href="../glossary/#stokes-theorem">Stokes theorem</a>, <a href="../glossary/#vector-field">vector field</a>, and <a href="../glossary/#partial-derivative">partial derivative</a>, since every component of a curl is a partial derivative.</p>
 <div class="cta-panel">
 <p>Check a dot product or a cross product after you can say which vector is the field and which vector is the normal.</p>
-<a class="btn" href="../calculators/vector-ops.html">Open the vector operations calculator</a>
+<a class="btn" href="../calculators/vector-ops">Open the vector operations calculator</a>
 </div>
-<p>Constrained optimization uses normals in a different job. The gradient of a constraint is normal to a level set, which is the picture on <a href="lagrange-multipliers-intuition.html">Lagrange multipliers intuition</a>. Do not import a multiplier into a circulation problem. If the next course is still single variable, Stokes theorem can wait. The <a href="../pathways/ap-calc-ab-bridge.html">AP Calculus AB bridge</a> says so on purpose, and it sends several variables through linear algebra first.</p>
+<p>Constrained optimization uses normals in a different job. The gradient of a constraint is normal to a level set, which is the picture on <a href="lagrange-multipliers-intuition">Lagrange multipliers intuition</a>. Do not import a multiplier into a circulation problem. If the next course is still single variable, Stokes theorem can wait. The <a href="../pathways/ap-calc-ab-bridge">AP Calculus AB bridge</a> says so on purpose, and it sends several variables through linear algebra first.</p>
 
 <h2>The family of theorems</h2>
 <p>Keep one mental shelf:</p>
@@ -318,12 +356,12 @@
 
 <h2>Citations and further reading</h2>
 <ul class="source-list">
-<li>OpenStax, <em>Calculus Volume 3</em>, Stokes’ theorem. <a href="https://openstax.org/books/calculus-volume-3/pages/6-7-stokes-theorem" rel="noopener">openstax.org</a></li>
+<li>OpenStax, <em>Calculus Volume 3</em>, Stokes’ theorem, including the induced orientation of the boundary curve. <a href="https://openstax.org/books/calculus-volume-3/pages/6-7-stokes-theorem" rel="noopener">openstax.org</a> (accessed 1 January 2027)</li>
 <li>MIT OpenCourseWare, 18.02SC, Stokes theorem lectures. <a href="https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/" rel="noopener">ocw.mit.edu</a></li>
 <li>Paul’s Online Math Notes, Stokes’ Theorem. <a href="https://tutorial.math.lamar.edu/Classes/CalcIII/StokesTheorem.aspx" rel="noopener">tutorial.math.lamar.edu</a></li>
 <li>Schey, H. M. <em>Div, Grad, Curl, and All That</em>, for a physical reading of curl and circulation.</li>
 </ul>
-<p>Last reviewed: 17 November 2026.</p>
+<p>Last reviewed: 1 January 2027.</p>
 </div>
 
 <h2>Common questions</h2>
@@ -345,18 +383,18 @@
 </section>
 <section class="faq-item" id="which-tool">
 <h2>Which calculator should I use with this page?</h2>
-<p>The <a href="../calculators/vector-ops.html">vector operations calculator</a> handles a dot product when you check circulation along a short tangent, and a cross product when a parametrization needs $\mathbf{r}_u\times\mathbf{r}_v$. It does not integrate a surface. The <a href="../calculators/divergence-curl.html">divergence and curl calculator</a> estimates divergence and curl at one point and draws the arrows. A one variable slice can go to the <a href="../calculators/integral-riemann.html">Riemann sum calculator</a> after you have reduced the integral by hand.</p>
+<p>The <a href="../calculators/vector-ops">vector operations calculator</a> handles a dot product when you check circulation along a short tangent, and a cross product when a parametrization needs $\mathbf{r}_u\times\mathbf{r}_v$. It does not integrate a surface. The <a href="../calculators/divergence-curl">divergence and curl calculator</a> estimates divergence and curl at one point and draws the arrows. A one variable slice can go to the <a href="../calculators/integral-riemann">Riemann sum calculator</a> after you have reduced the integral by hand.</p>
 </section>
 
 <div class="related"><h2>Related</h2><ul>
-<li><a href="../calculators/vector-ops.html">Vector operations calculator</a></li>
-<li><a href="../calculators/divergence-curl.html">Divergence and curl calculator</a></li>
-<li><a href="../calculators/integral-riemann.html">Riemann sum calculator</a></li>
-<li><a href="jacobian-matrices-plain-language.html">Jacobian matrices in plain language</a></li>
-<li><a href="lagrange-multipliers-intuition.html">Lagrange multipliers intuition</a></li>
-<li><a href="what-a-derivative-measures.html">What a derivative actually measures</a></li>
-<li><a href="../topics/multivariable-vector-calculus.html">Multivariable and vector calculus</a></li>
-<li><a href="../pathways/linear-algebra-first-course.html">Linear algebra first course</a></li>
+<li><a href="../calculators/vector-ops">Vector operations calculator</a></li>
+<li><a href="../calculators/divergence-curl">Divergence and curl calculator</a></li>
+<li><a href="../calculators/integral-riemann">Riemann sum calculator</a></li>
+<li><a href="jacobian-matrices-plain-language">Jacobian matrices in plain language</a></li>
+<li><a href="lagrange-multipliers-intuition">Lagrange multipliers intuition</a></li>
+<li><a href="what-a-derivative-measures">What a derivative actually measures</a></li>
+<li><a href="../topics/multivariable-vector-calculus">Multivariable and vector calculus</a></li>
+<li><a href="../pathways/linear-algebra-first-course">Linear algebra first course</a></li>
 <li><a href="./">Explainer study library</a></li>
 <li><a href="../glossary/#stokes-theorem">Glossary: Stokes theorem</a></li>
 <li><a href="../glossary/#vector-field">Glossary: vector field</a></li>
@@ -365,6 +403,8 @@
 </article>
 </div>
 
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/explainers/divergence-theorem-intuition"><img src="/images/divergence-theorem-cooling-towers.webp" width="320" height="180" alt="Industrial cooling towers releasing steam behind a chain-link fence" loading="lazy" decoding="async"><span>The Divergence Theorem Explained, Higher Math Guide</span></a><a class="rr23c" href="/explainers/lagrange-multipliers-intuition"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten equations and curves for constrained optimization." loading="lazy" decoding="async"><span>Lagrange Multipliers Intuition, Higher Math Guide</span></a><a class="rr23c" href="/explainers/central-limit-theorem-intuition"><img src="/images/central-limit-theorem-coins.webp" width="320" height="180" alt="A small pile of blank silver coins scattered on black velvet" loading="lazy" decoding="async"><span>The Central Limit Theorem Explained with Intuition: Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -458,7 +498,7 @@
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

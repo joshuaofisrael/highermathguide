@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Central Limit Theorem Explained with Intuition: Higher Math Guide</title>
 <meta name="description" content="Why averages of many random values look normal, the standard error sigma over root n, worked examples with dice, coins and an OpenStax problem, and what the theorem does not say.">
-<link rel="canonical" href="https://highermathguide.com/explainers/central-limit-theorem-intuition.html">
+<link rel="canonical" href="https://highermathguide.com/explainers/central-limit-theorem-intuition">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="The Central Limit Theorem Explained with Intuition: Higher Math Guide">
 <meta property="og:description" content="Why averages of many random values look normal, the standard error sigma over root n, worked examples with dice, coins and an OpenStax problem, and what the theorem does not say.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/central-limit-theorem-intuition.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/central-limit-theorem-intuition">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/central-limit-theorem-coins.webp">
 <meta property="og:image:width" content="1280">
@@ -31,7 +31,7 @@
   "@type": "Article",
   "headline": "The central limit theorem explained with intuition",
   "description": "Why averages of many random values look normal, the standard error sigma over root n, worked examples with dice, coins and an OpenStax problem, and what the theorem does not say.",
-  "url": "https://highermathguide.com/explainers/central-limit-theorem-intuition.html",
+  "url": "https://highermathguide.com/explainers/central-limit-theorem-intuition",
   "author": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -63,7 +63,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "url": "https://highermathguide.com/explainers/central-limit-theorem-intuition.html",
+  "url": "https://highermathguide.com/explainers/central-limit-theorem-intuition",
   "publisher": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -131,7 +131,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "The central limit theorem explained with intuition",
-      "item": "https://highermathguide.com/explainers/central-limit-theorem-intuition.html"
+      "item": "https://highermathguide.com/explainers/central-limit-theorem-intuition"
     }
   ]
 }
@@ -141,7 +141,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -162,30 +161,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -218,7 +222,7 @@
 </header>
 <figure class="article-photo">
 <img src="../images/central-limit-theorem-coins.webp" alt="A small pile of blank silver coins scattered on black velvet" width="1280" height="720" loading="lazy" decoding="async">
-<figcaption>Illustrative AI generated photo <a class="src" href="../image-policy/">Source</a></figcaption>
+<figcaption><a class="src" href="../image-policy/">Source</a></figcaption>
 </figure>
 <div class="article-body">
 <p>The <strong>central limit theorem</strong> says that averages behave far more predictably than the values they average. Draw a random sample of size $n$ from almost any population with mean $\mu$ and standard deviation $\sigma$, and compute the sample mean $\bar{X}$. As $n$ grows, the distribution of $\bar{X}$ gets closer and closer to a normal distribution with mean $\mu$ and standard deviation $\sigma / \sqrt{n}$:
@@ -246,7 +250,7 @@ so $\sigma = \sqrt{35/12} \approx 1.708$. For the average of $n = 10$ dice, the 
 <h2>Worked example 3: a probability from OpenStax</h2>
 <p>OpenStax gives a population with unknown shape, mean 90 and standard deviation 15, and draws samples of size $n = 25$. The standard error is $15 / \sqrt{25} = 3$, so $\bar{X}$ is approximately $N(90, 3)$. To find the probability that the sample mean is between 85 and 92, convert to $z$ scores:
 $$z = \frac{85 - 90}{3} \approx -1.67, \qquad z = \frac{92 - 90}{3} \approx 0.67.$$
-The area between them under the standard normal curve is about 0.70; OpenStax reports 0.6997. The value two standard errors above the mean is $90 + 2 \times 3 = 96$. You can check areas like this on the <a href="../calculators/normal-cdf.html">normal CDF calculator</a>.</p>
+The area between them under the standard normal curve is about 0.70; OpenStax reports 0.6997. The value two standard errors above the mean is $90 + 2 \times 3 = 96$. You can check areas like this on the <a href="../calculators/normal-cdf">normal CDF calculator</a>.</p>
 
 <h2>What the theorem does not say</h2>
 <ul>
@@ -257,7 +261,7 @@ The area between them under the standard normal curve is about 0.70; OpenStax re
 </ul>
 
 <h2>Why it matters</h2>
-<p>Confidence intervals and many hypothesis tests for means rest on this theorem, because it tells you how much a sample mean wobbles from sample to sample. The same idea explains why a <a href="../calculators/binomial-probability.html">binomial distribution</a> with many trials is well approximated by a normal curve: a binomial count is a sum of many independent 0 or 1 outcomes.</p>
+<p>Confidence intervals and many hypothesis tests for means rest on this theorem, because it tells you how much a sample mean wobbles from sample to sample. The same idea explains why a <a href="../calculators/binomial-probability">binomial distribution</a> with many trials is well approximated by a normal curve: a binomial count is a sum of many independent 0 or 1 outcomes.</p>
 
 <h2>Checkpoints</h2>
 <ol>
@@ -277,14 +281,14 @@ The area between them under the standard normal curve is about 0.70; OpenStax re
 
 <h2>Related reading</h2>
 <ul>
-<li><a href="bayes-theorem-without-fog.html">Bayes theorem without the fog</a></li>
-<li><a href="sequences-series-infinite-sums.html">Sequences, series and infinite sums</a></li>
-<li><a href="../topics/probability-statistics.html">Probability and statistics topic map</a></li>
+<li><a href="bayes-theorem-without-fog">Bayes theorem without the fog</a></li>
+<li><a href="sequences-series-infinite-sums">Sequences, series and infinite sums</a></li>
+<li><a href="../topics/probability-statistics">Probability and statistics topic map</a></li>
 <li><a href="../glossary/#random-variable">Glossary: random variable</a>, <a href="../glossary/#expected-value">expected value</a>, <a href="./">all explainers</a> and the <a href="../sources/">sources</a> page</li>
 </ul>
 
 <h2>Related tools</h2>
-<p>The <a href="../calculators/normal-cdf.html">normal CDF calculator</a> finds areas like the one in worked example 3, and the <a href="../calculators/binomial-probability.html">binomial probability calculator</a> lets you compare an exact binomial answer with the normal approximation. Work out the standard error first.</p>
+<p>The <a href="../calculators/normal-cdf">normal CDF calculator</a> finds areas like the one in worked example 3, and the <a href="../calculators/binomial-probability">binomial probability calculator</a> lets you compare an exact binomial answer with the normal approximation. Work out the standard error first.</p>
 
 <h2>Sources</h2>
 <ul>
@@ -315,6 +319,8 @@ The area between them under the standard normal curve is about 0.70; OpenStax re
 </article>
 
 </div>
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/explainers/bayes-theorem-without-fog"><img src="/images/statistics.webp" width="320" height="180" alt="A desk with a bell curve, a histogram, and handwritten probability notes." loading="lazy" decoding="async"><span>Bayes Theorem Without the Fog, Higher Math Guide</span></a><a class="rr23c" href="/explainers/divergence-theorem-intuition"><img src="/images/divergence-theorem-cooling-towers.webp" width="320" height="180" alt="Industrial cooling towers releasing steam behind a chain-link fence" loading="lazy" decoding="async"><span>The Divergence Theorem Explained, Higher Math Guide</span></a><a class="rr23c" href="/explainers/intermediate-value-theorem-intuition"><img src="/images/intermediate-value-theorem-blackboard.webp" width="320" height="180" alt="A green classroom blackboard with a smooth chalk curve crossing a straight horizontal chalk line" loading="lazy" decoding="async"><span>The intermediate value theorem explained: Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -408,7 +414,7 @@ The area between them under the standard normal curve is about 0.70; OpenStax re
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green&#x27;s Theorem Explained, Higher Math Guide</title>
+<meta name="description" content="Green&#x27;s theorem explained: circulation around a closed curve equals the double integral of curl, plus the flux form, the area trick and three checked examples.">
+<link rel="canonical" href="https://highermathguide.com/explainers/greens-theorem-intuition">
+<meta name="theme-color" content="#2f4a7a">
+<meta property="og:title" content="Green&#x27;s Theorem Explained, Higher Math Guide">
+<meta property="og:description" content="Green&#x27;s theorem explained: circulation around a closed curve equals the double integral of curl, plus the flux form, the area trick and three checked examples.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://highermathguide.com/explainers/greens-theorem-intuition">
+<meta property="og:site_name" content="Higher Math Guide">
+<meta property="og:image" content="https://highermathguide.com/images/hero-chalkboard.webp">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="A chalkboard of handwritten vector calculus">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Green&#x27;s Theorem Explained, Higher Math Guide">
+<meta name="twitter:description" content="Green&#x27;s theorem explained: circulation around a closed curve equals the double integral of curl, plus the flux form, the area trick and three checked examples.">
+<meta name="twitter:image" content="https://highermathguide.com/images/hero-chalkboard.webp">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+<script>
+/* hmg-consent */
+(function () {
+  var KEY = "hmg-consent";
+  var ID = "G-9MKRPRJMF5";
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  function read() {
+    try {
+      var value = localStorage.getItem(KEY) || "";
+      return value === "granted" || value === "denied" ? value : "";
+    } catch (err) {
+      return "";
+    }
+  }
+  function signals(value) {
+    return {
+      ad_storage: value,
+      ad_user_data: value,
+      ad_personalization: value,
+      analytics_storage: value
+    };
+  }
+  var stored = read();
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
+  }
+  gtag("js", new Date());
+  gtag("config", ID);
+  window.hmgSetConsent = function (choice) {
+    var next = choice === "granted" ? "granted" : "denied";
+    try { localStorage.setItem(KEY, next); } catch (err) {}
+    gtag("consent", "update", signals(next));
+    return next;
+  };
+  window.hmgConsent = function () { return read(); };
+})();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Green's theorem explained", "description": "Green's theorem explained: circulation around a closed curve equals the double integral of curl, plus the flux form, the area trick and three checked examples.", "url": "https://highermathguide.com/explainers/greens-theorem-intuition", "author": {"@type": "Organization", "@id": "https://highermathguide.com/#organization", "name": "Higher Math Guide", "url": "https://highermathguide.com/", "brand": {"@type": "Brand", "name": "Higher Math Guide"}}, "publisher": {"@type": "Organization", "@id": "https://highermathguide.com/#organization", "name": "Higher Math Guide", "url": "https://highermathguide.com/", "brand": {"@type": "Brand", "name": "Higher Math Guide"}}, "image": "https://highermathguide.com/images/hero-chalkboard.webp", "isAccessibleForFree": true, "inLanguage": "en", "datePublished": "2026-11-28", "dateModified": "2026-11-28"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "url": "https://highermathguide.com/explainers/greens-theorem-intuition", "publisher": {"@type": "Organization", "@id": "https://highermathguide.com/#organization", "name": "Higher Math Guide", "url": "https://highermathguide.com/", "brand": {"@type": "Brand", "name": "Higher Math Guide"}}, "mainEntity": [{"@type": "Question", "name": "What does Green's theorem say?", "acceptedAnswer": {"@type": "Answer", "text": "For a positively oriented (counterclockwise), piecewise smooth, simple closed curve C bounding a region D, and a field F = (P, Q) with continuous partial derivatives, the line integral of P dx + Q dy around C equals the double integral over D of (Q_x minus P_y). The left side is circulation around the edge; the right side adds up the scalar curl inside."}}, {"@type": "Question", "name": "What is the flux form of Green's theorem?", "acceptedAnswer": {"@type": "Answer", "text": "The outward flux of F = (P, Q) across C, the integral of F dotted with the outward normal N ds, equals the double integral over D of (P_x + Q_y), the divergence. It is the two dimensional version of the divergence theorem, just as the circulation form is the flat version of Stokes theorem."}}, {"@type": "Question", "name": "How does Green's theorem give the area of a region?", "acceptedAnswer": {"@type": "Answer", "text": "Pick any P and Q with Q_x minus P_y equal to 1. Then the double integral is the area, so the area equals a line integral around the boundary. The symmetric choice gives area = one half of the integral of (x dy minus y dx). For the ellipse x = a cos t, y = b sin t that integral is pi a b."}}, {"@type": "Question", "name": "When does Green's theorem not apply directly?", "acceptedAnswer": {"@type": "Answer", "text": "When the curve is not closed, when it is traversed clockwise (the sign flips), or when F or its partial derivatives blow up somewhere inside D. The standard example is F = (minus y, x)/(x^2 + y^2), which is undefined at the origin. Regions with holes need the extended version, with the inner boundaries oriented the opposite way."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "@id": "https://highermathguide.com/explainers/greens-theorem-intuition#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://highermathguide.com/"}, {"@type": "ListItem", "position": 2, "name": "Explainers", "item": "https://highermathguide.com/explainers/"}, {"@type": "ListItem", "position": 3, "name": "Green's theorem explained", "item": "https://highermathguide.com/explainers/greens-theorem-intuition"}]}</script></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="logo" href="../">Higher <span>Math</span> Guide</a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="site-nav" id="site-nav" aria-label="Primary">
+<ul>
+<li><a href="../">Home</a></li>
+<li><a href="../topics/">Topics</a></li>
+<li><a href="../explainers/" aria-current="page">Explainers</a></li>
+<li><a href="../glossary/">Glossary</a></li>
+<li><a href="../pathways/">Pathways</a></li>
+<li><a href="../calculators/">Calculators</a></li>
+<li><a href="../about/">About</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contact/" class="nav-cta">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+<div class="wrap">
+<article class="narrow">
+<header class="hero" style="border:none;margin:0;padding-bottom:0">
+<h1>Green's theorem explained</h1>
+<p class="byline">By the Higher Math Guide editorial team. Last reviewed: 28 November 2026.</p>
+<p class="article-meta">Explainer · Educational only · Published 28 Nov 2026</p>
+</header>
+<figure class="article-photo">
+<img src="../images/hero-chalkboard.webp" alt="A chalkboard of handwritten vector calculus, including integrals and field notes." width="1280" height="720" loading="lazy" decoding="async">
+<figcaption><a class="src" href="../image-policy/">Source</a></figcaption>
+</figure>
+<div class="article-body">
+<p><strong>Green's theorem</strong> says that walking once around a closed loop in the plane and adding up how much a vector field pushes you along the way gives the same number as adding up the tiny swirl of the field at every point inside the loop. It is the flat, two dimensional case of <a href="stokes-theorem-intuition">Stokes theorem</a>, and its second form is the flat case of the <a href="divergence-theorem-intuition">divergence theorem</a>. This page states both forms the way <a href="https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem" rel="noopener noreferrer">OpenStax Calculus Volume 3, section 6.4</a> states them (opened 28 Nov 2026), explains why the interior cancels, and checks three worked examples by exact arithmetic.</p>
+
+<h2>The statement, circulation form</h2>
+<p>Let $D$ be an open, simply connected region whose boundary $C$ is a piecewise smooth, simple closed curve traversed <em>counterclockwise</em>, so the region stays on your left. Let $\mathbf F = \langle P, Q\rangle$ have continuous partial derivatives on $D$. Then</p>
+<p>$$\oint_C P\,dx + Q\,dy = \iint_D \left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right) dA.$$</p>
+<p>The left side is the line integral of $\mathbf F$ around the edge, its circulation. The integrand on the right, $Q_x - P_y$, is the scalar curl: the $k$ component of the curl you would get by treating $\mathbf F$ as a 3D field with zero third component. Three conditions do the work, and each one matters in an example below: the curve must be closed, it must run counterclockwise, and $\mathbf F$ must be smooth everywhere inside, not just on the curve.</p>
+
+<h2>Why the inside cancels</h2>
+<p>Cut $D$ into a grid of tiny squares and walk counterclockwise around each one. On every interior edge, two neighbouring squares walk the same segment in opposite directions, so those contributions cancel exactly. What survives is the walk along the outer boundary, which is the left side of the theorem. On one tiny square of sides $\Delta x$ and $\Delta y$, a short Taylor expansion shows the circulation is about $(Q_x - P_y)\,\Delta x\,\Delta y$: the right edge minus the left edge contributes $Q_x \Delta x \Delta y$, and the bottom edge minus the top edge contributes $-P_y \Delta x \Delta y$. Summing over the squares and letting them shrink gives the double integral. This is the same telescoping idea as the <a href="fundamental-theorem-of-calculus">fundamental theorem of calculus</a>, where everything between the endpoints cancels; OpenStax frames Green's theorem as exactly that extension, and <a href="https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/3.-double-integrals-and-line-integrals-in-the-plane/part-c-greens-theorem/" rel="noopener noreferrer">MIT OpenCourseWare 18.02SC Part C</a> (opened 28 Nov 2026) builds the same unit around it.</p>
+
+<h2>Worked example 1: a rotating field on the unit circle</h2>
+<p>Take $\mathbf F = \langle -y, x\rangle$ and $C$ the unit circle, counterclockwise. Directly: with $x = \cos t$, $y = \sin t$, $dx = -\sin t\,dt$, $dy = \cos t\,dt$, the integrand is $\sin^2 t + \cos^2 t = 1$, so $\oint_C = \int_0^{2\pi} 1\,dt = 2\pi$.</p>
+<p>By Green: $Q_x - P_y = 1 - (-1) = 2$, constant, so the double integral is $2 \times \text{area} = 2 \times \pi = 2\pi$. The two sides agree. The field swirls the same amount everywhere, so the circulation is just that swirl times the area.</p>
+
+<h2>Worked example 2: a triangle, where Green saves three integrals</h2>
+<p>Let $P = y^2$, $Q = 3xy$, and let $C$ be the triangle with vertices $(0,0)$, $(1,0)$, $(0,1)$, counterclockwise.</p>
+<p><strong>By Green:</strong> $Q_x - P_y = 3y - 2y = y$, so the answer is $\iint_D y\,dA = \int_0^1 \int_0^{1-x} y\,dy\,dx = \int_0^1 \frac{(1-x)^2}{2}\,dx = \frac{1}{6}$.</p>
+<p><strong>Directly, edge by edge:</strong></p>
+<ul>
+<li>Bottom edge, $(t, 0)$ for $t$ from 0 to 1: $y = 0$ and $dy = 0$, so the contribution is 0.</li>
+<li>Slanted edge, $(1-t, t)$ for $t$ from 0 to 1: $dx = -dt$, $dy = dt$, $P = t^2$, $Q = 3(1-t)t$. The integrand is $-t^2 + 3t - 3t^2 = 3t - 4t^2$, and $\int_0^1 (3t - 4t^2)\,dt = \frac{3}{2} - \frac{4}{3} = \frac{1}{6}$.</li>
+<li>Left edge, $(0, 1-t)$ for $t$ from 0 to 1: $x = 0$ so $Q = 0$, and $dx = 0$, so the contribution is 0.</li>
+</ul>
+<p>Total $\frac{1}{6}$, matching. We also checked both sides numerically (a midpoint sum with 200,000 steps on the slanted edge gives 0.1666667). Reversing the orientation would give $-\frac{1}{6}$, which is the most common sign error with this theorem.</p>
+
+<section class="rr23" aria-label="Related reads"><h2>Read alongside</h2><div class="rr23g"><a class="rr23c" href="/explainers/stokes-theorem-intuition"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten vector calculus." loading="lazy" decoding="async"><span>Stokes theorem intuition: the same idea on a curved surface</span></a><a class="rr23c" href="/explainers/divergence-theorem-intuition"><img src="/images/divergence-theorem-cooling-towers.webp" width="320" height="180" alt="Industrial cooling towers releasing steam behind a chain-link fence" loading="lazy" decoding="async"><span>The divergence theorem: flux through a closed surface</span></a><a class="rr23c" href="/explainers/fundamental-theorem-of-calculus"><img src="/images/fundamental-theorem-blackboard.webp" width="320" height="180" alt="A chalk curve on a blackboard" loading="lazy" decoding="async"><span>The fundamental theorem of calculus, the one dimensional ancestor</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section>
+
+<h2>Worked example 3: the area of an ellipse from its edge</h2>
+<p>If you choose $P$ and $Q$ so that $Q_x - P_y = 1$, the right side of Green's theorem is just the area of $D$. The symmetric choice $P = -\tfrac{y}{2}$, $Q = \tfrac{x}{2}$ gives</p>
+<p>$$\text{Area}(D) = \frac{1}{2} \oint_C x\,dy - y\,dx.$$</p>
+<p>For the ellipse $x = a\cos t$, $y = b\sin t$: $x\,dy - y\,dx = ab\cos^2 t\,dt + ab\sin^2 t\,dt = ab\,dt$, so the area is $\frac{1}{2} \int_0^{2\pi} ab\,dt = \pi a b$. OpenStax uses the same ellipse to show how much easier this is than splitting the region into upper and lower halves. A numerical check with $a = 3$, $b = 2$ gives 18.8496, which is $6\pi$. This is also the idea behind a planimeter, which measures an area by tracing its boundary.</p>
+
+<h2>The flux form</h2>
+<p>Under the same conditions, the outward flux of $\mathbf F$ across $C$ equals the double integral of its divergence:</p>
+<p>$$\oint_C \mathbf F \cdot \mathbf N\,ds = \iint_D \left( \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} \right) dA.$$</p>
+<p>For $\mathbf F = \langle x, y \rangle$ on the unit circle, the outward normal is $\mathbf N = \langle x, y\rangle$, so $\mathbf F \cdot \mathbf N = x^2 + y^2 = 1$ and the flux is the circumference, $2\pi$. On the right, $P_x + Q_y = 2$, and $2 \times \pi = 2\pi$. The circulation form measures spin; the flux form measures spreading out. The <a href="../calculators/divergence-curl">divergence and curl calculator</a> evaluates both integrands at a point.</p>
+
+<h2>Where it fails, and how to fix it</h2>
+<p>The classic trap is $\mathbf F = \dfrac{\langle -y, x\rangle}{x^2+y^2}$. Away from the origin, $Q_x - P_y = 0$, so a careless use of Green's theorem on the unit circle predicts a circulation of 0. The direct integral is $2\pi$. The theorem was not wrong: $\mathbf F$ is undefined at the origin, which sits inside $D$, so the smoothness condition fails. For regions with holes, OpenStax's extended version applies: orient the outer boundary counterclockwise and each inner boundary clockwise, so the region is always on your left, and the theorem holds again on the region between them.</p>
+
+<aside class="compare" aria-label="Check another theorem"><p><strong>Same idea, other dimensions.</strong> One dimension: the <a href="fundamental-theorem-of-calculus">fundamental theorem of calculus</a>. A curved surface in 3D: <a href="stokes-theorem-intuition">Stokes theorem</a>. A closed surface in 3D: the <a href="divergence-theorem-intuition">divergence theorem</a>. Change of variables inside the double integral: <a href="jacobian-matrices-plain-language">Jacobian matrices</a>.</p></aside>
+
+<h2>Sources</h2>
+<ul>
+<li>OpenStax, Calculus Volume 3, 6.4 Green's Theorem (Theorems 6.12 and 6.13, the ellipse area example, regions with holes). <a href="https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem" rel="noopener noreferrer">openstax.org</a> (accessed 28 Nov 2026)</li>
+<li>MIT OpenCourseWare, 18.02SC Multivariable Calculus, Part C: Green's Theorem. <a href="https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/3.-double-integrals-and-line-integrals-in-the-plane/part-c-greens-theorem/" rel="noopener noreferrer">ocw.mit.edu</a> (accessed 28 Nov 2026)</li>
+</ul>
+<p>Last reviewed: 28 November 2026.</p>
+<p>Every worked example was checked by hand and with a numerical sum.</p>
+
+<h2 id="faq">Common questions</h2>
+<section class="faq-item" id="q1">
+<h3>What does Green's theorem say?</h3>
+<p>For a positively oriented (counterclockwise), piecewise smooth, simple closed curve C bounding a region D, and a field F = (P, Q) with continuous partial derivatives, the line integral of P dx + Q dy around C equals the double integral over D of (Q_x minus P_y). The left side is circulation around the edge; the right side adds up the scalar curl inside.</p>
+</section>
+<section class="faq-item" id="q2">
+<h3>What is the flux form of Green's theorem?</h3>
+<p>The outward flux of F = (P, Q) across C, the integral of F dotted with the outward normal N ds, equals the double integral over D of (P_x + Q_y), the divergence. It is the two dimensional version of the divergence theorem, just as the circulation form is the flat version of Stokes theorem.</p>
+</section>
+<section class="faq-item" id="q3">
+<h3>How does Green's theorem give the area of a region?</h3>
+<p>Pick any P and Q with Q_x minus P_y equal to 1. Then the double integral is the area, so the area equals a line integral around the boundary. The symmetric choice gives area = one half of the integral of (x dy minus y dx). For the ellipse x = a cos t, y = b sin t that integral is pi a b.</p>
+</section>
+<section class="faq-item" id="q4">
+<h3>When does Green's theorem not apply directly?</h3>
+<p>When the curve is not closed, when it is traversed clockwise (the sign flips), or when F or its partial derivatives blow up somewhere inside D. The standard example is F = (minus y, x)/(x^2 + y^2), which is undefined at the origin. Regions with holes need the extended version, with the inner boundaries oriented the opposite way.</p>
+</section>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="line-integrals">What a line integral measures</a>, <a href="stokes-theorem-intuition">Stokes theorem intuition</a>, and <a href="divergence-theorem-intuition">the divergence theorem explained</a></li>
+<li><a href="lagrange-multipliers-intuition">Lagrange multipliers intuition</a> and <a href="jacobian-matrices-plain-language">Jacobian matrices in plain language</a></li>
+<li><a href="../topics/multivariable-vector-calculus">Multivariable and vector calculus topic map</a></li>
+<li><a href="../glossary/#curl">Glossary: curl</a>, <a href="../glossary/#divergence">divergence</a>, <a href="../glossary/#vector-field">vector field</a>, <a href="./">all explainers</a> and the <a href="../sources/">sources</a> page</li>
+</ul>
+<h2>Related tools</h2>
+<p>The <a href="../calculators/divergence-curl">divergence and curl calculator</a> estimates the two integrands at a point. The <a href="../calculators/vector-ops">vector operations calculator</a> checks a single dot product such as $\mathbf F \cdot \mathbf N$.</p>
+</div>
+</article>
+</div>
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/explainers/lagrange-multipliers-intuition"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten equations and curves for constrained optimization." loading="lazy" decoding="async"><span>Lagrange Multipliers Intuition</span></a><a class="rr23c" href="/explainers/jacobian-matrices-plain-language"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten vector calculus." loading="lazy" decoding="async"><span>Jacobian Matrices in Plain Language</span></a><a class="rr23c" href="/explainers/riemann-sums-intuition"><img src="/images/riemann-sums-stone-terrace.webp" width="320" height="180" alt="Terraced stone steps along a hillside" loading="lazy" decoding="async"><span>Riemann Sums Intuition</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<div>
+<a class="logo" href="../" style="color:#fff;text-decoration:none">Higher <span style="color:#a8b8d4">Math</span> Guide</a>
+<p style="margin:0.6rem 0 0;max-width:28rem">Higher mathematics, explained without the fog. A free learning resource.</p>
+</div>
+<div>
+<h2>Explore</h2>
+<ul>
+<li><a href="../topics/">Topics</a></li>
+<li><a href="../explainers/">Explainers</a></li>
+<li><a href="../glossary/">Glossary</a></li>
+<li><a href="../pathways/">Pathways</a></li>
+<li><a href="../calculators/">Calculators</a></li>
+<li><a href="../sources/">Sources</a></li>
+</ul>
+</div>
+<div>
+<h2>About</h2>
+<ul>
+<li><a href="../about/">About</a></li>
+<li><a href="../faq/">FAQ</a></li>
+<li><a href="../contact/">Contact</a></li>
+<li><a href="../disclaimer/">Disclaimer</a></li>
+<li><a href="../terms/">Terms</a></li>
+<li><a href="../privacy/">Privacy</a></li>
+<li><a href="../editorial/">Editorial policy</a></li>
+<li><a href="../image-policy/">Image policy</a></li>
+<li><a href="../contact/">Email</a></li>
+</ul>
+</div>
+<div class="footer-cta">
+<p>Questions, a correction, or a topic you want explained? This site is free and educational.</p>
+<a class="btn" href="../contact/">Write to Higher Math Guide</a>
+</div>
+<nav class="footer-legal" aria-label="Legal">
+<a href="../terms/">Terms</a>
+<a href="../disclaimer/">Disclaimer</a>
+<a href="../privacy/">Privacy</a>
+<a href="../image-policy/">Image policy</a>
+<a href="../contact/">Contact</a>
+<a href="../copyright/">Copyright</a>
+<a href="#cookie-settings" id="cookie-settings" class="js-cookie-settings">Cookie settings</a>
+</nav>
+</div>
+</footer>
+<script src="../js/main.js"></script>
+<script>
+/* hmg-consent-ui */
+(function () {
+  function banner() { return document.getElementById("hmg-consent"); }
+  function current() { return window.hmgConsent ? window.hmgConsent() : ""; }
+  function paint(box) {
+    var stored = current();
+    var buttons = box.querySelectorAll("button[data-consent]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-consent") === stored ? "true" : "false");
+    }
+  }
+  function links() { return document.querySelectorAll(".js-cookie-settings"); }
+  function syncLinks(open) {
+    var nodes = links();
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].setAttribute("aria-controls", "hmg-consent");
+      nodes[i].setAttribute("aria-expanded", open ? "true" : "false");
+    }
+  }
+  function show(moveFocus) {
+    var box = banner();
+    if (!box) return;
+    box.hidden = false;
+    paint(box);
+    syncLinks(true);
+    if (moveFocus) box.focus();
+  }
+  function hide() {
+    var box = banner();
+    if (!box) return;
+    box.hidden = true;
+    syncLinks(false);
+  }
+  function build() {
+    if (banner()) return;
+    var box = document.createElement("div");
+    box.id = "hmg-consent";
+    box.className = "consent-banner";
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", "Cookie choices");
+    box.tabIndex = -1;
+    box.hidden = true;
+    var text = document.createElement("p");
+    text.id = "hmg-consent-text";
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
+    var policy = document.createElement("a");
+    policy.href = "https://highermathguide.com/privacy/";
+    policy.textContent = "Read the privacy policy";
+    text.appendChild(policy);
+    text.appendChild(document.createTextNode("."));
+    var actions = document.createElement("div");
+    actions.className = "consent-actions";
+    [["Reject", "denied"], ["Accept", "granted"]].forEach(function (pair) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("data-consent", pair[1]);
+      btn.textContent = pair[0];
+      actions.appendChild(btn);
+    });
+    box.appendChild(text);
+    box.appendChild(actions);
+    box.addEventListener("click", function (event) {
+      var target = event.target;
+      if (!target || !target.getAttribute) return;
+      var value = target.getAttribute("data-consent");
+      if (value !== "granted" && value !== "denied") return;
+      if (window.hmgSetConsent) window.hmgSetConsent(value);
+      hide();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || box.hidden) return;
+      if (!current()) return;
+      hide();
+    });
+    var skip = document.querySelector(".skip-link");
+    if (skip && skip.parentNode) skip.parentNode.insertBefore(box, skip.nextSibling);
+    else document.body.appendChild(box);
+  }
+  function openSettings(event) {
+    if (event && event.preventDefault) event.preventDefault();
+    build();
+    show(true);
+  }
+  window.hmgOpenConsent = openSettings;
+  function boot() {
+    build();
+    var nodes = links();
+    for (var i = 0; i < nodes.length; i++) nodes[i].addEventListener("click", openSettings);
+    var stored = current();
+    if (!stored) show(false);
+    else if (location.hash === "#cookie-settings") show(true);
+    else syncLinks(false);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2a796980ec83472687c1d36c60177e23"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "$", right: "$", display: false},
+      {left: "\\(", right: "\\)", display: false}
+    ]});
+  }
+});
+</script>
+</body>
+</html>

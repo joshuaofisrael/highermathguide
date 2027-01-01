@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Riemann sums explained with intuition: Higher Math Guide</title>
 <meta name="description" content="How left, right and midpoint Riemann sums approximate area, why the limit of the sums is the definite integral, and a worked example on y = x^2.">
-<link rel="canonical" href="https://highermathguide.com/explainers/riemann-sums-intuition.html">
+<link rel="canonical" href="https://highermathguide.com/explainers/riemann-sums-intuition">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="Riemann sums explained with intuition: Higher Math Guide">
 <meta property="og:description" content="How left, right and midpoint Riemann sums approximate area, why the limit of the sums is the definite integral, and a worked example on y = x^2.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/riemann-sums-intuition.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/riemann-sums-intuition">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/riemann-sums-stone-terrace.webp">
 <meta property="og:image:width" content="1280">
@@ -31,7 +31,7 @@
   "@type": "Article",
   "headline": "Riemann sums explained with intuition",
   "description": "How left, right and midpoint Riemann sums approximate area, why the limit of the sums is the definite integral, and a worked example on y = x^2.",
-  "url": "https://highermathguide.com/explainers/riemann-sums-intuition.html",
+  "url": "https://highermathguide.com/explainers/riemann-sums-intuition",
   "author": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -63,7 +63,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "url": "https://highermathguide.com/explainers/riemann-sums-intuition.html",
+  "url": "https://highermathguide.com/explainers/riemann-sums-intuition",
   "publisher": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -131,7 +131,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "Riemann sums explained with intuition",
-      "item": "https://highermathguide.com/explainers/riemann-sums-intuition.html"
+      "item": "https://highermathguide.com/explainers/riemann-sums-intuition"
     }
   ]
 }
@@ -141,7 +141,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -162,30 +161,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -218,10 +222,10 @@
 </header>
 <figure class="article-photo">
 <img src="../images/riemann-sums-stone-terrace.webp" alt="Terraced stone steps rising along a curved hillside in warm late-afternoon light" width="1280" height="720" loading="lazy" decoding="async">
-<figcaption>Illustrative AI generated photo <a class="src" href="../image-policy/">Source</a></figcaption>
+<figcaption><a class="src" href="../image-policy/">Source</a></figcaption>
 </figure>
 <div class="article-body">
-<p>A <strong>Riemann sum</strong> is the standard way to approximate the area under a graph before you have the <a href="fundamental-theorem-of-calculus.html">fundamental theorem of calculus</a>. You slice the interval into thin strips, replace the curve on each strip by a flat rectangle, and add the areas. OpenStax Calculus Volume 1 develops this in Sections 5.1 and 5.2 and then defines the definite integral as the limit of those sums.</p>
+<p>A <strong>Riemann sum</strong> is the standard way to approximate the area under a graph before you have the <a href="fundamental-theorem-of-calculus">fundamental theorem of calculus</a>. You slice the interval into thin strips, replace the curve on each strip by a flat rectangle, and add the areas. OpenStax Calculus Volume 1 develops this in Sections 5.1 and 5.2 and then defines the definite integral as the limit of those sums.</p>
 
 <h2>Building the sum</h2>
 <p>Take a function $f$ on a closed interval $[a,b]$ and choose a positive integer $n$. The width of each subinterval is
@@ -268,9 +272,9 @@ If $f$ is continuous on $[a,b]$, the limit exists and does not depend on how you
 
 <h2>Related reading</h2>
 <ul>
-<li><a href="fundamental-theorem-of-calculus.html">The fundamental theorem of calculus</a> and <a href="what-a-derivative-measures.html">what a derivative actually measures</a></li>
-<li><a href="u-substitution-explained.html">U-substitution explained</a> and <a href="integration-by-parts-intuition.html">integration by parts intuition</a></li>
-<li><a href="../topics/calculus-foundations.html">Calculus foundations topic map</a> and the <a href="../pathways/ap-calc-ab-bridge.html">AP Calculus AB bridge</a></li>
+<li><a href="fundamental-theorem-of-calculus">The fundamental theorem of calculus</a> and <a href="what-a-derivative-measures">what a derivative actually measures</a></li>
+<li><a href="u-substitution-explained">U-substitution explained</a> and <a href="integration-by-parts-intuition">integration by parts intuition</a></li>
+<li><a href="../topics/calculus-foundations">Calculus foundations topic map</a> and the <a href="../pathways/ap-calc-ab-bridge">AP Calculus AB bridge</a></li>
 <li><a href="./">All explainers</a> and the <a href="../sources/">sources</a> page</li>
 </ul>
 
@@ -303,6 +307,8 @@ If $f$ is continuous on $[a,b]$, the limit exists and does not depend on how you
 </article>
 
 </div>
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/explainers/integration-by-parts-intuition"><img src="/images/integration-by-parts-desk.webp" width="320" height="180" alt="Open grid notebook and wooden ruler on a desk beside a blank whiteboard" loading="lazy" decoding="async"><span>Integration by Parts Intuition, Higher Math Guide</span></a><a class="rr23c" href="/explainers/fundamental-theorem-of-calculus"><img src="/images/fundamental-theorem-blackboard.webp" width="320" height="180" alt="A chalk curve and a straight line joining two points on a classroom blackboard" loading="lazy" decoding="async"><span>The fundamental theorem of calculus explained: Higher Math Guide</span></a><a class="rr23c" href="/explainers/u-substitution-explained"><img src="/images/u-substitution-keys.webp" width="320" height="180" alt="A hand holding a brass key above a wooden desk beside an open blank notebook" loading="lazy" decoding="async"><span>U-substitution explained step by step: Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -396,7 +402,7 @@ If $f$ is continuous on $[a,b]$, the limit exists and does not depend on how you
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

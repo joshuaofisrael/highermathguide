@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RREF Calculator with Steps, Higher Math Guide</title>
 <meta name="description" content="Solve a system of linear equations by row reduction. This RREF calculator shows every Gaussian elimination step in exact fractions.">
-<link rel="canonical" href="https://highermathguide.com/calculators/rref.html">
+<link rel="canonical" href="https://highermathguide.com/calculators/rref">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="RREF Calculator with Steps, Higher Math Guide">
 <meta property="og:description" content="Solve a system of linear equations by row reduction. This RREF calculator shows every Gaussian elimination step in exact fractions.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://highermathguide.com/calculators/rref.html">
+<meta property="og:url" content="https://highermathguide.com/calculators/rref">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/calculators.webp">
 <meta property="og:image:width" content="1280">
@@ -28,10 +28,10 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://highermathguide.com/calculators/rref.html#webpage",
+      "@id": "https://highermathguide.com/calculators/rref#webpage",
       "name": "RREF Calculator with Steps, Gaussian Elimination",
       "description": "Solve a system of linear equations by row reduction. This RREF calculator shows every Gaussian elimination step in exact fractions.",
-      "url": "https://highermathguide.com/calculators/rref.html",
+      "url": "https://highermathguide.com/calculators/rref",
       "isPartOf": {
         "@type": "WebSite",
         "name": "Higher Math Guide",
@@ -46,8 +46,8 @@
     },
     {
       "@type": "FAQPage",
-      "@id": "https://highermathguide.com/calculators/rref.html#faq",
-      "url": "https://highermathguide.com/calculators/rref.html",
+      "@id": "https://highermathguide.com/calculators/rref#faq",
+      "url": "https://highermathguide.com/calculators/rref",
       "mainEntity": [
         {
           "@type": "Question",
@@ -112,9 +112,9 @@
     },
     {
       "@type": "WebApplication",
-      "@id": "https://highermathguide.com/calculators/rref.html#app",
+      "@id": "https://highermathguide.com/calculators/rref#app",
       "name": "RREF Calculator with Steps",
-      "url": "https://highermathguide.com/calculators/rref.html",
+      "url": "https://highermathguide.com/calculators/rref",
       "description": "Solve a system of linear equations by row reduction. This RREF calculator shows every Gaussian elimination step in exact fractions.",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Any",
@@ -143,7 +143,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/calculators/rref.html#breadcrumb",
+  "@id": "https://highermathguide.com/calculators/rref#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -161,7 +161,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "Reduced row echelon form calculator",
-      "item": "https://highermathguide.com/calculators/rref.html"
+      "item": "https://highermathguide.com/calculators/rref"
     }
   ]
 }
@@ -171,7 +171,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -192,30 +191,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -256,7 +260,7 @@
 <div class="article-body">
 <p>This tool row reduces a matrix to reduced row echelon form and writes each elementary row operation. You choose the size, from 2 rows to 5 rows and from 2 columns to 6 columns. Each entry can be an integer, a decimal, or a simple fraction such as 3/4. The arithmetic stays exact: every result is a reduced fraction, so a decimal such as 0.5 is kept as 1/2.</p>
 <p>Mark the last column as augmented when it holds the constants of a linear system. The page then says whether the system has a unique solution, infinitely many solutions, or no solution, and it writes the solution or the contradictory row.</p>
-<p>This page does not compute a determinant or an inverse. For a 2 by 2 product, use the <a href="matrix-2x2.html">2 by 2 matrix calculator</a>. For a 3 by 3 determinant and inverse, use the <a href="matrix-3x3.html">3 by 3 matrix calculator</a>.</p>
+<p>This page does not compute a determinant or an inverse. For a 2 by 2 product, use the <a href="matrix-2x2">2 by 2 matrix calculator</a>. For a 3 by 3 determinant and inverse, use the <a href="matrix-3x3">3 by 3 matrix calculator</a>.</p>
 </div>
 
 <form class="calc-panel wide" id="rref-form" style="margin:1.5rem 0;max-width:100%" autocomplete="off">
@@ -369,9 +373,25 @@ x₁ = 1
 x₂ = 2
 x₃ = 3</pre>
 
+<!-- method-notes-start -->
+<h2 id="derivation">Derivation</h2>
+<p>Three operations leave the solution set of a linear system unchanged. You may swap two rows, multiply a row by a nonzero number, or add a multiple of one row to another row. Repeat until each pivot is $1$, each pivot is the only nonzero entry in its column, and each pivot sits strictly to the right of the pivot above it. That matrix is the reduced row echelon form. The rank is the number of pivots. A pivot in the constants column means some equation says that $0$ equals a nonzero number, so there is no solution. A variable column with no pivot is free.</p>
+<p>The system already filled in on this page is the hand check. After reduction the only solution is $x_{1}=1$, $x_{2}=2$, $x_{3}=3$. Substituting those three numbers recovers the original three equations.</p>
+<h2 id="assumptions">Assumptions</h2>
+<p>Entries are exact rationals. A decimal is a fraction of a power of ten. The last column is read as constants only when that box is checked. Clearing above the pivots, not only below them, is what makes the form reduced. Stopping with zeros only below the pivots is row echelon form, which this page does not stop at.</p>
+<h2 id="failure-cases">Failure cases</h2>
+<p>Reading a free variable as zero invents a unique solution the system does not have. A row of the shape $0=1$ is inconsistency, not a row to ignore. Swapping rows does not change the solution, though it changes the path. This page does not compute a determinant or an eigenvalue.</p>
+<h2 id="method-sources">Sources</h2>
+<ul class="source-list">
+<li><a href="https://hefferon.net/linearalgebra/" rel="noopener">Jim Hefferon, Linear Algebra</a></li>
+<li><a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" rel="noopener">MIT OpenCourseWare 18.06, Linear Algebra, Spring 2010</a></li>
+<li><a href="https://math.mit.edu/~gs/linearalgebra/" rel="noopener">Gilbert Strang, linear algebra notes</a></li>
+</ul>
+<p>Checked on 6 December 2026.</p>
+<!-- method-notes-end -->
 <h2>Related reading</h2>
-<p>Row reduction is the tool behind the solution story on the <a href="../topics/linear-algebra.html">linear algebra</a> pillar. A study order is the <a href="../pathways/linear-algebra-first-course.html">linear algebra first course</a> pathway. Glossary entries for <a href="../glossary/#matrix">matrix</a>, <a href="../glossary/#linear-map">linear map</a>, and <a href="../glossary/#determinant">determinant</a> name the ideas this arithmetic serves.</p>
-<p>The shorter arithmetic is the <a href="matrix-2x2.html">2 by 2 matrix calculator</a>, and a 3 by 3 determinant with each minor written out is the <a href="matrix-3x3.html">3 by 3 matrix calculator</a>. Stretch factors of a 2 by 2 map are on the <a href="eigenvalue-2x2.html">eigenvalue calculator</a> and in <a href="../explainers/eigenvalues-plain-language.html">eigenvalues in plain language</a>. For a 3 by 3 characteristic polynomial and a real eigenvector, use the <a href="eigenvalue-3x3.html">3x3 eigenvalue calculator</a>. When you want the multipliers saved as L and U instead of a fully cleared matrix, use the <a href="lu-decomposition.html">LU decomposition calculator</a>.</p>
+<p>Row reduction is the tool behind the solution story on the <a href="../topics/linear-algebra">linear algebra</a> pillar. A study order is the <a href="../pathways/linear-algebra-first-course">linear algebra first course</a> pathway. Glossary entries for <a href="../glossary/#matrix">matrix</a>, <a href="../glossary/#linear-map">linear map</a>, and <a href="../glossary/#determinant">determinant</a> name the ideas this arithmetic serves.</p>
+<p>The shorter arithmetic is the <a href="matrix-2x2">2 by 2 matrix calculator</a>, and a 3 by 3 determinant with each minor written out is the <a href="matrix-3x3">3 by 3 matrix calculator</a>. Stretch factors of a 2 by 2 map are on the <a href="eigenvalue-2x2">eigenvalue calculator</a> and in <a href="../explainers/eigenvalues-plain-language">eigenvalues in plain language</a>. For a 3 by 3 characteristic polynomial and a real eigenvector, use the <a href="eigenvalue-3x3">3x3 eigenvalue calculator</a>. When you want the multipliers saved as L and U instead of a fully cleared matrix, use the <a href="lu-decomposition">LU decomposition calculator</a>.</p>
 <div class="callout warning"><strong>Disclaimer.</strong> Educational estimate only. This page is not a computer algebra system and not a proof. See the <a href="../disclaimer/">site disclaimer</a> and the <a href="../faq/#calculators">FAQ on calculators versus understanding</a>.</div>
 </div>
 
@@ -405,16 +425,18 @@ x₃ = 3</pre>
 <a class="btn" href="../contact/">Suggest a topic or tool</a>
 </div>
 <div class="related"><h2>Related tools and explainers</h2><ul>
-<li><a href="../explainers/row-reduction-rref-intuition.html">Row reduction and RREF intuition</a></li>
-<li><a href="matrix-3x3.html">3 by 3 matrix calculator</a></li>
-<li><a href="eigenvalue-3x3.html">3x3 eigenvalue calculator</a></li>
-<li><a href="eigenvalue-2x2.html">2 by 2 eigenvalue calculator</a></li>
-<li><a href="lu-decomposition.html">LU decomposition calculator</a></li>
-<li><a href="../topics/linear-algebra.html">Linear algebra</a></li>
+<li><a href="../explainers/row-reduction-rref-intuition">Row reduction and RREF intuition</a></li>
+<li><a href="matrix-3x3">3 by 3 matrix calculator</a></li>
+<li><a href="eigenvalue-3x3">3x3 eigenvalue calculator</a></li>
+<li><a href="eigenvalue-2x2">2 by 2 eigenvalue calculator</a></li>
+<li><a href="lu-decomposition">LU decomposition calculator</a></li>
+<li><a href="../topics/linear-algebra">Linear algebra</a></li>
 </ul></div>
 </article>
 </div>
 
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/calculators/eigenvalue-3x3"><img src="/images/calculators.webp" width="320" height="180" alt="A calculator and pencil beside handwritten matrix arithmetic." loading="lazy" decoding="async"><span>3x3 Eigenvalue Calculator with Steps, Higher Math Guide</span></a><a class="rr23c" href="/calculators/lu-decomposition"><img src="/images/calculators.webp" width="320" height="180" alt="A calculator and a handwritten triangular matrix on a wooden desk." loading="lazy" decoding="async"><span>LU Decomposition Calculator with Steps, Higher Math Guide</span></a><a class="rr23c" href="/calculators/matrix-3x3"><img src="/images/calculators.webp" width="320" height="180" alt="A calculator on a wooden desk beside handwritten arithmetic." loading="lazy" decoding="async"><span>3 by 3 Matrix Calculator with Steps, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -509,7 +531,7 @@ x₃ = 3</pre>
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

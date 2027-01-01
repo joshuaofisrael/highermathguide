@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What Does a Computer Checked Proof Actually Prove?</title>
 <meta name="description" content="A checker certifies the formal statement, not your English theorem. An even sum worked by hand, and what Axiom claims Lean checked.">
-<link rel="canonical" href="https://highermathguide.com/explainers/computer-checked-proofs.html">
+<link rel="canonical" href="https://highermathguide.com/explainers/computer-checked-proofs">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="What Does a Computer Checked Proof Actually Prove?">
 <meta property="og:description" content="A checker certifies the formal statement, not your English theorem. An even sum worked by hand, and what Axiom claims Lean checked.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/computer-checked-proofs.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/computer-checked-proofs">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/computer-checked-proofs-office.webp">
 <meta property="og:image:width" content="1280">
@@ -31,7 +31,7 @@
   "@type": "Article",
   "headline": "What does a computer checked proof actually prove?",
   "description": "A checker certifies the formal statement, not your English theorem. An even sum worked by hand, and what Axiom claims Lean checked.",
-  "url": "https://highermathguide.com/explainers/computer-checked-proofs.html",
+  "url": "https://highermathguide.com/explainers/computer-checked-proofs",
   "author": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -63,7 +63,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "url": "https://highermathguide.com/explainers/computer-checked-proofs.html",
+  "url": "https://highermathguide.com/explainers/computer-checked-proofs",
   "publisher": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -114,7 +114,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/explainers/computer-checked-proofs.html#breadcrumb",
+  "@id": "https://highermathguide.com/explainers/computer-checked-proofs#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -132,13 +132,13 @@
       "@type": "ListItem",
       "position": 3,
       "name": "Real analysis and proof habits",
-      "item": "https://highermathguide.com/topics/real-analysis-proofs.html"
+      "item": "https://highermathguide.com/topics/real-analysis-proofs"
     },
     {
       "@type": "ListItem",
       "position": 4,
       "name": "Computer checked proofs",
-      "item": "https://highermathguide.com/explainers/computer-checked-proofs.html"
+      "item": "https://highermathguide.com/explainers/computer-checked-proofs"
     }
   ]
 }
@@ -148,7 +148,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -169,30 +168,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -225,7 +229,7 @@
 </header>
 <figure class="article-figure">
 <img src="../images/computer-checked-proofs-office.webp" alt="An empty daylight office with desks, laptops, and whiteboards of diagrams" width="1280" height="720" loading="lazy" decoding="async">
-<figcaption>An empty research office in daylight. Illustrative AI generated photo <a class="src" href="../image-policy/">Source</a></figcaption>
+<figcaption>An empty research office in daylight. <a class="src" href="../image-policy/">Source</a></figcaption>
 </figure>
 <div class="article-body">
 <p><strong>A computer checked proof certifies that a formal statement follows from the definitions and earlier results that statement uses.</strong> Matching that formal statement to an English theorem is a second job. A person does it by reading the definitions in force. The checker does that reading only in the sense that it sees the formal definition. It does not see the sentence you meant.</p>
@@ -233,14 +237,14 @@
 <nav class="article-meta" aria-label="Breadcrumb">
 <a href="../">Home</a>
  · <a href="./">Explainers</a>
- · <a href="../topics/real-analysis-proofs.html">Real analysis and proof habits</a>
+ · <a href="../topics/real-analysis-proofs">Real analysis and proof habits</a>
  · <span aria-current="page">Computer checked proofs</span>
 </nav>
 
 <p>On 26 October 2026, <a href="https://axiommath.ai/research/the-enormous-theorem-formalized/" rel="noopener noreferrer">Axiom published Formalizing the Enormous Theorem</a>. Axiom says it formalized the classification of finite simple groups in the Lean proof assistant, and Axiom describes that release as the first complete computer checked proof of the classification. Axiom says the project produced approximately 43.1 million lines of Lean code. In the same note, Axiom says people inspect the statement and the definitions to confirm that they express the intended classification, while Lean checks the formal deductions. This page reports those sentences as Axiom's claim. It has not rerun the repository, and it has not reviewed the formal statement. The arithmetic below is the same split, small enough to finish by hand. Educational only: see the <a href="../disclaimer/">disclaimer</a>.</p>
 
 <h2>Four layers, kept apart</h2>
-<p>A beginner proof and a classification proof fail in the same place when these four layers get glued together. The <a href="quantifiers-and-negation.html">quantifiers and negation</a> page is the human version of the third row: a formal statement is a nest of "for all" and "there exists", and the order is the meaning.</p>
+<p>A beginner proof and a classification proof fail in the same place when these four layers get glued together. The <a href="quantifiers-and-negation">quantifiers and negation</a> page is the human version of the third row: a formal statement is a nest of "for all" and "there exists", and the order is the meaning.</p>
 <table class="stat-table">
 <thead>
 <tr><th>Layer</th><th>The even sum, in this page's example</th><th>Who can check it</th></tr>
@@ -265,22 +269,26 @@
 <div class="card-grid" aria-label="Related reading">
 <article class="card">
 <img class="card-thumb" src="../images/hero-chalkboard.webp" width="1280" height="720" alt="A green chalkboard filled with handwritten calculus notes in a quiet study" loading="lazy" decoding="async">
-<h3><a href="quantifiers-and-negation.html">Quantifiers and negation</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="quantifiers-and-negation">Quantifiers and negation</a></h3>
 <p>There exists and for all, and why swapping them changes the claim a checker would see.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/lhopitals-rule-desk.webp" width="1280" height="720" alt="Student desk with graph paper, pencil, and scientific calculator" loading="lazy" decoding="async">
-<h3><a href="proof-by-induction.html">Proof by induction</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="proof-by-induction">Proof by induction</a></h3>
 <p>A base and a step. A checker can certify them only after both are formal statements.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/contrapositive-vs-contradiction-desk.webp" width="1280" height="720" alt="An open blank grid notebook and a wooden ruler on a desk below an empty whiteboard" loading="lazy" decoding="async">
-<h3><a href="contrapositive-vs-contradiction.html">Contrapositive versus contradiction</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="contrapositive-vs-contradiction">Contrapositive versus contradiction</a></h3>
 <p>What a human proof assumes in its first line, before any checker is involved.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/hero-chalkboard.webp" width="1280" height="720" alt="A chalkboard of handwritten limit notation in a quiet study" loading="lazy" decoding="async">
-<h3><a href="epsilon-delta-intuition.html">Epsilon delta proofs</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="epsilon-delta-intuition">Epsilon delta proofs</a></h3>
 <p>The written argument for a limit. A table of samples is a different object from that argument.</p>
 </article>
 </div>
@@ -304,7 +312,7 @@
 <aside class="callout" aria-label="Check another pair">
 <strong>Check another pair.</strong>
 <p>Before you look: take 4 and 14. Witnesses under r + r are 2 and 7, because 4 = 2 + 2 and 14 = 7 + 7. The sum of the witnesses is 9, and 4 + 14 = 18 = 9 + 9. OnlyZero fails for 4, so the hypothesis "both inputs are OnlyZero" is the hypothesis that fails. The implication about zero can still be true. It is a statement about zero.</p>
-<p>For a different kind of check, the <a href="../calculators/epsilon-delta-finder.html">epsilon delta finder</a> searches for a sampled window around a proposed limit. A window the samples support is a picture. The <a href="epsilon-delta-intuition.html">epsilon delta</a> page says how to write the argument the picture does not replace. This site has no checker that runs Lean, and the finder does not become one by sampling more points.</p>
+<p>For a different kind of check, the <a href="../calculators/epsilon-delta-finder">epsilon delta finder</a> searches for a sampled window around a proposed limit. A window the samples support is a picture. The <a href="epsilon-delta-intuition">epsilon delta</a> page says how to write the argument the picture does not replace. This site has no checker that runs Lean, and the finder does not become one by sampling more points.</p>
 </aside>
 
 <h2>Checkpoints</h2>
@@ -325,7 +333,7 @@
 </ul>
 
 <h2>Where this sits in the proof pages</h2>
-<p><a href="proof-by-induction.html">Proof by induction</a> is the next template to formalize once the even sum feels small: the base and the step are two statements, and a checker certifies each one that has a term. <a href="contrapositive-vs-contradiction.html">Contrapositive versus contradiction</a> is about the first and last lines of a human argument. <a href="../pathways/intro-to-proofs.html">Intro to proofs</a> is the pathway that asks you to write those lines. The cluster map is <a href="../topics/real-analysis-proofs.html">real analysis and proof habits</a>. A limit written with epsilon and delta is the analysis course's version of "the definition in force is the definition you must use", which is why the <a href="epsilon-delta-intuition.html">epsilon delta</a> page belongs next to this one even though no Lean file appears there.</p>
+<p><a href="proof-by-induction">Proof by induction</a> is the next template to formalize once the even sum feels small: the base and the step are two statements, and a checker certifies each one that has a term. <a href="contrapositive-vs-contradiction">Contrapositive versus contradiction</a> is about the first and last lines of a human argument. <a href="../pathways/intro-to-proofs">Intro to proofs</a> is the pathway that asks you to write those lines. The cluster map is <a href="../topics/real-analysis-proofs">real analysis and proof habits</a>. A limit written with epsilon and delta is the analysis course's version of "the definition in force is the definition you must use", which is why the <a href="epsilon-delta-intuition">epsilon delta</a> page belongs next to this one even though no Lean file appears there.</p>
 
 <h2>Sources and further reading</h2>
 <ul>
@@ -358,32 +366,38 @@
 <div class="card-grid" aria-label="Related reading at end">
 <article class="card">
 <img class="card-thumb" src="../images/glossary.webp" width="1280" height="720" alt="An open mathematics book and handwritten notes for learning proofs" loading="lazy" decoding="async">
-<h3><a href="../pathways/intro-to-proofs.html">Intro to proofs</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="../pathways/intro-to-proofs">Intro to proofs</a></h3>
 <p>The writing pathway: quantifiers, an epsilon delta argument, and the habit of naming what was proved.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/hero-chalkboard.webp" width="1280" height="720" alt="A chalkboard of careful handwritten mathematics for the analysis and proofs map" loading="lazy" decoding="async">
-<h3><a href="../topics/real-analysis-proofs.html">Real analysis and proof habits</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="../topics/real-analysis-proofs">Real analysis and proof habits</a></h3>
 <p>The topic map this explainer belongs to, from definitions to series tests.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/calculators.webp" width="1280" height="720" alt="A scientific calculator used as a numerical check beside handwritten limits" loading="lazy" decoding="async">
-<h3><a href="../calculators/epsilon-delta-finder.html">Epsilon delta finder</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="../calculators/epsilon-delta-finder">Epsilon delta finder</a></h3>
 <p>A sampled window for one epsilon. Useful as a picture, and a different object from a proof term.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/lhopitals-rule-desk.webp" width="1280" height="720" alt="Student desk with graph paper, pencil, and scientific calculator" loading="lazy" decoding="async">
-<h3><a href="proof-by-induction.html">Proof by induction, step by step</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="proof-by-induction">Proof by induction, step by step</a></h3>
 <p>Base case and inductive step, with the spot check kept separate from the argument.</p>
 </article>
 </div>
 <ul>
-<li><a href="../topics/real-analysis-proofs.html">Real analysis topic map</a> and the <a href="../pathways/intro-to-proofs.html">intro to proofs pathway</a></li>
+<li><a href="../topics/real-analysis-proofs">Real analysis topic map</a> and the <a href="../pathways/intro-to-proofs">intro to proofs pathway</a></li>
 <li><a href="./">All explainers</a> and the <a href="../sources/">sources</a> page</li>
 </ul>
 </div>
 </article>
 </div>
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/explainers/contrapositive-vs-contradiction"><img src="/images/contrapositive-vs-contradiction-desk.webp" width="320" height="180" alt="An open blank grid notebook and a wooden ruler on a desk below an empty whiteboard" loading="lazy" decoding="async"><span>Contrapositive vs Proof by Contradiction, Higher Math Guide</span></a><a class="rr23c" href="/explainers/epsilon-delta-intuition"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten limit notation in a quiet study." loading="lazy" decoding="async"><span>Epsilon Delta Proofs, Step by Step, Higher Math Guide</span></a><a class="rr23c" href="/explainers/proof-by-induction"><img src="/images/lhopitals-rule-desk.webp" width="320" height="180" alt="Student desk with graph paper, pencil, and scientific calculator" loading="lazy" decoding="async"><span>Proof by Induction Explained Step by Step, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -477,7 +491,7 @@
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

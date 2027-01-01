@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contrapositive vs Proof by Contradiction, Higher Math Guide</title>
 <meta name="description" content="Contrapositive vs proof by contradiction: what each assumes, what it must reach, worked examples, when to choose which, and the converse trap.">
-<link rel="canonical" href="https://highermathguide.com/explainers/contrapositive-vs-contradiction.html">
+<link rel="canonical" href="https://highermathguide.com/explainers/contrapositive-vs-contradiction">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="Contrapositive vs Proof by Contradiction, Higher Math Guide">
 <meta property="og:description" content="Contrapositive vs proof by contradiction: what each assumes, what it must reach, worked examples, when to choose which, and the converse trap.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/contrapositive-vs-contradiction.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/contrapositive-vs-contradiction">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/contrapositive-vs-contradiction-desk.webp">
 <meta property="og:image:width" content="1280">
@@ -31,7 +31,7 @@
   "@type": "Article",
   "headline": "Contrapositive vs proof by contradiction explained",
   "description": "Contrapositive vs proof by contradiction: what each assumes, what it must reach, worked examples, when to choose which, and the converse trap.",
-  "url": "https://highermathguide.com/explainers/contrapositive-vs-contradiction.html",
+  "url": "https://highermathguide.com/explainers/contrapositive-vs-contradiction",
   "author": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -63,7 +63,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "url": "https://highermathguide.com/explainers/contrapositive-vs-contradiction.html",
+  "url": "https://highermathguide.com/explainers/contrapositive-vs-contradiction",
   "publisher": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -114,7 +114,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/explainers/contrapositive-vs-contradiction.html#breadcrumb",
+  "@id": "https://highermathguide.com/explainers/contrapositive-vs-contradiction#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -132,7 +132,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "Contrapositive vs proof by contradiction explained",
-      "item": "https://highermathguide.com/explainers/contrapositive-vs-contradiction.html"
+      "item": "https://highermathguide.com/explainers/contrapositive-vs-contradiction"
     }
   ]
 }
@@ -142,7 +142,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -163,30 +162,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -219,7 +223,7 @@
 </header>
 <figure class="article-photo">
 <img src="../images/contrapositive-vs-contradiction-desk.webp" alt="An open blank grid notebook and a wooden ruler on a desk below an empty whiteboard" width="1280" height="720" loading="lazy" decoding="async">
-<figcaption>Illustrative AI generated photo <a class="src" href="../image-policy/">Source</a></figcaption>
+<figcaption><a class="src" href="../image-policy/">Source</a></figcaption>
 </figure>
 <div class="article-body">
 
@@ -266,7 +270,7 @@ So \(a^2\) is even, and by worked example 1, \(a\) is even. Write \(a = 2c\). Th
 <li><strong>Check for a hidden contrapositive.</strong> Hammack's advice is to use contradiction only when direct and contrapositive approaches do not seem to work, because a proof by contradiction can hide a simpler contrapositive proof. If your contradiction proof assumes \(\sim Q\), deduces \(\sim P\), and then says "but we assumed \(P\)," you have written a contrapositive proof with an extra layer. Delete the layer.</li>
 <li><strong>Prefer clarity.</strong> The MIT notes say indirect proofs can be a little convoluted, so direct proofs are generally preferable for clarity. Pick the method that a reader can follow most easily.</li>
 </ul>
-<p>Both methods lean on negating statements correctly. If the negation of "for all" or "there exists" is still shaky, read <a href="quantifiers-and-negation.html">quantifiers and negation explained</a> first.</p>
+<p>Both methods lean on negating statements correctly. If the negation of "for all" or "there exists" is still shaky, read <a href="quantifiers-and-negation">quantifiers and negation explained</a> first.</p>
 
 <h2>Checkpoints</h2>
 <ol>
@@ -287,15 +291,15 @@ So \(a^2\) is even, and by worked example 1, \(a\) is even. Write \(a = 2c\). Th
 
 <h2>Related reading</h2>
 <ul>
-<li><a href="../pathways/intro-to-proofs.html">Intro to proofs pathway</a> for writing practice</li>
-<li><a href="quantifiers-and-negation.html">Quantifiers and negation explained</a>, the negation rules both methods rely on</li>
-<li><a href="proof-by-induction.html">Proof by induction, explained step by step</a>, another proof template with a fixed structure</li>
-<li><a href="../topics/real-analysis-proofs.html">Real analysis and proofs topic map</a></li>
+<li><a href="../pathways/intro-to-proofs">Intro to proofs pathway</a> for writing practice</li>
+<li><a href="quantifiers-and-negation">Quantifiers and negation explained</a>, the negation rules both methods rely on</li>
+<li><a href="proof-by-induction">Proof by induction, explained step by step</a>, another proof template with a fixed structure</li>
+<li><a href="../topics/real-analysis-proofs">Real analysis and proofs topic map</a></li>
 <li><a href="./">All explainers</a> and the <a href="../sources/">sources</a> page</li>
 </ul>
 
 <h2>Related tools</h2>
-<p>Proof methods do not have a calculator, and that is the point: a table of examples never proves a universal claim. The <a href="../calculators/epsilon-delta-finder.html">epsilon delta finder</a> and the <a href="../calculators/limit-estimator.html">numerical limit estimator</a> are useful scratch pictures for limit proofs, where the written argument still has to be direct, contrapositive or by contradiction.</p>
+<p>Proof methods do not have a calculator, and that is the point: a table of examples never proves a universal claim. The <a href="../calculators/epsilon-delta-finder">epsilon delta finder</a> and the <a href="../calculators/limit-estimator">numerical limit estimator</a> are useful scratch pictures for limit proofs, where the written argument still has to be direct, contrapositive or by contradiction.</p>
 
 <h2>Sources</h2>
 <ul>
@@ -327,6 +331,8 @@ So \(a^2\) is even, and by worked example 1, \(a\) is even. Write \(a = 2c\). Th
 </div>
 </article>
 </div>
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/explainers/proof-by-induction"><img src="/images/lhopitals-rule-desk.webp" width="320" height="180" alt="Student desk with graph paper, pencil, and scientific calculator" loading="lazy" decoding="async"><span>Proof by Induction Explained Step by Step, Higher Math Guide</span></a><a class="rr23c" href="/explainers/quantifiers-and-negation"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A green chalkboard filled with handwritten calculus notes in a quiet study" loading="lazy" decoding="async"><span>Quantifiers and Negation Explained, Higher Math Guide</span></a><a class="rr23c" href="/calculators/epsilon-delta-finder"><img src="/images/calculators.webp" width="320" height="180" alt="A scientific calculator used as a numerical check beside handwritten limits." loading="lazy" decoding="async"><span>Epsilon Delta Finder, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -420,7 +426,7 @@ So \(a^2\) is even, and by worked example 1, \(a\) is even. Write \(a = 2c\). Th
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

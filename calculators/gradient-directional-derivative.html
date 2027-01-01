@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gradient and Directional Derivative, Higher Math Guide</title>
 <meta name="description" content="Estimate partial derivatives, the gradient, and a directional derivative at a point. A browser tool for functions of two or three variables.">
-<link rel="canonical" href="https://highermathguide.com/calculators/gradient-directional-derivative.html">
+<link rel="canonical" href="https://highermathguide.com/calculators/gradient-directional-derivative">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="Gradient and Directional Derivative, Higher Math Guide">
 <meta property="og:description" content="Estimate partial derivatives, the gradient, and a directional derivative at a point. A browser tool for functions of two or three variables.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://highermathguide.com/calculators/gradient-directional-derivative.html">
+<meta property="og:url" content="https://highermathguide.com/calculators/gradient-directional-derivative">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/calculators.webp">
 <meta property="og:image:width" content="1280">
@@ -33,10 +33,10 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://highermathguide.com/calculators/gradient-directional-derivative.html#webpage",
+      "@id": "https://highermathguide.com/calculators/gradient-directional-derivative#webpage",
       "name": "Gradient and Directional Derivative Calculator",
       "description": "Estimate partial derivatives, the gradient, and a directional derivative at a point. A browser tool for functions of two or three variables.",
-      "url": "https://highermathguide.com/calculators/gradient-directional-derivative.html",
+      "url": "https://highermathguide.com/calculators/gradient-directional-derivative",
       "isPartOf": {
         "@type": "WebSite",
         "name": "Higher Math Guide",
@@ -51,8 +51,8 @@
     },
     {
       "@type": "FAQPage",
-      "@id": "https://highermathguide.com/calculators/gradient-directional-derivative.html#faq",
-      "url": "https://highermathguide.com/calculators/gradient-directional-derivative.html",
+      "@id": "https://highermathguide.com/calculators/gradient-directional-derivative#faq",
+      "url": "https://highermathguide.com/calculators/gradient-directional-derivative",
       "mainEntity": [
         {
           "@type": "Question",
@@ -109,9 +109,9 @@
     },
     {
       "@type": "WebApplication",
-      "@id": "https://highermathguide.com/calculators/gradient-directional-derivative.html#app",
+      "@id": "https://highermathguide.com/calculators/gradient-directional-derivative#app",
       "name": "Gradient and Directional Derivative Calculator",
-      "url": "https://highermathguide.com/calculators/gradient-directional-derivative.html",
+      "url": "https://highermathguide.com/calculators/gradient-directional-derivative",
       "description": "Estimate partial derivatives, the gradient, and a directional derivative at a point. A browser tool for functions of two or three variables.",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Any",
@@ -140,7 +140,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/calculators/gradient-directional-derivative.html#breadcrumb",
+  "@id": "https://highermathguide.com/calculators/gradient-directional-derivative#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -158,7 +158,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "Gradient and directional derivative calculator",
-      "item": "https://highermathguide.com/calculators/gradient-directional-derivative.html"
+      "item": "https://highermathguide.com/calculators/gradient-directional-derivative"
     }
   ]
 }
@@ -168,7 +168,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -189,30 +188,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -253,7 +257,7 @@
 <div class="article-body">
 <p>This tool estimates the gradient of a function of two or three variables at one point. If you also type a direction, it estimates the directional derivative in that direction. You type $f(x,y)$ or $f(x,y,z)$, a point, and an optional direction vector. Each partial derivative is a central difference. The numbers are numerical approximations, not a symbolic derivative.</p>
 <p>The estimate is useful when $f$ is smooth near the point, and when the step is small enough that each slice looks like a tangent, yet large enough that rounding does not swallow the change in $f$. The boxes start with step $0.001$.</p>
-<p>This is not a computer algebra system. It does not simplify a formula, it does not prove that the partial derivatives exist, and it does not solve a constrained optimization. For the picture of steepest ascent, read <a href="../topics/multivariable-vector-calculus.html">multivariable and vector calculus</a>. For why two gradients line up at a constrained optimum, read <a href="../explainers/lagrange-multipliers-intuition.html">Lagrange multipliers intuition</a>.</p>
+<p>This is not a computer algebra system. It does not simplify a formula, it does not prove that the partial derivatives exist, and it does not solve a constrained optimization. For the picture of steepest ascent, read <a href="../topics/multivariable-vector-calculus">multivariable and vector calculus</a>. For why two gradients line up at a constrained optimum, read <a href="../explainers/lagrange-multipliers-intuition">Lagrange multipliers intuition</a>.</p>
 <p>Allowed pieces: numbers, the variables $x$, $y$, and $z$, plus, minus, times, divide, powers, parentheses, and $\sin$, $\cos$, $\tan$, $\mathrm{sqrt}$, $\mathrm{abs}$, $\log$ (natural), $\exp$, $\pi$, $e$. Type them as <code>sin</code>, <code>cos</code>, <code>tan</code>, <code>sqrt</code>, <code>abs</code>, <code>log</code>, <code>exp</code>, <code>pi</code>, <code>e</code>. Write a times sign between variables. The letters <code>xy</code> are not the product <code>x*y</code>.</p>
 </div>
 
@@ -313,7 +317,7 @@
 <p>Treat the output as a probe. Change the step by a factor of ten and compute again. If the stable digits hold, you are probably near the slope. If they jump, you are seeing rounding, or a kink the tangent cannot settle on. Units still belong to you. A temperature gradient is degrees per unit distance. The page does not know the units.</p>
 <h2>Worked examples</h2>
 <p><span class="example-label">Paraboloid</span> $f(x,y)=x^{2}+y^{2}$ at $(1,2)$, direction $(3,4)$. This is a bowl with its bottom at the origin. The gradient $(2,4)$ points away from the bottom, and straight up the bowl. The magnitude printed to the usual rounding is $4.472135955$, which is $\sqrt{20}$. The directional derivative is $4.4$.</p>
-<p><span class="example-label">Temperature map</span> $T(x,y)=70+2x-y$ at $(1,3)$, facing east along $(1,0)$. This is the temperature field from the <a href="../topics/multivariable-vector-calculus.html">multivariable pillar</a>, with $x$ east and $y$ north. The gradient is $(2,-1)$ at every point. One unit east raises the reading by $2$. One unit north lowers it by $1$. Facing east, the directional derivative is $2$. The fastest rate of increase is $\sqrt{5}$.</p>
+<p><span class="example-label">Temperature map</span> $T(x,y)=70+2x-y$ at $(1,3)$, facing east along $(1,0)$. This is the temperature field from the <a href="../topics/multivariable-vector-calculus">multivariable pillar</a>, with $x$ east and $y$ north. The gradient is $(2,-1)$ at every point. One unit east raises the reading by $2$. One unit north lowers it by $1$. Facing east, the directional derivative is $2$. The fastest rate of increase is $\sqrt{5}$.</p>
 <p><span class="example-label">Hill elevation</span> $f(x,y)=100-x^{2}-2y^{2}$ at $(1,1)$, facing east along $(1,0)$. The peak is at the origin, where the height is $100$. At $(1,1)$ the gradient is $(-2,-4)$, which points back toward the peak, not farther downhill. Facing east, the directional derivative is $-2$, so this step loses height.</p>
 <p><span class="example-label">Three variables</span> $f(x,y,z)=xy+z^{2}$ at $(1,2,3)$, direction $(0,0,1)$. The gradient is $(y,x,2z)=(2,1,6)$. Walking along the positive $z$ axis, the directional derivative is $6$, the same number as the partial derivative with respect to $z$. The partial derivatives in $x$ and $y$ do not contribute, because this direction has no $x$ or $y$ component.</p>
 <h2>What the gradient is telling you</h2>
@@ -330,9 +334,24 @@
 <li>Using the zero vector as a direction. It has no length and no direction. Dividing by its length would be division by zero. The page refuses it. Leave the boxes blank when you only want the gradient.</li>
 <li>A step that is too large or too small. A step near $1$ follows a long secant on each slice. A step near $10^{-16}$ can make the two sample points the same number in floating point, so the quotient becomes junk. A tail of zeros with a stray last digit, such as $2.0000000001$ when the slope is $2$, is floating point dust. Change the step by a factor of ten. If the stable digits hold, trust those digits.</li>
 </ul>
+<!-- method-notes-start -->
+<h2 id="derivation">Derivation</h2>
+<p>A partial derivative with respect to one variable holds the others fixed. The gradient is the vector of those partials. Where it is not zero, its direction is steepest ascent and its length is that rate. The directional derivative in the direction of a unit vector $u$ is the dot product of the gradient with $u$. This page estimates each partial by a central difference with step $h$, namely $[f(\text{plus }h)-f(\text{minus }h)]/(2h)$. If the direction you type is not already a unit vector, the page divides by its length before that dot product.</p>
+<p>Hand check $f(x,y)=x^{2}+y^{2}$ at $(1,2)$. The gradient is $(2,4)$. The direction $(3,4)$ has length $5$, so the unit vector is $(3/5,4/5)$. The directional derivative is $22/5$. For this polynomial the third derivatives vanish, so the central difference is exact aside from rounding.</p>
+<h2 id="assumptions">Assumptions</h2>
+<p>$f$ is finite on both sides of the point in each active variable. The step $h$ is positive and at most $1$. A direction is either filled in every component or left entirely blank. Two variables do not use $z$. Multiplication needs a sign: $xy$ is not $x$ times $y$, and $2x$ is not $2$ times $x$.</p>
+<h2 id="failure-cases">Failure cases</h2>
+<p>A sample that is not finite, a zero direction vector, and a blank component of an otherwise filled direction all stop the run. At a kink the two sided samples can exist while the partial does not, and a central difference can still print a number. The output is an estimate, not a symbolic derivative. Leaving the direction blank reports the gradient and does not invent a directional derivative.</p>
+<h2 id="method-sources">Sources</h2>
+<ul class="source-list">
+<li><a href="https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient" rel="noopener">OpenStax Calculus Volume 3, directional derivatives and the gradient</a></li>
+<li><a href="https://tutorial.math.lamar.edu/Classes/CalcIII/DirectionalDeriv.aspx" rel="noopener">Paul Dawkins, Online Math Notes, directional derivatives</a></li>
+</ul>
+<p>Checked on 6 December 2026.</p>
+<!-- method-notes-end -->
 <h2>Related reading</h2>
-<p>The map of the course is <a href="../topics/multivariable-vector-calculus.html">multivariable and vector calculus</a>. The short lines are <a href="../glossary/#gradient">gradient</a> and <a href="../glossary/#partial-derivative">partial derivative</a>. Constrained optima, where the gradient of the objective is parallel to the gradient of the constraint, are on <a href="../explainers/lagrange-multipliers-intuition.html">Lagrange multipliers intuition</a>. When the output is several numbers rather than one, the derivative is a matrix. That story is <a href="../explainers/jacobian-matrices-plain-language.html">Jacobian matrices in plain language</a>.</p>
-<p>After the gradient is on your paper, the <a href="vector-ops.html">vector operations calculator</a> checks a dot product, a magnitude, or a unit vector. A field given by components, when you want divergence or curl rather than a gradient, belongs on the <a href="divergence-curl.html">divergence and curl calculator</a>. A single variable slope, with every other input held fixed by you, belongs on the <a href="numerical-derivative.html">numerical derivative calculator</a>.</p>
+<p>The map of the course is <a href="../topics/multivariable-vector-calculus">multivariable and vector calculus</a>. The short lines are <a href="../glossary/#gradient">gradient</a> and <a href="../glossary/#partial-derivative">partial derivative</a>. Constrained optima, where the gradient of the objective is parallel to the gradient of the constraint, are on <a href="../explainers/lagrange-multipliers-intuition">Lagrange multipliers intuition</a>. When the output is several numbers rather than one, the derivative is a matrix. That story is <a href="../explainers/jacobian-matrices-plain-language">Jacobian matrices in plain language</a>.</p>
+<p>After the gradient is on your paper, the <a href="vector-ops">vector operations calculator</a> checks a dot product, a magnitude, or a unit vector. A field given by components, when you want divergence or curl rather than a gradient, belongs on the <a href="divergence-curl">divergence and curl calculator</a>. A single variable slope, with every other input held fixed by you, belongs on the <a href="numerical-derivative">numerical derivative calculator</a>.</p>
 <div class="callout warning"><strong>Disclaimer.</strong> Educational estimate only. This page is not a computer algebra system and not a proof. See the <a href="../disclaimer/">site disclaimer</a> and the <a href="../faq/#calculators">FAQ on calculators versus understanding</a>.</div>
 </div>
 
@@ -362,15 +381,17 @@
 <a class="btn" href="../contact/">Suggest a topic or tool</a>
 </div>
 <div class="related"><h2>Related tools and explainers</h2><ul>
-<li><a href="../topics/multivariable-vector-calculus.html">Multivariable and vector calculus</a></li>
-<li><a href="../explainers/lagrange-multipliers-intuition.html">Lagrange multipliers intuition</a></li>
-<li><a href="vector-ops.html">Vector operations calculator</a></li>
-<li><a href="divergence-curl.html">Divergence and curl calculator</a></li>
-<li><a href="../explainers/jacobian-matrices-plain-language.html">Jacobian matrices in plain language</a></li>
+<li><a href="../topics/multivariable-vector-calculus">Multivariable and vector calculus</a></li>
+<li><a href="../explainers/lagrange-multipliers-intuition">Lagrange multipliers intuition</a></li>
+<li><a href="vector-ops">Vector operations calculator</a></li>
+<li><a href="divergence-curl">Divergence and curl calculator</a></li>
+<li><a href="../explainers/jacobian-matrices-plain-language">Jacobian matrices in plain language</a></li>
 </ul></div>
 </article>
 </div>
 
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/calculators/numerical-derivative"><img src="/images/calculators.webp" width="320" height="180" alt="A scientific calculator and pencils on a wooden desk." loading="lazy" decoding="async"><span>Numerical Derivative Calculator, Higher Math Guide</span></a><a class="rr23c" href="/calculators/divergence-curl"><img src="/images/calculators.webp" width="320" height="180" alt="Handwritten equations beside a scientific calculator." loading="lazy" decoding="async"><span>Divergence and Curl Calculator, Higher Math Guide</span></a><a class="rr23c" href="/calculators/vector-ops"><img src="/images/calculators.webp" width="320" height="180" alt="Pencils, a calculator, and vector notes on a desk." loading="lazy" decoding="async"><span>Vector Operations Calculator, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -464,7 +485,7 @@
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

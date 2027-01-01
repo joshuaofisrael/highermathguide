@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>U-substitution explained step by step: Higher Math Guide</title>
 <meta name="description" content="How u-substitution reverses the chain rule: choosing u, rewriting du, adjusting constants, changing the limits of a definite integral, and common mistakes.">
-<link rel="canonical" href="https://highermathguide.com/explainers/u-substitution-explained.html">
+<link rel="canonical" href="https://highermathguide.com/explainers/u-substitution-explained">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="U-substitution explained step by step: Higher Math Guide">
 <meta property="og:description" content="How u-substitution reverses the chain rule: choosing u, rewriting du, adjusting constants, changing the limits of a definite integral, and common mistakes.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/u-substitution-explained.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/u-substitution-explained">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/u-substitution-keys.webp">
 <meta property="og:image:width" content="1280">
@@ -31,7 +31,7 @@
   "@type": "Article",
   "headline": "U-substitution explained step by step",
   "description": "How u-substitution reverses the chain rule: choosing u, rewriting du, adjusting constants, changing the limits of a definite integral, and common mistakes.",
-  "url": "https://highermathguide.com/explainers/u-substitution-explained.html",
+  "url": "https://highermathguide.com/explainers/u-substitution-explained",
   "author": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -63,7 +63,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "url": "https://highermathguide.com/explainers/u-substitution-explained.html",
+  "url": "https://highermathguide.com/explainers/u-substitution-explained",
   "publisher": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -131,7 +131,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "U-substitution explained step by step",
-      "item": "https://highermathguide.com/explainers/u-substitution-explained.html"
+      "item": "https://highermathguide.com/explainers/u-substitution-explained"
     }
   ]
 }
@@ -141,7 +141,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -162,30 +161,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -218,7 +222,7 @@
 </header>
 <figure class="article-photo">
 <img src="../images/u-substitution-keys.webp" alt="A hand holding a brass key above a wooden desk beside an open blank notebook" width="1280" height="720" loading="lazy" decoding="async">
-<figcaption>Illustrative AI generated photo <a class="src" href="../image-policy/">Source</a></figcaption>
+<figcaption><a class="src" href="../image-policy/">Source</a></figcaption>
 </figure>
 <div class="article-body">
 <p><strong>U-substitution</strong> is the chain rule run backwards. The chain rule says $\frac{d}{dx}F(g(x)) = F'(g(x))\,g'(x)$. So whenever an integrand looks like $f(g(x))\,g'(x)$, an inner function times the derivative of that inner function, its antiderivative is $F(g(x)) + C$. Writing $u = g(x)$ and $du = g'(x)\,dx$ makes that pattern easy to see. OpenStax Calculus Volume 1 states it as
@@ -252,7 +256,7 @@ which OpenStax simplifies to $\frac{2}{3}(x-1)^{1/2}(x+2) + C$.</p>
 <h2>Definite integrals: change the limits</h2>
 <p>For a definite integral, change the limits to $u$ values: $\int_a^b f(g(x))\,g'(x)\,dx = \int_{g(a)}^{g(b)} f(u)\,du$. OpenStax evaluates $\int_0^1 x^2(1+2x^3)^5\,dx$ with $u = 1 + 2x^3$, $du = 6x^2\,dx$. When $x = 0$, $u = 1$; when $x = 1$, $u = 3$. So
 $$\frac{1}{6}\int_1^3 u^5\,du = \frac{1}{36}\left(3^6 - 1^6\right) = \frac{182}{9}.$$
-No substituting back is needed, because the limits already belong to $u$. This rests on the <a href="fundamental-theorem-of-calculus.html">fundamental theorem of calculus</a>.</p>
+No substituting back is needed, because the limits already belong to $u$. This rests on the <a href="fundamental-theorem-of-calculus">fundamental theorem of calculus</a>.</p>
 
 <h2>Checkpoints</h2>
 <ol>
@@ -272,10 +276,10 @@ No substituting back is needed, because the limits already belong to $u$. This r
 
 <h2>Related reading</h2>
 <ul>
-<li><a href="chain-rule-intuition.html">Chain rule intuition</a>, the rule substitution reverses</li>
-<li><a href="integration-by-parts-intuition.html">Integration by parts intuition</a> and <a href="partial-fractions-intuition.html">partial fractions intuition</a></li>
-<li><a href="fundamental-theorem-of-calculus.html">The fundamental theorem of calculus</a></li>
-<li><a href="../topics/calculus-foundations.html">Calculus foundations topic map</a>, <a href="./">all explainers</a> and the <a href="../sources/">sources</a> page</li>
+<li><a href="chain-rule-intuition">Chain rule intuition</a>, the rule substitution reverses</li>
+<li><a href="integration-by-parts-intuition">Integration by parts intuition</a> and <a href="partial-fractions-intuition">partial fractions intuition</a></li>
+<li><a href="fundamental-theorem-of-calculus">The fundamental theorem of calculus</a></li>
+<li><a href="../topics/calculus-foundations">Calculus foundations topic map</a>, <a href="./">all explainers</a> and the <a href="../sources/">sources</a> page</li>
 </ul>
 
 <h2>Sources</h2>
@@ -306,6 +310,8 @@ No substituting back is needed, because the limits already belong to $u$. This r
 </article>
 
 </div>
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/explainers/chain-rule-intuition"><img src="/images/chain-rule-intuition-desk.webp" width="320" height="180" alt="Open grid notebook and wooden ruler on a desk beside a blank whiteboard" loading="lazy" decoding="async"><span>The Chain Rule Explained with Intuition, Higher Math Guide</span></a><a class="rr23c" href="/explainers/fundamental-theorem-of-calculus"><img src="/images/fundamental-theorem-blackboard.webp" width="320" height="180" alt="A chalk curve and a straight line joining two points on a classroom blackboard" loading="lazy" decoding="async"><span>The fundamental theorem of calculus explained: Higher Math Guide</span></a><a class="rr23c" href="/explainers/integration-by-parts-intuition"><img src="/images/integration-by-parts-desk.webp" width="320" height="180" alt="Open grid notebook and wooden ruler on a desk beside a blank whiteboard" loading="lazy" decoding="async"><span>Integration by Parts Intuition, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -399,7 +405,7 @@ No substituting back is needed, because the limits already belong to $u$. This r
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

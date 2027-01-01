@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gram Schmidt Process Explained with Examples, Higher Math Guide</title>
 <meta name="description" content="How the Gram Schmidt process turns any basis into an orthogonal or orthonormal one, why it works, three worked examples and the common mistakes.">
-<link rel="canonical" href="https://highermathguide.com/explainers/gram-schmidt-process.html">
+<link rel="canonical" href="https://highermathguide.com/explainers/gram-schmidt-process">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="Gram Schmidt Process Explained with Examples, Higher Math Guide">
 <meta property="og:description" content="How the Gram Schmidt process turns any basis into an orthogonal or orthonormal one, why it works, three worked examples and the common mistakes.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/gram-schmidt-process.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/gram-schmidt-process">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/gram-schmidt-gold-traces.webp">
 <meta property="og:image:width" content="1280">
@@ -31,7 +31,7 @@
   "@type": "Article",
   "headline": "The Gram Schmidt process explained",
   "description": "How the Gram Schmidt process turns any basis into an orthogonal or orthonormal one, why it works, three worked examples and the common mistakes.",
-  "url": "https://highermathguide.com/explainers/gram-schmidt-process.html",
+  "url": "https://highermathguide.com/explainers/gram-schmidt-process",
   "author": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -63,7 +63,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "url": "https://highermathguide.com/explainers/gram-schmidt-process.html",
+  "url": "https://highermathguide.com/explainers/gram-schmidt-process",
   "publisher": {
     "@type": "Organization",
     "@id": "https://highermathguide.com/#organization",
@@ -114,7 +114,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/explainers/gram-schmidt-process.html#breadcrumb",
+  "@id": "https://highermathguide.com/explainers/gram-schmidt-process#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -132,7 +132,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "The Gram Schmidt process explained",
-      "item": "https://highermathguide.com/explainers/gram-schmidt-process.html"
+      "item": "https://highermathguide.com/explainers/gram-schmidt-process"
     }
   ]
 }
@@ -142,7 +142,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -163,30 +162,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -219,11 +223,11 @@
 </header>
 <figure class="article-photo">
 <img src="../images/gram-schmidt-gold-traces.webp" alt="Gold circuit traces branching across a dark blue board, lit by small glowing points" width="1280" height="720" loading="lazy" decoding="async">
-<figcaption>Illustrative AI generated photo <a class="src" href="../image-policy/">Source</a></figcaption>
+<figcaption><a class="src" href="../image-policy/">Source</a></figcaption>
 </figure>
 <div class="article-body">
-<p>The <strong>Gram Schmidt process</strong> takes any <a href="basis-and-dimension.html">basis</a> of a subspace of $\mathbb{R}^n$ and turns it, one vector at a time, into an <strong>orthogonal basis</strong> for the same subspace: a basis whose vectors are all perpendicular to each other. The idea is simple. Keep the first vector. From each later vector, subtract its shadow (its projection) on the directions you already have, and keep what is left. Divide each result by its length and you have an <strong>orthonormal basis</strong>.</p>
-<p>Every dot on this page is the ordinary inner product. A weighted product can move which pairs are perpendicular. The four properties, and an exact numerical check of that disagreement, are on <a href="inner-product-spaces.html">inner product spaces</a>.</p>
+<p>The <strong>Gram Schmidt process</strong> takes any <a href="basis-and-dimension">basis</a> of a subspace of $\mathbb{R}^n$ and turns it, one vector at a time, into an <strong>orthogonal basis</strong> for the same subspace: a basis whose vectors are all perpendicular to each other. The idea is simple. Keep the first vector. From each later vector, subtract its shadow (its projection) on the directions you already have, and keep what is left. Divide each result by its length and you have an <strong>orthonormal basis</strong>.</p>
+<p>Every dot on this page is the ordinary inner product. A weighted product can move which pairs are perpendicular. The four properties, and an exact numerical check of that disagreement, are on <a href="inner-product-spaces">inner product spaces</a>.</p>
 
 <h2>Without the fog</h2>
 <p>Imagine two arrows that point in roughly the same direction. They span a plane, but they overlap: part of the second arrow repeats the first. Gram Schmidt removes the overlap. It splits the second arrow into a piece along the first arrow and a piece at right angles to it, and keeps only the right angle piece. Nothing is lost, because the piece you threw away was already reachable from the first arrow.</p>
@@ -231,7 +235,7 @@
 
 <h2>Why orthogonal bases are worth having</h2>
 <ul>
-<li><strong>They are automatically independent.</strong> Hefferon's Theorem 2.2 (Chapter Three, Section VI.2) says a set of nonzero, mutually orthogonal vectors is <a href="linear-independence-explained.html">linearly independent</a>. Dot the equation $c_1\mathbf{v}_1 + \dots + c_k\mathbf{v}_k = \mathbf{0}$ with $\mathbf{v}_i$ and every term but one vanishes, leaving $c_i(\mathbf{v}_i \cdot \mathbf{v}_i) = 0$, so $c_i = 0$.</li>
+<li><strong>They are automatically independent.</strong> Hefferon's Theorem 2.2 (Chapter Three, Section VI.2) says a set of nonzero, mutually orthogonal vectors is <a href="linear-independence-explained">linearly independent</a>. Dot the equation $c_1\mathbf{v}_1 + \dots + c_k\mathbf{v}_k = \mathbf{0}$ with $\mathbf{v}_i$ and every term but one vanishes, leaving $c_i(\mathbf{v}_i \cdot \mathbf{v}_i) = 0$, so $c_i = 0$.</li>
 <li><strong>Coordinates become dot products.</strong> Margalit and Rabinoff's Interactive Linear Algebra (Section 6.4) gives the recipe: if $\{\mathbf{u}_1, \dots, \mathbf{u}_m\}$ is an orthogonal basis and $\mathbf{x}$ is in the subspace, the coordinate on $\mathbf{u}_i$ is $\dfrac{\mathbf{x}\cdot\mathbf{u}_i}{\mathbf{u}_i\cdot\mathbf{u}_i}$. No row reduction is needed. With an orthonormal basis the coordinate is just $\mathbf{x}\cdot\mathbf{u}_i$.</li>
 <li><strong>Projections become a sum.</strong> The same section's Projection Formula writes the projection of any $\mathbf{x}$ onto the subspace as the sum of those terms times $\mathbf{u}_i$, again only when the basis is orthogonal.</li>
 </ul>
@@ -239,22 +243,26 @@
 <div class="card-grid" aria-label="Related reading">
 <article class="card">
 <img class="card-thumb" src="../images/inner-product-spaces-blackboard.webp" width="1280" height="720" alt="A framed chalkboard with a chalk arc and a straight chord between two small circles" loading="lazy" decoding="async">
-<h3><a href="inner-product-spaces.html">Inner product spaces</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="inner-product-spaces">Inner product spaces</a></h3>
 <p>Why a weighted product can call a different pair orthogonal than the dots on this page.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/orthogonal-projection-blackboard.webp" width="1280" height="720" alt="A green classroom blackboard with a smooth chalk curve crossing a straight horizontal chalk line" loading="lazy" decoding="async">
-<h3><a href="orthogonal-projection-least-squares.html">Orthogonal projection and least squares</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="orthogonal-projection-least-squares">Orthogonal projection and least squares</a></h3>
 <p>Reuse an orthogonal basis to project, then meet the normal equations when the basis is not orthogonal.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/change-of-basis-two-maps.webp" width="1280" height="720" alt="Two printed copies of the same coloured map at different angles on a table" loading="lazy" decoding="async">
-<h3><a href="change-of-basis.html">Change of basis explained</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="change-of-basis">Change of basis explained</a></h3>
 <p>An orthonormal basis makes the change of basis inverse a transpose.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/basis-dimension-light-strands.webp" width="1280" height="720" alt="Glowing purple and cyan light strands curving through darkness" loading="lazy" decoding="async">
-<h3><a href="basis-and-dimension.html">Basis and dimension explained</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="basis-and-dimension">Basis and dimension explained</a></h3>
 <p>The spanning independent set this process rewrites, without changing the subspace.</p>
 </article>
 </div>
@@ -312,39 +320,43 @@
 
 <h2>Related reading</h2>
 <ul>
-<li>Next: <a href="orthogonal-projection-least-squares.html">orthogonal projection and least squares explained</a>, which reuses the orthogonal vectors from worked example 3 above to project onto a plane.</li>
-<li><a href="basis-and-dimension.html">Basis and dimension explained</a> and <a href="linear-independence-explained.html">linear independence explained</a></li>
-<li><a href="change-of-basis.html">Change of basis explained</a>, where an orthonormal basis makes the change of basis matrix's inverse just its transpose</li>
-<li><a href="what-is-a-vector-space.html">What is a vector space?</a> and <a href="rank-nullity-theorem.html">the rank nullity theorem</a></li>
-<li><a href="row-reduction-rref-intuition.html">Row reduction (RREF) intuition</a> and <a href="eigenvalues-plain-language.html">eigenvalues in plain language</a></li>
-<li><a href="../topics/linear-algebra.html">Linear algebra topic map</a> and the <a href="../pathways/linear-algebra-first-course.html">linear algebra first course pathway</a></li>
+<li>Next: <a href="orthogonal-projection-least-squares">orthogonal projection and least squares explained</a>, which reuses the orthogonal vectors from worked example 3 above to project onto a plane.</li>
+<li><a href="basis-and-dimension">Basis and dimension explained</a> and <a href="linear-independence-explained">linear independence explained</a></li>
+<li><a href="change-of-basis">Change of basis explained</a>, where an orthonormal basis makes the change of basis matrix's inverse just its transpose</li>
+<li><a href="what-is-a-vector-space">What is a vector space?</a> and <a href="rank-nullity-theorem">the rank nullity theorem</a></li>
+<li><a href="row-reduction-rref-intuition">Row reduction (RREF) intuition</a> and <a href="eigenvalues-plain-language">eigenvalues in plain language</a></li>
+<li><a href="../topics/linear-algebra">Linear algebra topic map</a> and the <a href="../pathways/linear-algebra-first-course">linear algebra first course pathway</a></li>
 <li><a href="../glossary/#basis">Glossary: basis</a>, <a href="../glossary/#span">span</a>, <a href="../glossary/#vector">vector</a>, <a href="../glossary/#inner-product">inner product</a>, <a href="./">all explainers</a> and the <a href="../sources/">sources</a> page</li>
 </ul>
 <div class="card-grid" aria-label="Related reading at end">
 <article class="card">
 <img class="card-thumb" src="../images/inner-product-spaces-blackboard.webp" width="1280" height="720" alt="A framed chalkboard with a chalk arc and a straight chord between two small circles" loading="lazy" decoding="async">
-<h3><a href="inner-product-spaces.html">Inner product spaces</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="inner-product-spaces">Inner product spaces</a></h3>
 <p>The dot product is one inner product. Cauchy Schwarz for a second product, checked by integers.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/linear-independence-whiteboard.webp" width="1280" height="720" alt="Three people seen from behind studying a large whiteboard covered in abstract arrows and circles in a bright office" loading="lazy" decoding="async">
-<h3><a href="linear-independence-explained.html">Linear independence explained</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="linear-independence-explained">Linear independence explained</a></h3>
 <p>Why a zero remainder in Gram Schmidt means the next vector was redundant.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/diagonalization-brass-key-notebook.webp" width="1280" height="720" alt="A brass key resting on an open notebook with blank pages" loading="lazy" decoding="async">
-<h3><a href="diagonalization.html">Diagonalization explained</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="diagonalization">Diagonalization explained</a></h3>
 <p>A real symmetric matrix has an eigenbasis that is orthonormal for the dot product.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/hero-chalkboard.webp" width="1280" height="720" alt="A chalkboard with handwritten matrices and linear algebra notes" loading="lazy" decoding="async">
-<h3><a href="eigenvalues-plain-language.html">Eigenvalues in plain language</a></h3>
+<p class="card-src"><a class="src" href="../image-policy/">Image source</a></p>
+<h3><a href="eigenvalues-plain-language">Eigenvalues in plain language</a></h3>
 <p>The stretch factors behind that symmetric eigenbasis.</p>
 </article>
 </div>
 
 <h2>Related tools</h2>
-<p>The <a href="../calculators/gram-schmidt.html">Gram Schmidt calculator</a> runs the process with steps for vectors you enter, so you can check the worked examples above. Work one small example by hand first, then check.</p>
+<p>The <a href="../calculators/gram-schmidt">Gram Schmidt calculator</a> runs the process with steps for vectors you enter, so you can check the worked examples above. Work one small example by hand first, then check.</p>
 
 <h2>Sources</h2>
 <ul>
@@ -376,6 +388,8 @@
 </article>
 
 </div>
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/calculators/gram-schmidt"><img src="/images/calculators.webp" width="320" height="180" alt="A calculator and handwritten orthogonal vectors on a wooden desk." loading="lazy" decoding="async"><span>Gram Schmidt Calculator with Steps, Higher Math Guide</span></a><a class="rr23c" href="/explainers/basis-and-dimension"><img src="/images/basis-dimension-light-strands.webp" width="320" height="180" alt="Glowing purple and cyan light strands curving through darkness" loading="lazy" decoding="async"><span>Basis and Dimension of a Vector Space Explained, Higher Math Guide</span></a><a class="rr23c" href="/explainers/change-of-basis"><img src="/images/change-of-basis-two-maps.webp" width="320" height="180" alt="Two printed copies of the same coloured map at different angles on a table" loading="lazy" decoding="async"><span>Change of Basis Explained, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -469,7 +483,7 @@
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

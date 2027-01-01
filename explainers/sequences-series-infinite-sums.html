@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sequences, Series, and Infinite Sums, Higher Math Guide</title>
 <meta name="description" content="Infinite sums as limits of partial sums, including geometric, harmonic, and telescoping series, plus absolute and conditional convergence.">
-<link rel="canonical" href="https://highermathguide.com/explainers/sequences-series-infinite-sums.html">
+<link rel="canonical" href="https://highermathguide.com/explainers/sequences-series-infinite-sums">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="Sequences, Series, and Infinite Sums, Higher Math Guide">
 <meta property="og:description" content="Infinite sums as limits of partial sums, including geometric, harmonic, and telescoping series, plus absolute and conditional convergence.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://highermathguide.com/explainers/sequences-series-infinite-sums.html">
+<meta property="og:url" content="https://highermathguide.com/explainers/sequences-series-infinite-sums">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/hero-chalkboard.webp">
 <meta property="og:image:width" content="1280">
@@ -34,7 +34,7 @@
       "@type": "Article",
       "headline": "Sequences, Series, and Infinite Sums",
       "description": "Infinite sums as limits of partial sums, including geometric, harmonic, and telescoping series, plus absolute and conditional convergence.",
-      "url": "https://highermathguide.com/explainers/sequences-series-infinite-sums.html",
+      "url": "https://highermathguide.com/explainers/sequences-series-infinite-sums",
       "author": {
         "@type": "Organization",
         "@id": "https://highermathguide.com/#organization",
@@ -64,7 +64,7 @@
     },
     {
       "@type": "FAQPage",
-      "url": "https://highermathguide.com/explainers/sequences-series-infinite-sums.html",
+      "url": "https://highermathguide.com/explainers/sequences-series-infinite-sums",
       "publisher": {
         "@type": "Organization",
         "@id": "https://highermathguide.com/#organization",
@@ -126,7 +126,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/explainers/sequences-series-infinite-sums.html#breadcrumb",
+  "@id": "https://highermathguide.com/explainers/sequences-series-infinite-sums#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -144,7 +144,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "Sequences, series, and when infinite sums make sense",
-      "item": "https://highermathguide.com/explainers/sequences-series-infinite-sums.html"
+      "item": "https://highermathguide.com/explainers/sequences-series-infinite-sums"
     }
   ]
 }
@@ -154,7 +154,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -175,30 +174,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -237,7 +241,7 @@
 </figure>
 <div class="article-body">
 <p>An infinite sum is not a mystical elongated plus sign. It is a <a href="../glossary/#limit">limit</a> of <a href="../glossary/#partial-sum">partial sums</a>. If those partial sums approach a number, the <a href="../glossary/#series">series</a> <a href="../glossary/#convergence">converges</a> and we assign that number as the sum. If they wander or blow up, the series diverges, and writing a “total” is meaningless in the usual sense.</p>
-<p>This page is about that meaning. It is not a catalog of tests. For comparison, ratio, and root tests, and for the cases where a test stays silent, use the companion explainer <a href="convergence-tests-series.html">convergence tests for series</a>. The two pages share a subject. They answer different questions. The precise language of "arbitrarily close" is the epsilon delta negotiation on <a href="epsilon-delta-intuition.html">epsilon delta intuition</a>, with an index $N$ in place of a window $\delta$. This reading sits in the <a href="./">explainer library</a>.</p>
+<p>This page is about that meaning. It is not a catalog of tests. For comparison, ratio, and root tests, and for the cases where a test stays silent, use the companion explainer <a href="convergence-tests-series">convergence tests for series</a>. The two pages share a subject. They answer different questions. The precise language of "arbitrarily close" is the epsilon delta negotiation on <a href="epsilon-delta-intuition">epsilon delta intuition</a>, with an index $N$ in place of a window $\delta$. This reading sits in the <a href="./">explainer library</a>.</p>
 
 <h2>Sequences first</h2>
 <p>A <a href="../glossary/#sequence">sequence</a> $(a_n)$ is an ordered list of numbers. It converges to $L$ when terms eventually stay arbitrarily close to $L$. You do not need a closed formula for $a_n$ to understand the claim. You need the idea that after some index, every later term sits inside a chosen tolerance of $L$.</p>
@@ -259,22 +263,22 @@
 
 <h2>An arithmetic total that cannot stay finite</h2>
 <p><span class="example-label">Example</span> The list $1,2,3,4,\ldots$ is arithmetic. The finite formula $s_N=N(N+1)/2$ is correct, and it answers only a finite question. As $N$ grows, $s_N$ grows without bound. The infinite sum does not exist as a real number. You can see the failure before you remember the formula. The terms themselves go to infinity, so they do not go to $0$, and the term test already says the series diverges.</p>
-<p>The same warning covers any arithmetic list whose terms do not all vanish. A common step $d\neq 0$ forces the terms to walk away from $0$ in at least one direction. The finite formula on the <a href="../calculators/sequence-series.html">sequence calculator</a> will happily print a large $S_n$. That printout is the partial sum. It is not permission to write an infinite total.</p>
+<p>The same warning covers any arithmetic list whose terms do not all vanish. A common step $d\neq 0$ forces the terms to walk away from $0$ in at least one direction. The finite formula on the <a href="../calculators/sequence-series">sequence calculator</a> will happily print a large $S_n$. That printout is the partial sum. It is not permission to write an infinite total.</p>
 
 <h2>Terms going to zero is not a finish line</h2>
 <p>If $a_n$ does not go to $0$, the series diverges. That is the term test. It never proves convergence. Terms can go to zero slowly and the sum can still run to infinity.</p>
 <p><span class="example-label">Example</span> The harmonic series $\sum_{n=1}^\infty 1/n$ has terms that vanish. Group the terms after $1$ into blocks of length $1$, $2$, $4$, $8$, and so on. Each block is larger than $\tfrac12$. There are infinitely many blocks, so the partial sums grow at least like a constant times the number of blocks. They do not settle. There is no finite harmonic sum in the usual sense, even though a calculator with $N=50$ might look “slow.”</p>
 <p>By contrast, $\sum 1/n^2$ converges. The extra factor of $n$ in the denominator is enough. A $p$ series $\sum 1/n^p$ converges when $p&gt;1$ and diverges when $p\le 1$. The harmonic series is the case $p=1$. The companion page on tests makes comparison precise. Here you only need to see why a logarithm grows and why a square in the denominator can trap the partial sums.</p>
 <p><span class="example-label">Example</span> Compare the harmonic partial sums with areas under $1/x$. On the interval from $k$ to $k+1$, the graph of $1/x$ sits below the constant height $1/k$. Those rectangles stack into $s_{N-1}=1+\tfrac12+\cdots+\tfrac{1}{N-1}$, and they cover the region under the graph from $1$ to $N$. The area of that region is $\ln N$. So $\ln N\le s_{N-1}$. The logarithm grows without bound, and therefore so do the harmonic partial sums. A calculator that stops at $N=50$ is looking at $s_{50}$, which is only a bit above $4$. The inequality says that by the time $N$ passes $e^{10}$, the partial sum has already passed $10$. Slow is not the same as convergent.</p>
-<p>The square case runs the other way. The function $1/x^2$ decreases. On the interval from $k-1$ to $k$, for $k\ge 2$, a rectangle of height $1/k^2$ fits under the graph. So $1/2^2+1/3^2+\cdots+1/n^2$ is less than the integral of $1/x^2$ from $1$ to $n$, which equals $1-1/n$ and is less than $1$. The partial sums of $\sum 1/n^2$ are increasing and bounded above by $2$. An increasing sequence that cannot pass a ceiling has a limit. That is convergence, and the argument never needed the exact total. The <a href="../glossary/#definite-integral">definite integral</a> here is a comparison tool. It is not a claim that the series equals the integral. A numerical picture of that integral can wait on the <a href="../calculators/integral-riemann.html">Riemann sum calculator</a> after you know which region you meant to measure.</p>
+<p>The square case runs the other way. The function $1/x^2$ decreases. On the interval from $k-1$ to $k$, for $k\ge 2$, a rectangle of height $1/k^2$ fits under the graph. So $1/2^2+1/3^2+\cdots+1/n^2$ is less than the integral of $1/x^2$ from $1$ to $n$, which equals $1-1/n$ and is less than $1$. The partial sums of $\sum 1/n^2$ are increasing and bounded above by $2$. An increasing sequence that cannot pass a ceiling has a limit. That is convergence, and the argument never needed the exact total. The <a href="../glossary/#definite-integral">definite integral</a> here is a comparison tool. It is not a claim that the series equals the integral. A numerical picture of that integral can wait on the <a href="../calculators/integral-riemann">Riemann sum calculator</a> after you know which region you meant to measure.</p>
 
 <h2>A telescoping sum that is not geometric</h2>
 <p><span class="example-label">Example</span> Consider $a_n=\dfrac{1}{n(n+2)}$. Partial fractions give</p>
 <p>$$a_n=\frac12\Bigl(\frac{1}{n}-\frac{1}{n+2}\Bigr).$$</p>
 <p>Write out $s_6$ and watch most terms cancel, leaving</p>
 <p>$$s_N=\frac12\Bigl(1+\frac12-\frac{1}{N+1}-\frac{1}{N+2}\Bigr).$$</p>
-<p>The leftover pieces vanish, so $s_N\to\tfrac34$. This series converges because you can name the partial sums, not because the terms look small. When you cannot name $s_N$, you will need a test. That is the division of labor between this page and <a href="convergence-tests-series.html">convergence tests for series</a>.</p>
-<p>The split of $1/(n(n+2))$ is partial fractions with $n$ as the variable. On the <a href="../calculators/partial-fractions.html">partial fraction decomposition calculator</a>, numerator $1$ and denominator $x(x+2)$ write $-\frac{1}{2(x+2)}+\frac{1}{2x}$. With $n$ in place of $x$, that is $-\frac{1}{2(n+2)}+\frac{1}{2n}$, the same sum as $\frac12\bigl(\frac{1}{n}-\frac{1}{n+2}\bigr)$.</p>
+<p>The leftover pieces vanish, so $s_N\to\tfrac34$. This series converges because you can name the partial sums, not because the terms look small. When you cannot name $s_N$, you will need a test. That is the division of labor between this page and <a href="convergence-tests-series">convergence tests for series</a>.</p>
+<p>The split of $1/(n(n+2))$ is partial fractions with $n$ as the variable. On the <a href="../calculators/partial-fractions">partial fraction decomposition calculator</a>, numerator $1$ and denominator $x(x+2)$ write $-\frac{1}{2(x+2)}+\frac{1}{2x}$. With $n$ in place of $x$, that is $-\frac{1}{2(n+2)}+\frac{1}{2n}$, the same sum as $\frac12\bigl(\frac{1}{n}-\frac{1}{n+2}\bigr)$.</p>
 
 <h2>Absolute and conditional convergence</h2>
 <p>If $\sum |a_n|$ converges, the original series converges absolutely. Absolute convergence is the green light for most algebraic wish lists: you may rearrange terms and the sum stays put. The alternating harmonic series $1-\tfrac12+\tfrac13-\tfrac14+\cdots$ converges (to $\ln 2$), but the series of absolute values is the ordinary harmonic series, which diverges. That is conditional convergence. Rearranging a conditionally convergent series can change the sum. It can even produce divergence. Riemann’s rearrangement theorem is the precise statement. The classroom warning is enough for now. Do not shuffle a conditional series as if it were a finite list.</p>
@@ -283,12 +287,12 @@
 
 <h2>A decision framework</h2>
 <ol>
-<li>Decide whether you have a sequence or a series. If you are not adding, you are done when the terms settle near a limit. The epsilon version is on <a href="epsilon-delta-intuition.html">epsilon delta intuition</a>: every tolerance $\varepsilon$ gets an index $N$.</li>
+<li>Decide whether you have a sequence or a series. If you are not adding, you are done when the terms settle near a limit. The epsilon version is on <a href="epsilon-delta-intuition">epsilon delta intuition</a>: every tolerance $\varepsilon$ gets an index $N$.</li>
 <li>If you are adding, look at the terms first. If $a_n$ does not go to $0$, the series diverges. Stop. The arithmetic example and the geometric example with $|r|\ge 1$ die here.</li>
 <li>If the terms are geometric, use $|r|&lt;1$ as the convergence test and $1/(1-r)$ only after the first term and the index are aligned. Check the negative ratio example before you assume the partial sums are monotone.</li>
 <li>If the terms telescope, write $s_N$ by partial fractions and take the limit, as with $1/(n(n+2))$.</li>
 <li>If the terms are positive and look like $1/n^p$, use the $p$ series split at $p=1$. The logarithm bound and the square bound on this page are the pictures behind that split.</li>
-<li>If the terms involve factorials or exponentials, leave this page and use the ratio test on <a href="convergence-tests-series.html">convergence tests for series</a>.</li>
+<li>If the terms involve factorials or exponentials, leave this page and use the ratio test on <a href="convergence-tests-series">convergence tests for series</a>.</li>
 <li>If the signs alternate, test the absolute series first. Absolute convergence is the strong result. Conditional convergence still needs a warning about rearrangement.</li>
 </ol>
 
@@ -306,16 +310,16 @@
 
 <h2>Try it with the matching tool</h2>
 <p>The site calculator handles finite arithmetic and geometric lists. That is the right first numerical window. You can watch $a_n$ and $S_n$ for a chosen $n$, then ask whether the running total looks like it is settling.</p>
-<div class="callout"><strong>Try it.</strong> Open the <a href="../calculators/sequence-series.html">arithmetic and geometric sequence calculator</a>. For a geometric list with first term $1$ and ratio $1/3$, increase $n$ from $4$ to $12$ and watch $S_n$ climb toward $1.5$. Then switch the ratio to $1.1$ and watch $S_n$ refuse to settle. The second run is a picture of divergence, not a proof, but it is an honest picture.</div>
-<p>A Taylor polynomial is the partial story of a different series. Its degree-n truncation matches a function and its first n derivatives at one point, and the infinite Taylor series is the limit of those polynomials when the limit exists. The <a href="../calculators/taylor-polynomial.html">Taylor polynomial calculator</a> builds that truncation for e^x, sine, cosine, ln(1+x), and a few other standard functions, and it prints a remainder bound when one is honest.</p>
+<div class="callout"><strong>Try it.</strong> Open the <a href="../calculators/sequence-series">arithmetic and geometric sequence calculator</a>. For a geometric list with first term $1$ and ratio $1/3$, increase $n$ from $4$ to $12$ and watch $S_n$ climb toward $1.5$. Then switch the ratio to $1.1$ and watch $S_n$ refuse to settle. The second run is a picture of divergence, not a proof, but it is an honest picture.</div>
+<p>A Taylor polynomial is the partial story of a different series. Its degree-n truncation matches a function and its first n derivatives at one point, and the infinite Taylor series is the limit of those polynomials when the limit exists. The <a href="../calculators/taylor-polynomial">Taylor polynomial calculator</a> builds that truncation for e^x, sine, cosine, ln(1+x), and a few other standard functions, and it prints a remainder bound when one is honest.</p>
 <p>The tool will not run a ratio test or a comparison test. When the terms are not arithmetic or geometric, or when you need a yes or no for the infinite sum, go back to algebra and to the tests page.</p>
 <div class="cta-panel">
 <p>Watch finite partial sums for arithmetic and geometric lists after you can say what those sums are approximating.</p>
-<a class="btn" href="../calculators/sequence-series.html">Open the sequence calculator</a>
+<a class="btn" href="../calculators/sequence-series">Open the sequence calculator</a>
 </div>
 
 <h2>Where this sits on the site</h2>
-<p>Sequences and series sit at the hinge between calculus technique and analysis rigor. The <a href="../topics/calculus-foundations.html">calculus foundations</a> pillar is the first map. The <a href="../topics/real-analysis-proofs.html">real analysis and proof habits</a> pillar is the later map, where $\varepsilon$ arguments replace slogans. The <a href="../pathways/ap-calc-ab-bridge.html">AP Calculus AB bridge</a> lists series as an optional next step after derivatives and integrals.</p>
+<p>Sequences and series sit at the hinge between calculus technique and analysis rigor. The <a href="../topics/calculus-foundations">calculus foundations</a> pillar is the first map. The <a href="../topics/real-analysis-proofs">real analysis and proof habits</a> pillar is the later map, where $\varepsilon$ arguments replace slogans. The <a href="../pathways/ap-calc-ab-bridge">AP Calculus AB bridge</a> lists series as an optional next step after derivatives and integrals.</p>
 <p>Related glossary terms: <a href="../glossary/#sequence">sequence</a>, <a href="../glossary/#series">series</a>, <a href="../glossary/#partial-sum">partial sum</a>, <a href="../glossary/#convergence">convergence</a>.</p>
 
 <h2>Citations and further reading</h2>
@@ -347,19 +351,19 @@
 </section>
 <section class="faq-item" id="next-page">
 <h2>Where should I go after this page?</h2>
-<p>Read <a href="convergence-tests-series.html">convergence tests for series</a>. That page is the toolkit for series you cannot sum in closed form. This page is the meaning of the sum itself.</p>
+<p>Read <a href="convergence-tests-series">convergence tests for series</a>. That page is the toolkit for series you cannot sum in closed form. This page is the meaning of the sum itself.</p>
 </section>
 
 <div class="related"><h2>Related</h2><ul>
-<li><a href="../calculators/sequence-series.html">Arithmetic and geometric sequence calculator</a></li>
-<li><a href="../calculators/taylor-polynomial.html">Taylor polynomial calculator</a></li>
-<li><a href="../calculators/partial-fractions.html">Partial fraction decomposition calculator</a></li>
-<li><a href="../calculators/integral-riemann.html">Riemann sum calculator</a></li>
-<li><a href="convergence-tests-series.html">Convergence tests for series</a></li>
-<li><a href="epsilon-delta-intuition.html">Epsilon delta intuition</a></li>
-<li><a href="../topics/calculus-foundations.html">Calculus foundations</a></li>
-<li><a href="../topics/real-analysis-proofs.html">Real analysis and proof habits</a></li>
-<li><a href="../pathways/ap-calc-ab-bridge.html">AP Calculus AB bridge</a></li>
+<li><a href="../calculators/sequence-series">Arithmetic and geometric sequence calculator</a></li>
+<li><a href="../calculators/taylor-polynomial">Taylor polynomial calculator</a></li>
+<li><a href="../calculators/partial-fractions">Partial fraction decomposition calculator</a></li>
+<li><a href="../calculators/integral-riemann">Riemann sum calculator</a></li>
+<li><a href="convergence-tests-series">Convergence tests for series</a></li>
+<li><a href="epsilon-delta-intuition">Epsilon delta intuition</a></li>
+<li><a href="../topics/calculus-foundations">Calculus foundations</a></li>
+<li><a href="../topics/real-analysis-proofs">Real analysis and proof habits</a></li>
+<li><a href="../pathways/ap-calc-ab-bridge">AP Calculus AB bridge</a></li>
 <li><a href="./">Explainer study library</a></li>
 <li><a href="../glossary/#sequence">Glossary: sequence</a></li>
 <li><a href="../glossary/#series">Glossary: series</a></li>
@@ -370,6 +374,8 @@
 </article>
 </div>
 
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/explainers/convergence-tests-series"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten series and convergence notes." loading="lazy" decoding="async"><span>Convergence Tests for Series, Higher Math Guide</span></a><a class="rr23c" href="/explainers/epsilon-delta-intuition"><img src="/images/hero-chalkboard.webp" width="320" height="180" alt="A chalkboard of handwritten limit notation in a quiet study." loading="lazy" decoding="async"><span>Epsilon Delta Proofs, Step by Step, Higher Math Guide</span></a><a class="rr23c" href="/calculators/sequence-series"><img src="/images/calculators.webp" width="320" height="180" alt="A notebook of sums beside a scientific calculator." loading="lazy" decoding="async"><span>Sequence and Series Calculator, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -463,7 +469,7 @@
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

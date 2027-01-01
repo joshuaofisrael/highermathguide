@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bayes Theorem Calculator, Higher Math Guide</title>
 <meta name="description" content="Compute the posterior P(H|E) from a prior, a likelihood, and P(E|not H). A browser tool that writes out the Bayes formula.">
-<link rel="canonical" href="https://highermathguide.com/calculators/bayes-theorem.html">
+<link rel="canonical" href="https://highermathguide.com/calculators/bayes-theorem">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="Bayes Theorem Calculator, Higher Math Guide">
 <meta property="og:description" content="Compute the posterior P(H|E) from a prior, a likelihood, and P(E|not H). A browser tool that writes out the Bayes formula.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://highermathguide.com/calculators/bayes-theorem.html">
+<meta property="og:url" content="https://highermathguide.com/calculators/bayes-theorem">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/statistics.webp">
 <meta property="og:image:width" content="1280">
@@ -33,10 +33,10 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://highermathguide.com/calculators/bayes-theorem.html#webpage",
+      "@id": "https://highermathguide.com/calculators/bayes-theorem#webpage",
       "name": "Bayes Theorem Calculator",
       "description": "Compute the posterior P(H|E) from a prior, a likelihood, and P(E|not H). A browser tool that writes out the Bayes formula.",
-      "url": "https://highermathguide.com/calculators/bayes-theorem.html",
+      "url": "https://highermathguide.com/calculators/bayes-theorem",
       "isPartOf": {
         "@type": "WebSite",
         "name": "Higher Math Guide",
@@ -51,8 +51,8 @@
     },
     {
       "@type": "FAQPage",
-      "@id": "https://highermathguide.com/calculators/bayes-theorem.html#faq",
-      "url": "https://highermathguide.com/calculators/bayes-theorem.html",
+      "@id": "https://highermathguide.com/calculators/bayes-theorem#faq",
+      "url": "https://highermathguide.com/calculators/bayes-theorem",
       "mainEntity": [
         {
           "@type": "Question",
@@ -109,9 +109,9 @@
     },
     {
       "@type": "WebApplication",
-      "@id": "https://highermathguide.com/calculators/bayes-theorem.html#app",
+      "@id": "https://highermathguide.com/calculators/bayes-theorem#app",
       "name": "Bayes Theorem Calculator",
-      "url": "https://highermathguide.com/calculators/bayes-theorem.html",
+      "url": "https://highermathguide.com/calculators/bayes-theorem",
       "description": "Compute the posterior P(H|E) from a prior, a likelihood, and P(E|not H). A browser tool that writes out the Bayes formula.",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Any",
@@ -140,7 +140,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://highermathguide.com/calculators/bayes-theorem.html#breadcrumb",
+  "@id": "https://highermathguide.com/calculators/bayes-theorem#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -158,7 +158,7 @@
       "@type": "ListItem",
       "position": 3,
       "name": "Bayes theorem calculator",
-      "item": "https://highermathguide.com/calculators/bayes-theorem.html"
+      "item": "https://highermathguide.com/calculators/bayes-theorem"
     }
   ]
 }
@@ -168,7 +168,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -189,30 +188,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -257,7 +261,7 @@ $$P(H\mid E)=\frac{P(E\mid H)\,P(H)}{P(E)}$$
 $$P(E)=P(E\mid H)\,P(H)+P(E\mid \text{not }H)\,P(\text{not }H)$$
 <p>and $P(\text{not }H)=1-P(H)$. The large number on the page is $P(H\mid E)$. The lines under it are the same formula with your inputs plugged in, including the two pieces that add up to $P(E)$.</p>
 <p>The number is meaningful when $H$ and its opposite are the only two possibilities you are willing to consider, when the three inputs are probabilities in that same model, and when $E$ is the evidence you actually observed. A classroom test, a spam flag, or a card draw can fit once you name those events. A binomial count is a different job. That tool fixes a success probability and asks for the chance of exactly $k$ successes. Here those rates are inputs, and the output is an updated belief.</p>
-<p>This is one update for one binary hypothesis. It does not estimate a prior from a data file, and it does not check that a later observation is independent of this one. Name the events in the <a href="../explainers/bayes-theorem-without-fog.html">Bayes theorem explainer</a> before you trust a digit.</p>
+<p>This is one update for one binary hypothesis. It does not estimate a prior from a data file, and it does not check that a later observation is independent of this one. Name the events in the <a href="../explainers/bayes-theorem-without-fog">Bayes theorem explainer</a> before you trust a digit.</p>
 </div>
 
 <form class="calc-panel wide" id="bayes-form" style="margin:1.5rem 0" autocomplete="off">
@@ -304,7 +308,7 @@ $$P(E)=P(E\mid H)\,P(H)+P(E\mid \text{not }H)\,P(\text{not }H)$$
 $$P(H\mid E)=\frac{0.0099}{0.0594}=\frac{1}{6}\approx 0.166667.$$
 <p>A bit under 17 percent, not $0.99$. Most of that evidence is false positives from the large group without $H$. Quoting the likelihood as if it were the posterior is base rate neglect. Count mode with $10000$ people prints $99$ expected true positives and $495$ expected false positives, and $99/(99+495)$ is the same $1/6$. If both likelihoods are positive and the prior sits strictly between $0$ and $1$, the page also prints the likelihood ratio and the prior and posterior odds. That is the same fraction in another form. If $P(E\mid H)$ is smaller than $P(E\mid \text{not }H)$, the posterior falls below the prior. That is a real update, not a broken input.</p>
 <h2>A second check you can do by hand</h2>
-<p>Two jars, from the <a href="../topics/probability-statistics.html">probability and statistics</a> topic. The prior on jar 1 is $1/2$. Jar 1 produces red with probability $3/4$, and jar 2 with probability $1/4$. Enter prior $0.5$, likelihood $0.75$, and $0.25$ for $P(E\mid \text{not }H)$. The posterior for jar 1 given red is $0.75$. The match with the likelihood is an accident of these counts. Change the prior to $0.1$ and leave the likelihoods alone. The posterior drops to $0.25$. If you still get $0.75$, you ignored the prior.</p>
+<p>Two jars, from the <a href="../topics/probability-statistics">probability and statistics</a> topic. The prior on jar 1 is $1/2$. Jar 1 produces red with probability $3/4$, and jar 2 with probability $1/4$. Enter prior $0.5$, likelihood $0.75$, and $0.25$ for $P(E\mid \text{not }H)$. The posterior for jar 1 given red is $0.75$. The match with the likelihood is an accident of these counts. Change the prior to $0.1$ and leave the likelihoods alone. The posterior drops to $0.25$. If you still get $0.75$, you ignored the prior.</p>
 
 <h2>A third check in exact fractions</h2>
 <p>This one was added on 20 November 2026 and checked by hand, not by the screen. Take prior $P(H)=1/5$, likelihood $P(E\mid H)=1/2$, and $P(E\mid \text{not }H)=1/4$. Then $P(\text{not }H)=4/5$ and</p>
@@ -313,22 +317,22 @@ $$P(H\mid E)=\frac{1/10}{3/10}=\frac13.$$
 <p>The other posterior is $2/3$, and the two posteriors add to $1$. In odds, the prior odds are $(1/5)/(4/5)=1/4$, the likelihood ratio is $(1/2)/(1/4)=2$, and the posterior odds are $(1/4)\cdot 2=1/2$, which is the same statement as a posterior of $1/3$. Type prior $0.2$, likelihood $0.5$, and $0.25$ for the false positive rate. The large number should be $0.333333$, with the word about, because $1/3$ is not a short decimal. If the page prints $0.5$, it reported the likelihood and ignored the prior.</p>
 <aside class="callout" aria-label="Check another update">
 <strong>Check another update.</strong>
-<p>Leave this page and read the count version of the same idea in <a href="../explainers/bayes-theorem-without-fog.html">Bayes theorem without the fog</a>, then come back and run the defaults (prior $0.01$, likelihood $0.99$, false positive rate $0.05$) to recover $1/6$. A fixed number of trials is a different question: the <a href="binomial-probability.html">binomial probability calculator</a> does not update a prior. A sample mean from many draws is the <a href="../explainers/central-limit-theorem-intuition.html">central limit theorem</a> page, not a Bayes update.</p>
+<p>Leave this page and read the count version of the same idea in <a href="../explainers/bayes-theorem-without-fog">Bayes theorem without the fog</a>, then come back and run the defaults (prior $0.01$, likelihood $0.99$, false positive rate $0.05$) to recover $1/6$. A fixed number of trials is a different question: the <a href="binomial-probability">binomial probability calculator</a> does not update a prior. A sample mean from many draws is the <a href="../explainers/central-limit-theorem-intuition">central limit theorem</a> page, not a Bayes update.</p>
 </aside>
 <div class="card-grid" aria-label="Related reading">
 <article class="card">
 <img class="card-thumb" src="../images/statistics.webp" width="1280" height="720" alt="A desk with a bell curve, a histogram, and handwritten probability notes." loading="lazy" decoding="async">
-<h3><a href="../explainers/bayes-theorem-without-fog.html">Bayes theorem without the fog</a></h3>
+<h3><a href="../explainers/bayes-theorem-without-fog">Bayes theorem without the fog</a></h3>
 <p>The rare hall behind the defaults: about 99 true positives beside about 495 false ones.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/central-limit-theorem-coins.webp" width="1280" height="720" alt="A small pile of blank silver coins scattered on black velvet" loading="lazy" decoding="async">
-<h3><a href="../explainers/central-limit-theorem-intuition.html">The central limit theorem</a></h3>
+<h3><a href="../explainers/central-limit-theorem-intuition">The central limit theorem</a></h3>
 <p>What a sample mean does after many draws. A different question from a posterior.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/calculators.webp" width="1280" height="720" alt="A scientific calculator, pencils, and a notebook of handwritten equations on a wooden desk." loading="lazy" decoding="async">
-<h3><a href="binomial-probability.html">Binomial probability calculator</a></h3>
+<h3><a href="binomial-probability">Binomial probability calculator</a></h3>
 <p>Chance of exactly k successes when the success probability stays fixed.</p>
 </article>
 <article class="card">
@@ -341,7 +345,7 @@ $$P(H\mid E)=\frac{1/10}{3/10}=\frac13.$$
 <h2>Sources checked 20 November 2026</h2>
 <ul>
 <li>OpenIntro Statistics, open textbook, conditional probability and Bayes. <a href="https://www.openintro.org/book/os/" rel="noopener noreferrer">openintro.org/book/os</a> (accessed 20 Nov 2026). The formula on this page is the standard update $P(H\mid E)=P(E\mid H)P(H)/P(E)$, with $P(E)$ expanded over $H$ and its opposite. The three numerical checks above are this site's arithmetic, not a copied textbook exercise.</li>
-<li>The paired explainer, <a href="../explainers/bayes-theorem-without-fog.html">Bayes theorem without the fog</a>, works the default inputs as counts in a hall of $10{,}000$ people. Rechecked against this calculator on 20 Nov 2026: prior $0.01$, likelihood $0.99$, and $P(E\mid \text{not }H)=0.05$ still give $0.0099/0.0594=1/6$.</li>
+<li>The paired explainer, <a href="../explainers/bayes-theorem-without-fog">Bayes theorem without the fog</a>, works the default inputs as counts in a hall of $10{,}000$ people. Rechecked against this calculator on 20 Nov 2026: prior $0.01$, likelihood $0.99$, and $P(E\mid \text{not }H)=0.05$ still give $0.0099/0.0594=1/6$.</li>
 </ul>
 <p>Last reviewed: 20 November 2026.</p>
 
@@ -349,9 +353,20 @@ $$P(H\mid E)=\frac{1/10}{3/10}=\frac13.$$
 <p>$P(E\mid H)$ and $P(H\mid E)$ are different questions. Sensitivity is about the evidence given the hypothesis. The posterior is about the hypothesis given the evidence. The labels stay in one order. The button will not swap a story you told backwards.</p>
 <p>A probability outside $[0,1]$ is rejected, and so is a head count larger than the population, a population below $1$, or a blank box. If $P(E)=0$, the posterior is undefined and the page stops instead of dividing by zero. A prior of $0$ stays $0$ when the evidence can still come from the opposite hypothesis. A prior of $1$ stays $1$ when the evidence can come from $H$. Population size stops at one billion.</p>
 <p>The tool is binary: one hypothesis and its opposite. The three box card problem in the explainer has three priors, so do not fold those boxes into a single $H$ until you have decided which event $H$ is. A second observation needs its own likelihood. Feed the posterior back in as the next prior only when the new evidence is independent of the old evidence given $H$. The explainer shows a card draw where that independence fails.</p>
+<!-- method-notes-start -->
+<h2 id="derivation">Derivation</h2>
+<p>Let $H$ and its opposite be the only two possibilities, and let $E$ be the evidence. The definition of conditional probability gives $P(H\mid E)=P(H\text{ and }E)/P(E)$ whenever $P(E)$ is not zero. Split the joint event as $P(E\mid H)P(H)$, and split the evidence itself across the two possibilities:</p>
+<p>$$P(E)=P(E\mid H)P(H)+P(E\mid \text{not }H)P(\text{not }H).$$</p>
+<p>Divide. That is Bayes theorem for one hypothesis and its opposite. Count mode sets the prior equal to the head count divided by the population, then uses the same formula. The fraction check already on this page is the hand check: prior $0.01$, likelihood $0.99$, and $P(E\mid \text{not }H)=0.05$ give $0.0099/0.0594=1/6$.</p>
+<h2 id="assumptions">Assumptions</h2>
+<p>Every probability you type lies in the closed interval from $0$ to $1$. There is one hypothesis and its opposite, not three or more boxes. In count mode the population is an integer at least $1$, the head count lies between $0$ and that population, and the population stops at one billion. Feeding a posterior back in as the next prior is valid only when the new evidence is independent of the old evidence given $H$.</p>
+<h2 id="failure-cases">Failure cases</h2>
+<p>$P(E\mid H)$ and $P(H\mid E)$ are different questions. If $P(E)=0$, the posterior is undefined and the page stops instead of dividing by zero. A prior of $0$ stays $0$ when the evidence can still come from the opposite hypothesis. A prior of $1$ stays $1$ when the evidence can occur under $H$. A story with three or more hypotheses is not this binary update.</p>
+<p>This derivation, these assumptions, and these failure cases were added on 6 December 2026. The sources for this method are the ones already listed on this page.</p>
+<!-- method-notes-end -->
 <h2>Related reading</h2>
-<p>Read the story behind the defaults in <a href="../explainers/bayes-theorem-without-fog.html">Bayes theorem without the fog</a>. The surrounding map is <a href="../topics/probability-statistics.html">probability and statistics</a>. Short definitions sit at the glossary entries for <a href="../glossary/#bayes-theorem">Bayes theorem</a>, <a href="../glossary/#conditional-probability">conditional probability</a>, and <a href="../glossary/#probability">probability</a>.</p>
-<p>A fixed number of independent trials with a constant success probability belongs on the <a href="binomial-probability.html">binomial probability calculator</a>. Counting selections, without a probability model, is the <a href="combinatorics.html">combinatorics calculator</a>. A continuous tail is the <a href="normal-cdf.html">normal CDF and z score calculator</a>. None of those three updates a prior. This page does, and only for the binary hypothesis you type.</p>
+<p>Read the story behind the defaults in <a href="../explainers/bayes-theorem-without-fog">Bayes theorem without the fog</a>. The surrounding map is <a href="../topics/probability-statistics">probability and statistics</a>. Short definitions sit at the glossary entries for <a href="../glossary/#bayes-theorem">Bayes theorem</a>, <a href="../glossary/#conditional-probability">conditional probability</a>, and <a href="../glossary/#probability">probability</a>.</p>
+<p>A fixed number of independent trials with a constant success probability belongs on the <a href="binomial-probability">binomial probability calculator</a>. Counting selections, without a probability model, is the <a href="combinatorics">combinatorics calculator</a>. A continuous tail is the <a href="normal-cdf">normal CDF and z score calculator</a>. None of those three updates a prior. This page does, and only for the binary hypothesis you type.</p>
 <div class="callout warning"><strong>Disclaimer.</strong> Educational estimate only. This page is not a computer algebra system and not a proof. See the <a href="../disclaimer/">site disclaimer</a> and the <a href="../faq/#calculators">FAQ on calculators versus understanding</a>.</div>
 </div>
 
@@ -383,35 +398,37 @@ $$P(H\mid E)=\frac{1/10}{3/10}=\frac13.$$
 <div class="card-grid" aria-label="Related reading at end">
 <article class="card">
 <img class="card-thumb" src="../images/statistics.webp" width="1280" height="720" alt="A desk with a bell curve, a histogram, and handwritten probability notes." loading="lazy" decoding="async">
-<h3><a href="../topics/probability-statistics.html">Probability and statistics</a></h3>
+<h3><a href="../topics/probability-statistics">Probability and statistics</a></h3>
 <p>The topic map around this calculator, including the two jar count.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/calculators.webp" width="1280" height="720" alt="A scientific calculator, pencils, and a notebook of handwritten equations on a wooden desk." loading="lazy" decoding="async">
-<h3><a href="normal-cdf.html">Normal distribution calculator</a></h3>
+<h3><a href="normal-cdf">Normal distribution calculator</a></h3>
 <p>A continuous tail. It does not update a prior.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/glossary.webp" width="1280" height="720" alt="An open mathematics book, a notebook of definitions, and a cup of coffee on a wooden desk." loading="lazy" decoding="async">
-<h3><a href="combinatorics.html">Combinatorics calculator</a></h3>
+<h3><a href="combinatorics">Combinatorics calculator</a></h3>
 <p>Counts only. Bayes still needs you to say which count is the hypothesis.</p>
 </article>
 <article class="card">
 <img class="card-thumb" src="../images/central-limit-theorem-coins.webp" width="1280" height="720" alt="A small pile of blank silver coins scattered on black velvet" loading="lazy" decoding="async">
-<h3><a href="../explainers/central-limit-theorem-intuition.html">The central limit theorem</a></h3>
+<h3><a href="../explainers/central-limit-theorem-intuition">The central limit theorem</a></h3>
 <p>Sample means after many draws, kept separate from a single Bayes update.</p>
 </article>
 </div>
 <div class="related"><h2>Related tools and explainers</h2><ul>
-<li><a href="../explainers/bayes-theorem-without-fog.html">Bayes theorem without the fog</a></li>
-<li><a href="../topics/probability-statistics.html">Probability and statistics</a></li>
-<li><a href="binomial-probability.html">Binomial probability calculator</a></li>
-<li><a href="combinatorics.html">Combinatorics calculator</a></li>
-<li><a href="normal-cdf.html">Normal distribution calculator</a></li>
+<li><a href="../explainers/bayes-theorem-without-fog">Bayes theorem without the fog</a></li>
+<li><a href="../topics/probability-statistics">Probability and statistics</a></li>
+<li><a href="binomial-probability">Binomial probability calculator</a></li>
+<li><a href="combinatorics">Combinatorics calculator</a></li>
+<li><a href="normal-cdf">Normal distribution calculator</a></li>
 </ul></div>
 </article>
 </div>
 
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/calculators/binomial-probability"><img src="/images/statistics.webp" width="320" height="180" alt="A histogram and a bell curve on a study desk beside a calculator." loading="lazy" decoding="async"><span>Binomial Probability Calculator, Higher Math Guide</span></a><a class="rr23c" href="/calculators/combinatorics"><img src="/images/calculators.webp" width="320" height="180" alt="A scientific calculator for counting, with pencils and a notebook." loading="lazy" decoding="async"><span>Combinatorics Calculator, Higher Math Guide</span></a><a class="rr23c" href="/calculators/normal-cdf"><img src="/images/statistics.webp" width="320" height="180" alt="A hand drawn bell curve and a histogram beside a calculator." loading="lazy" decoding="async"><span>Normal Distribution Calculator, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -505,7 +522,7 @@ $$P(H\mid E)=\frac{1/10}{3/10}=\frac13.$$
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";

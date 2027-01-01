@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-labelledby="jt jd" font-family="Georgia, serif">
+<title id="jt">A 5 by 5 Jordan matrix with three blocks</title>
+<desc id="jd">Block of size 3 with eigenvalue 2, block of size 1 with eigenvalue 2, block of size 1 with eigenvalue 5. Ones sit just above the diagonal inside each block only; every other entry is zero.</desc>
+<rect width="640" height="300" fill="#f7f8fb"/>
+<g transform="translate(40,30)">
+<rect x="0" y="0" width="150" height="150" fill="#dfe7f5" stroke="#2f4a7a" stroke-width="2"/>
+<rect x="150" y="150" width="50" height="50" fill="#e8f1e4" stroke="#3b6b2f" stroke-width="2"/>
+<rect x="200" y="200" width="50" height="50" fill="#fbe9dc" stroke="#9a4a1c" stroke-width="2"/>
+<g font-size="22" text-anchor="middle" fill="#1d2433">
+<text x="25" y="33">2</text><text x="75" y="33" fill="#b01c2e">1</text><text x="125" y="33">0</text><text x="175" y="33" fill="#9aa3b5">0</text><text x="225" y="33" fill="#9aa3b5">0</text>
+<text x="25" y="83">0</text><text x="75" y="83">2</text><text x="125" y="83" fill="#b01c2e">1</text><text x="175" y="83" fill="#9aa3b5">0</text><text x="225" y="83" fill="#9aa3b5">0</text>
+<text x="25" y="133">0</text><text x="75" y="133">0</text><text x="125" y="133">2</text><text x="175" y="133" fill="#9aa3b5">0</text><text x="225" y="133" fill="#9aa3b5">0</text>
+<text x="25" y="183" fill="#9aa3b5">0</text><text x="75" y="183" fill="#9aa3b5">0</text><text x="125" y="183" fill="#9aa3b5">0</text><text x="175" y="183">2</text><text x="225" y="183" fill="#9aa3b5">0</text>
+<text x="25" y="233" fill="#9aa3b5">0</text><text x="75" y="233" fill="#9aa3b5">0</text><text x="125" y="233" fill="#9aa3b5">0</text><text x="175" y="233" fill="#9aa3b5">0</text><text x="225" y="233">5</text>
+</g></g>
+<g font-size="15" fill="#1d2433">
+<text x="320" y="70">Blue: one 3 by 3 block, eigenvalue 2</text>
+<text x="320" y="92">(a chain of 3 vectors, only 1 eigenvector)</text>
+<text x="320" y="140">Green: a 1 by 1 block, eigenvalue 2</text>
+<text x="320" y="162">(a second eigenvector for 2)</text>
+<text x="320" y="210">Orange: a 1 by 1 block, eigenvalue 5</text>
+<text x="320" y="250" fill="#b01c2e">Red 1s: the only off-diagonal entries</text>
+</g>
+<text x="620" y="292" font-size="11" text-anchor="end" fill="#6b7385">Diagram: Higher Math Guide (original)</text>
+</svg>

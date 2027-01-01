@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Integrating Factor Calculator, First Order Linear ODE, Higher Math Guide</title>
 <meta name="description" content="Integrating factor calculator for y' + P(x) y = Q(x). Steps for μ(x), the integral, and an optional initial condition, for polynomials, exponentials, and sine or cosine.">
-<link rel="canonical" href="https://highermathguide.com/calculators/first-order-linear-ode.html">
+<link rel="canonical" href="https://highermathguide.com/calculators/first-order-linear-ode">
 <meta name="theme-color" content="#2f4a7a">
 <meta property="og:title" content="Integrating Factor Calculator, First Order Linear ODE, Higher Math Guide">
 <meta property="og:description" content="Integrating factor calculator for y' + P(x) y = Q(x). Steps for μ(x), the integral, and an optional initial condition, for polynomials, exponentials, and sine or cosine.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://highermathguide.com/calculators/first-order-linear-ode.html">
+<meta property="og:url" content="https://highermathguide.com/calculators/first-order-linear-ode">
 <meta property="og:site_name" content="Higher Math Guide">
 <meta property="og:image" content="https://highermathguide.com/images/calculators.webp">
 <meta property="og:image:width" content="1280">
@@ -28,10 +28,10 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://highermathguide.com/calculators/first-order-linear-ode.html#webpage",
+      "@id": "https://highermathguide.com/calculators/first-order-linear-ode#webpage",
       "name": "Integrating Factor Calculator",
       "description": "Integrating factor calculator for y' + P(x) y = Q(x). Steps for μ(x), the integral, and an optional initial condition, for polynomials, exponentials, and sine or cosine.",
-      "url": "https://highermathguide.com/calculators/first-order-linear-ode.html",
+      "url": "https://highermathguide.com/calculators/first-order-linear-ode",
       "isPartOf": {
         "@type": "WebSite",
         "name": "Higher Math Guide",
@@ -44,12 +44,12 @@
         "@id": "https://highermathguide.com/#organization"
       },
       "breadcrumb": {
-        "@id": "https://highermathguide.com/calculators/first-order-linear-ode.html#breadcrumb"
+        "@id": "https://highermathguide.com/calculators/first-order-linear-ode#breadcrumb"
       }
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://highermathguide.com/calculators/first-order-linear-ode.html#breadcrumb",
+      "@id": "https://highermathguide.com/calculators/first-order-linear-ode#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -67,14 +67,14 @@
           "@type": "ListItem",
           "position": 3,
           "name": "Integrating factor calculator",
-          "item": "https://highermathguide.com/calculators/first-order-linear-ode.html"
+          "item": "https://highermathguide.com/calculators/first-order-linear-ode"
         }
       ]
     },
     {
       "@type": "FAQPage",
-      "@id": "https://highermathguide.com/calculators/first-order-linear-ode.html#faq",
-      "url": "https://highermathguide.com/calculators/first-order-linear-ode.html",
+      "@id": "https://highermathguide.com/calculators/first-order-linear-ode#faq",
+      "url": "https://highermathguide.com/calculators/first-order-linear-ode",
       "mainEntity": [
         {
           "@type": "Question",
@@ -139,9 +139,9 @@
     },
     {
       "@type": "WebApplication",
-      "@id": "https://highermathguide.com/calculators/first-order-linear-ode.html#app",
+      "@id": "https://highermathguide.com/calculators/first-order-linear-ode#app",
       "name": "Integrating Factor Calculator",
-      "url": "https://highermathguide.com/calculators/first-order-linear-ode.html",
+      "url": "https://highermathguide.com/calculators/first-order-linear-ode",
       "description": "Integrating factor calculator for y' + P(x) y = Q(x). Steps for μ(x), the integral, and an optional initial condition, for polynomials, exponentials, and sine or cosine.",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Any",
@@ -171,7 +171,6 @@
 (function () {
   var KEY = "hmg-consent";
   var ID = "G-9MKRPRJMF5";
-  var SRC = "https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
@@ -192,30 +191,35 @@
     };
   }
   var stored = read();
-  var defaults = signals("denied");
-  if (!stored) defaults.wait_for_update = 500;
-  gtag("consent", "default", defaults);
-  function loadGa() {
-    if (document.getElementById("hmg-gtag")) return;
-    var tag = document.createElement("script");
-    tag.id = "hmg-gtag";
-    tag.async = true;
-    tag.src = SRC;
-    document.head.appendChild(tag);
-    gtag("js", new Date());
-    gtag("config", ID);
+  var regionDefaults = signals("denied");
+  regionDefaults.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+  regionDefaults.wait_for_update = 500;
+  gtag("consent", "default", regionDefaults);
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted"
+  });
+  if (stored === "granted") {
+    gtag("consent", "update", signals("granted"));
+  } else if (stored === "denied") {
+    gtag("consent", "update", { analytics_storage: "denied" });
   }
+  gtag("js", new Date());
+  gtag("config", ID);
   window.hmgSetConsent = function (choice) {
     var next = choice === "granted" ? "granted" : "denied";
     try { localStorage.setItem(KEY, next); } catch (err) {}
     gtag("consent", "update", signals(next));
-    if (next === "granted") loadGa();
     return next;
   };
   window.hmgConsent = function () { return read(); };
-  if (stored === "granted") window.hmgSetConsent("granted");
 })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MKRPRJMF5"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5681559774142917" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5681559774142917">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -261,7 +265,7 @@
 <div class="article-body">
 <p>This integrating factor calculator is a first order linear differential equation solver for y' + P(x) y = Q(x). The coefficient of y' is already 1. P(x) is a constant or a polynomial. Q(x) is a polynomial, a polynomial times an exponential, or a polynomial times a sine and a cosine of the same frequency. The steps name P and Q, build μ(x) = e^(∫ P dx), multiply through, integrate, and write the general solution. An optional condition y(x₀) = y₀ fixes the constant.</p>
 <p>The boxes open on y' + 2y = 4x with y(0) = 1. The particular solution is 2x − 1 + 2 e^(−2x). Leave both condition boxes blank when you only want the family with C still in it.</p>
-<p>Separation is a different first order method. A product of a function of x and a function of y is on the <a href="../explainers/separable-differential-equations.html">separable walkthrough</a>. Constant-coefficient second order equations use a characteristic polynomial, not an integrating factor. That solver is the <a href="second-order-ode.html">second order differential equation calculator</a>. The map around both is <a href="../topics/differential-equations.html">differential equations</a>.</p>
+<p>Separation is a different first order method. A product of a function of x and a function of y is on the <a href="../explainers/separable-differential-equations">separable walkthrough</a> and the <a href="separable-ode">separable differential equation calculator</a>. Constant-coefficient second order equations use a characteristic polynomial, not an integrating factor. That solver is the <a href="second-order-ode">second order differential equation calculator</a>. The map around both is <a href="../topics/differential-equations">differential equations</a>.</p>
 </div>
 
 <form class="calc-panel wide" id="fol-form" style="margin:1.5rem 0;max-width:100%" autocomplete="off">
@@ -438,12 +442,21 @@ y(0) = 1 + 2 = 3.</pre>
 <p>The first mistake is skipping the division that puts the equation in standard form. If the book says 2y' + 4y = 8x, then P is 2 and Q is 4x, not 4 and 8x. This page assumes you already divided by the coefficient of y'.</p>
 <p>The second mistake is keeping a constant inside the exponent of μ and then treating that constant as part of the answer. It multiplies every term and cancels. The arbitrary constant belongs with the integral of μ Q, as C, not inside μ.</p>
 <p>The third mistake is integrating μ Q and forgetting to multiply back by 1/μ. The product μ y equals that integral. y itself is the integral divided by μ.</p>
-<p>The fourth mistake is reaching for a characteristic equation. That method solves a y'' + b y' + c y = 0, a second order equation with constant coefficients. It is the <a href="second-order-ode.html">second order calculator</a>. A first order linear equation has an integrating factor even when P depends on x.</p>
+<p>The fourth mistake is reaching for a characteristic equation. That method solves a y'' + b y' + c y = 0, a second order equation with constant coefficients. It is the <a href="second-order-ode">second order calculator</a>. A first order linear equation has an integrating factor even when P depends on x.</p>
 <p>The fifth mistake is inventing an elementary antiderivative for e^(x^2/2). The preset "Not elementary" exists so the page can refuse that guess and show a labelled numerical table instead.</p>
 
+<!-- method-notes-start -->
+<h2 id="derivation">Derivation</h2>
+<p>Write the equation as $y'+P(x)y=Q(x)$. The integrating factor is $\mu(x)=\exp(\int P(x)\,dx)$, with no constant in the exponent. Multiply through by $\mu$. The left side is the derivative of $\mu y$, because the product rule and the choice of $\mu$ cancel the extra terms. Integrate both sides and divide by $\mu$. One initial condition fixes the constant of integration. The constant omitted from the exponent would only multiply the whole equation by a nonzero constant, so it is left out on purpose.</p>
+<h2 id="assumptions">Assumptions</h2>
+<p>The equation is already in the standard form above, so the sign of $P$ is the sign in front of $y$, not the sign you might have seen on the other side. $P$ and $Q$ belong to the families this page can integrate. If that integral is not elementary, the page labels a Runge Kutta table instead of pretending a closed form exists. One initial condition is the right number for a first order equation.</p>
+<h2 id="failure-cases">Failure cases</h2>
+<p>A separable equation is a different method, and dividing by $y$ can hide a constant solution that this standard form does not need to hide. Two initial conditions overdetermine a first order equation. Using $\mu$ where you have not yet matched $y'+Py=Q$ puts $P$ on the wrong side. The exponential integrating factor is never zero, so the later division by $\mu$ is the usual algebra, not a special case you must exclude.</p>
+<p>This derivation, these assumptions, and these failure cases were added on 6 December 2026. The sources for this method are the ones already listed on this page.</p>
+<!-- method-notes-end -->
 <h2>Related reading</h2>
-<p>Place the equation on the <a href="../topics/differential-equations.html">differential equations</a> map. Separation, which is a different method, is the <a href="../explainers/separable-differential-equations.html">separable walkthrough</a>. The short definitions are <a href="../glossary/#differential-equation">differential equation</a> and <a href="../glossary/#initial-value-problem">initial value problem</a>. A course shaped path that arrives at this chapter is the <a href="../pathways/ap-calc-ab-bridge.html">AP Calculus AB bridge</a>.</p>
-<p>After this first order chapter, constant coefficients of a second derivative are the <a href="second-order-ode.html">second order differential equation calculator</a>. Two candidate solutions from that page can be tested on the <a href="wronskian.html">Wronskian calculator</a>. A zero at one point is not, by itself, a proof of dependence. The same initial value problem can also be started from a transform. Once you have Y(s), the <a href="laplace-transform.html">Laplace transform calculator</a> inverts it.</p>
+<p>Place the equation on the <a href="../topics/differential-equations">differential equations</a> map. Separation, which is a different method, is the <a href="../explainers/separable-differential-equations">separable walkthrough</a>. The short definitions are <a href="../glossary/#differential-equation">differential equation</a> and <a href="../glossary/#initial-value-problem">initial value problem</a>. A course shaped path that arrives at this chapter is the <a href="../pathways/ap-calc-ab-bridge">AP Calculus AB bridge</a>.</p>
+<p>After this first order chapter, constant coefficients of a second derivative are the <a href="second-order-ode">second order differential equation calculator</a>. Two candidate solutions from that page can be tested on the <a href="wronskian">Wronskian calculator</a>. A zero at one point is not, by itself, a proof of dependence. The same initial value problem can also be started from a transform. Once you have Y(s), the <a href="laplace-transform">Laplace transform calculator</a> inverts it.</p>
 <div class="callout warning"><strong>Disclaimer.</strong> Educational estimate only. This page is not a computer algebra system and not a proof. See the <a href="../disclaimer/">site disclaimer</a> and the <a href="../faq/#calculators">FAQ on calculators versus understanding</a>.</div>
 </div>
 
@@ -485,15 +498,18 @@ y(0) = 1 + 2 = 3.</pre>
 <a class="btn" href="../contact/">Suggest a topic or tool</a>
 </div>
 <div class="related"><h2>Related tools and explainers</h2><ul>
-<li><a href="second-order-ode.html">Second order differential equation calculator</a></li>
-<li><a href="laplace-transform.html">Laplace transform calculator</a></li>
-<li><a href="wronskian.html">Wronskian calculator</a></li>
-<li><a href="../explainers/separable-differential-equations.html">Separable differential equations</a></li>
-<li><a href="../topics/differential-equations.html">Differential equations</a></li>
+<li><a href="second-order-ode">Second order differential equation calculator</a></li>
+<li><a href="laplace-transform">Laplace transform calculator</a></li>
+<li><a href="wronskian">Wronskian calculator</a></li>
+<li><a href="separable-ode">Separable differential equation calculator</a></li>
+<li><a href="../explainers/separable-differential-equations">Separable differential equations</a></li>
+<li><a href="../topics/differential-equations">Differential equations</a></li>
 </ul></div>
 </article>
 </div>
 
+
+<!-- rr23 --><section class="rr23" aria-label="Related reads"><h2>Related reads</h2><div class="rr23g"><a class="rr23c" href="/calculators/second-order-ode"><img src="/images/calculators.webp" width="320" height="180" alt="Handwritten differential equations next to a scientific calculator." loading="lazy" decoding="async"><span>Second Order ODE Calculator with Steps, Higher Math Guide</span></a><a class="rr23c" href="/calculators/wronskian"><img src="/images/calculators.webp" width="320" height="180" alt="A scientific calculator beside handwritten differential equations." loading="lazy" decoding="async"><span>Wronskian Calculator for Linear Independence, Higher Math Guide</span></a><a class="rr23c" href="/calculators/laplace-transform"><img src="/images/calculators.webp" width="320" height="180" alt="A scientific calculator beside handwritten formulas for a Laplace transform." loading="lazy" decoding="async"><span>Laplace Transform Calculator with Steps, Higher Math Guide</span></a></div><p class="rr23s"><a href="/image-policy/">Source</a></p></section><!-- /rr23 -->
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -588,7 +604,7 @@ y(0) = 1 + 2 = 3.</pre>
     box.hidden = true;
     var text = document.createElement("p");
     text.id = "hmg-consent-text";
-    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 only after you accept. Reject leaves analytics and ad cookies off. "));
+    text.appendChild(document.createTextNode("Higher Math Guide uses Google Analytics 4 and Google AdSense after you accept. Reject leaves analytics and ad cookies off. "));
     var policy = document.createElement("a");
     policy.href = "https://highermathguide.com/privacy/";
     policy.textContent = "Read the privacy policy";
