@@ -22,6 +22,7 @@ const LEGAL_PAGES = new Set([
   "contact/index.html",
   "contact/thanks.html",
   "image-policy/index.html",
+  "editorial/index.html",
 ]);
 const NOINDEX_PAGES = new Set([
   "404.html",
